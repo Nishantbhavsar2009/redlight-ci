@@ -1,0 +1,394 @@
+2026-11-30T14:14:01.7722096Z Current runner version: '2.338.2'
+2026-11-30T14:14:01.7742494Z ##[group]Runner Image Provisioner
+2026-11-30T14:14:01.7743410Z Hosted Compute Agent
+2026-11-30T14:14:01.7743954Z Version: 20261111.635
+2026-11-30T14:14:01.7744431Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T14:14:01.7745004Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T14:14:01.7745537Z Worker ID: {5a91da5a-b862-422b-bb66-0fe778729005}
+2026-11-30T14:14:01.7746085Z Region: centralus
+2026-11-30T14:14:01.7746601Z Cloud: Azure
+2026-11-30T14:14:01.7747056Z ##[endgroup]
+2026-11-30T14:14:01.7748174Z ##[group]Operating System
+2026-11-30T14:14:01.7748639Z Ubuntu
+2026-11-30T14:14:01.7749038Z 26.04.1
+2026-11-30T14:14:01.7749475Z LTS
+2026-11-30T14:14:01.7749895Z ##[endgroup]
+2026-11-30T14:14:01.7750302Z ##[group]Runner Image
+2026-11-30T14:14:01.7750795Z Image: ubuntu-26.04
+2026-11-30T14:14:01.7751296Z Version: 20261122.9.1
+2026-11-30T14:14:01.7752217Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-30T14:14:01.7753699Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-30T14:14:01.7754516Z ##[endgroup]
+2026-11-30T14:14:01.7755384Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T14:14:01.7757083Z Contents: read
+2026-11-30T14:14:01.7757471Z Metadata: read
+2026-11-30T14:14:01.7757857Z ##[endgroup]
+2026-11-30T14:14:01.7759540Z Secret source: None
+2026-11-30T14:14:01.7760255Z Cache mode: write
+2026-11-30T14:14:01.7760768Z Prepare workflow directory
+2026-11-30T14:14:01.8026271Z Prepare all required actions
+2026-11-30T14:14:01.8061581Z Getting action download info
+2026-11-30T14:14:02.0731055Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-30T14:14:02.1470438Z Download action repository 'actions/setup-go@v7' (SHA:d8cbb8045d7f43706b9177cceb36c1f91a6644d5)
+2026-11-30T14:14:02.5015290Z Download action repository 'golangci/golangci-lint-action@v9' (SHA:ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a)
+2026-11-30T14:14:02.9870534Z Complete job name: lint
+2026-11-30T14:14:03.0460517Z ##[group]Run actions/checkout@v7
+2026-11-30T14:14:03.0461237Z with:
+2026-11-30T14:14:03.0461628Z   fetch-depth: 0
+2026-11-30T14:14:03.0462035Z   repository: gin-gonic/gin
+2026-11-30T14:14:03.0465223Z   token: ***
+2026-11-30T14:14:03.0465706Z   ssh-strict: true
+2026-11-30T14:14:03.0466123Z   ssh-user: git
+2026-11-30T14:14:03.0466559Z   persist-credentials: true
+2026-11-30T14:14:03.0466994Z   clean: true
+2026-11-30T14:14:03.0467402Z   sparse-checkout-cone-mode: true
+2026-11-30T14:14:03.0467876Z   fetch-tags: false
+2026-11-30T14:14:03.0468301Z   show-progress: true
+2026-11-30T14:14:03.0468708Z   lfs: false
+2026-11-30T14:14:03.0469085Z   submodules: false
+2026-11-30T14:14:03.0469513Z   set-safe-directory: true
+2026-11-30T14:14:03.0469980Z   allow-unsafe-pr-checkout: false
+2026-11-30T14:14:03.0470585Z ##[endgroup]
+2026-11-30T14:14:03.2961322Z Syncing repository: gin-gonic/gin
+2026-11-30T14:14:03.2963668Z ##[group]Getting Git version info
+2026-11-30T14:14:03.2964702Z Working directory is '/home/runner/work/gin/gin'
+2026-11-30T14:14:03.2966442Z [command]/usr/bin/git version
+2026-11-30T14:14:03.2967197Z git version 2.56.1
+2026-11-30T14:14:03.2972154Z ##[endgroup]
+2026-11-30T14:14:03.2979291Z Temporarily overriding HOME='/home/runner/work/_temp/b4b4d870-6e23-4c87-92f5-983fb7a75231' before making global git config changes
+2026-11-30T14:14:03.2981626Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T14:14:03.2983755Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gin/gin
+2026-11-30T14:14:03.3030628Z Deleting the contents of '/home/runner/work/gin/gin'
+2026-11-30T14:14:03.3032940Z ##[group]Determining repository object format
+2026-11-30T14:14:03.3035055Z ##[endgroup]
+2026-11-30T14:14:03.3036715Z ##[group]Initializing the repository
+2026-11-30T14:14:03.3038166Z [command]/usr/bin/git init /home/runner/work/gin/gin
+2026-11-30T14:14:03.3122267Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T14:14:03.3124548Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T14:14:03.3126223Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T14:14:03.3127656Z hint: call:
+2026-11-30T14:14:03.3128521Z hint:
+2026-11-30T14:14:03.3129561Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T14:14:03.3131070Z hint:
+2026-11-30T14:14:03.3132356Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T14:14:03.3134440Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T14:14:03.3136135Z hint:
+2026-11-30T14:14:03.3137308Z hint: 	git branch -m <name>
+2026-11-30T14:14:03.3138591Z hint:
+2026-11-30T14:14:03.3140225Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T14:14:03.3143009Z Initialized empty Git repository in /home/runner/work/gin/gin/.git/
+2026-11-30T14:14:03.3146384Z [command]/usr/bin/git remote add origin https://github.com/gin-gonic/gin
+2026-11-30T14:14:03.3300893Z ##[endgroup]
+2026-11-30T14:14:03.3302740Z ##[group]Disabling automatic garbage collection
+2026-11-30T14:14:03.3304804Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T14:14:03.3329871Z ##[endgroup]
+2026-11-30T14:14:03.3331349Z ##[group]Setting up auth
+2026-11-30T14:14:03.3332544Z Removing SSH command configuration
+2026-11-30T14:14:03.3334678Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T14:14:03.3357518Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T14:14:03.3663934Z Removing HTTP extra header
+2026-11-30T14:14:03.3666808Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T14:14:03.3690115Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T14:14:03.3875075Z Removing includeIf entries pointing to credentials config files
+2026-11-30T14:14:03.3877669Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T14:14:03.3899476Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T14:14:03.4081563Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-66dc83c1-8986-4233-a040-937cc020c6db.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T14:14:03.4108758Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/gin/gin/.git.path /home/runner/work/_temp/git-credentials-66dc83c1-8986-4233-a040-937cc020c6db.config
+2026-11-30T14:14:03.4130794Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/gin/gin/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-66dc83c1-8986-4233-a040-937cc020c6db.config
+2026-11-30T14:14:03.4154950Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-66dc83c1-8986-4233-a040-937cc020c6db.config
+2026-11-30T14:14:03.4176830Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-66dc83c1-8986-4233-a040-937cc020c6db.config
+2026-11-30T14:14:03.4197362Z ##[endgroup]
+2026-11-30T14:14:03.4198654Z ##[group]Fetching the repository
+2026-11-30T14:14:03.4201951Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +d01c9fca17886a5df315cb2610ca96116f23cef9:refs/remotes/pull/4959/merge
+2026-11-30T14:14:04.3753942Z From https://github.com/gin-gonic/gin
+2026-11-30T14:14:04.3756645Z  * [new branch]      benchmarks         -> origin/benchmarks
+2026-11-30T14:14:04.3758951Z  * [new branch]      better-bind-errors -> origin/better-bind-errors
+2026-11-30T14:14:04.3760852Z  * [new branch]      ci                 -> origin/ci
+2026-11-30T14:14:04.3762506Z  * [new branch]      contribution       -> origin/contribution
+2026-11-30T14:14:04.3765311Z  * [new branch]      copilot/fix-8fdae689-e2b6-4d30-afcb-7c33c3abd92d -> origin/copilot/fix-8fdae689-e2b6-4d30-afcb-7c33c3abd92d
+2026-11-30T14:14:04.3768371Z  * [new branch]      copilot/fix-space-after-colon -> origin/copilot/fix-space-after-colon
+2026-11-30T14:14:04.3771412Z  * [new branch]      dependabot/go_modules/github.com/gin-contrib/sse-1.1.1 -> origin/dependabot/go_modules/github.com/gin-contrib/sse-1.1.1
+2026-11-30T14:14:04.3775602Z  * [new branch]      dependabot/go_modules/github.com/go-playground/validator/v10-10.30.2 -> origin/dependabot/go_modules/github.com/go-playground/validator/v10-10.30.2
+2026-11-30T14:14:04.3779031Z  * [new branch]      dependabot/go_modules/github.com/mattn/go-isatty-0.0.21 -> origin/dependabot/go_modules/github.com/mattn/go-isatty-0.0.21
+2026-11-30T14:14:04.3782502Z  * [new branch]      dependabot/go_modules/github.com/pelletier/go-toml/v2-2.3.0 -> origin/dependabot/go_modules/github.com/pelletier/go-toml/v2-2.3.0
+2026-11-30T14:14:04.3785848Z  * [new branch]      dependabot/go_modules/google.golang.org/protobuf-1.36.11 -> origin/dependabot/go_modules/google.golang.org/protobuf-1.36.11
+2026-11-30T14:14:04.3788259Z  * [new branch]      feat/optional-codec-subpackages -> origin/feat/optional-codec-subpackages
+2026-11-30T14:14:04.3789763Z  * [new branch]      go1.24             -> origin/go1.24
+2026-11-30T14:14:04.3790881Z  * [new branch]      lint               -> origin/lint
+2026-11-30T14:14:04.3792034Z  * [new branch]      lint4              -> origin/lint4
+2026-11-30T14:14:04.3793259Z  * [new branch]      master             -> origin/master
+2026-11-30T14:14:04.3794432Z  * [new branch]      new-catch-all      -> origin/new-catch-all
+2026-11-30T14:14:04.3795948Z  * [new branch]      performance-check  -> origin/performance-check
+2026-11-30T14:14:04.3797197Z  * [new branch]      sec                -> origin/sec
+2026-11-30T14:14:04.3798288Z  * [new branch]      security           -> origin/security
+2026-11-30T14:14:04.3799339Z  * [new tag]         v0.1               -> v0.1
+2026-11-30T14:14:04.3800300Z  * [new tag]         v0.2b              -> v0.2b
+2026-11-30T14:14:04.3801267Z  * [new tag]         v0.3               -> v0.3
+2026-11-30T14:14:04.3802195Z  * [new tag]         v0.4               -> v0.4
+2026-11-30T14:14:04.3803103Z  * [new tag]         v0.5               -> v0.5
+2026-11-30T14:14:04.3804282Z  * [new tag]         v0.6               -> v0.6
+2026-11-30T14:14:04.3805399Z  * [new tag]         v1.0               -> v1.0
+2026-11-30T14:14:04.3806384Z  * [new tag]         v1.0-rc.2          -> v1.0-rc.2
+2026-11-30T14:14:04.3807436Z  * [new tag]         v1.0rc1            -> v1.0rc1
+2026-11-30T14:14:04.3808682Z  * [new tag]         v1.1               -> v1.1
+2026-11-30T14:14:04.3809847Z  * [new tag]         v1.1.1             -> v1.1.1
+2026-11-30T14:14:04.3810807Z  * [new tag]         v1.1.2             -> v1.1.2
+2026-11-30T14:14:04.3811741Z  * [new tag]         v1.1.3             -> v1.1.3
+2026-11-30T14:14:04.3812842Z  * [new tag]         v1.1.4             -> v1.1.4
+2026-11-30T14:14:04.3814010Z  * [new tag]         v1.10.0            -> v1.10.0
+2026-11-30T14:14:04.3814997Z  * [new tag]         v1.10.1            -> v1.10.1
+2026-11-30T14:14:04.3816112Z  * [new tag]         v1.11.0            -> v1.11.0
+2026-11-30T14:14:04.3817192Z  * [new tag]         v1.12.0            -> v1.12.0
+2026-11-30T14:14:04.3818149Z  * [new tag]         v1.2               -> v1.2
+2026-11-30T14:14:04.3819091Z  * [new tag]         v1.3.0             -> v1.3.0
+2026-11-30T14:14:04.3820049Z  * [new tag]         v1.4.0             -> v1.4.0
+2026-11-30T14:14:04.3821308Z  * [new tag]         v1.5.0             -> v1.5.0
+2026-11-30T14:14:04.3822308Z  * [new tag]         v1.6.0             -> v1.6.0
+2026-11-30T14:14:04.3823753Z  * [new tag]         v1.6.1             -> v1.6.1
+2026-11-30T14:14:04.3824740Z  * [new tag]         v1.6.2             -> v1.6.2
+2026-11-30T14:14:04.3825672Z  * [new tag]         v1.6.3             -> v1.6.3
+2026-11-30T14:14:04.3826612Z  * [new tag]         v1.7.0             -> v1.7.0
+2026-11-30T14:14:04.3827554Z  * [new tag]         v1.7.1             -> v1.7.1
+2026-11-30T14:14:04.3828490Z  * [new tag]         v1.7.2             -> v1.7.2
+2026-11-30T14:14:04.3829407Z  * [new tag]         v1.7.3             -> v1.7.3
+2026-11-30T14:14:04.3830362Z  * [new tag]         v1.7.4             -> v1.7.4
+2026-11-30T14:14:04.3831339Z  * [new tag]         v1.7.6             -> v1.7.6
+2026-11-30T14:14:04.3832297Z  * [new tag]         v1.7.7             -> v1.7.7
+2026-11-30T14:14:04.3833354Z  * [new tag]         v1.8.0             -> v1.8.0
+2026-11-30T14:14:04.3834299Z  * [new tag]         v1.8.1             -> v1.8.1
+2026-11-30T14:14:04.3835227Z  * [new tag]         v1.8.2             -> v1.8.2
+2026-11-30T14:14:04.3836229Z  * [new tag]         v1.9.0             -> v1.9.0
+2026-11-30T14:14:04.3837180Z  * [new tag]         v1.9.1             -> v1.9.1
+2026-11-30T14:14:04.3838357Z  * [new ref]         d01c9fca17886a5df315cb2610ca96116f23cef9 -> pull/4959/merge
+2026-11-30T14:14:04.3841346Z ##[endgroup]
+2026-11-30T14:14:04.3842457Z ##[group]Determining the checkout info
+2026-11-30T14:14:04.3844129Z ##[endgroup]
+2026-11-30T14:14:04.3844962Z [command]/usr/bin/git sparse-checkout disable
+2026-11-30T14:14:04.3847052Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-30T14:14:04.3849748Z ##[group]Checking out the ref
+2026-11-30T14:14:04.3850878Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/4959/merge
+2026-11-30T14:14:04.3933045Z Note: switching to 'refs/remotes/pull/4959/merge'.
+2026-11-30T14:14:04.3933945Z 
+2026-11-30T14:14:04.3934591Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-30T14:14:04.3936241Z changes and commit them, and you can discard any commits you make in this
+2026-11-30T14:14:04.3937720Z state without impacting any branches by switching back to a branch.
+2026-11-30T14:14:04.3938781Z 
+2026-11-30T14:14:04.3939420Z If you want to create a new branch to retain commits you create, you may
+2026-11-30T14:14:04.3940880Z do so (now or later) by using -c with the switch command. Example:
+2026-11-30T14:14:04.3941651Z 
+2026-11-30T14:14:04.3941978Z   git switch -c <new-branch-name>
+2026-11-30T14:14:04.3942481Z 
+2026-11-30T14:14:04.3942787Z Or undo this operation with:
+2026-11-30T14:14:04.3943426Z 
+2026-11-30T14:14:04.3943715Z   git switch -
+2026-11-30T14:14:04.3944088Z 
+2026-11-30T14:14:04.3944732Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-30T14:14:04.3945873Z 
+2026-11-30T14:14:04.3946875Z HEAD is now at d01c9fc Merge 9f8b6e8c499508186b7e54aabebf5a3ccc888854 into eb4d4b52e5a0cf794e915ac2a62f0b0e3c631fa8
+2026-11-30T14:14:04.3949722Z ##[endgroup]
+2026-11-30T14:14:04.3970135Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T14:14:04.3987921Z d01c9fca17886a5df315cb2610ca96116f23cef9
+2026-11-30T14:14:04.4268403Z ##[group]Run actions/setup-go@v7
+2026-11-30T14:14:04.4269154Z with:
+2026-11-30T14:14:04.4269711Z   go-version: ^1
+2026-11-30T14:14:04.4270328Z   check-latest: false
+2026-11-30T14:14:04.4276371Z   token: ***
+2026-11-30T14:14:04.4276981Z   cache: true
+2026-11-30T14:14:04.4277564Z ##[endgroup]
+2026-11-30T14:14:04.5118302Z ##[group]Installed version
+2026-11-30T14:14:04.5119249Z Setup go version spec ^1
+2026-11-30T14:14:04.5158068Z Found in cache @ /opt/hostedtoolcache/go/1.27.4/x64
+2026-11-30T14:14:04.5159251Z Added go to the path
+2026-11-30T14:14:04.5159942Z Successfully set up Go version ^1
+2026-11-30T14:14:04.5161108Z ##[endgroup]
+2026-11-30T14:14:04.6868755Z [command]/opt/hostedtoolcache/go/1.27.4/x64/bin/go env GOMODCACHE
+2026-11-30T14:14:04.6896828Z [command]/opt/hostedtoolcache/go/1.27.4/x64/bin/go env GOCACHE
+2026-11-30T14:14:04.6916043Z /home/runner/go/pkg/mod
+2026-11-30T14:14:04.6934753Z /home/runner/.cache/go-build
+2026-11-30T14:14:04.8416489Z Cache is not found
+2026-11-30T14:14:04.8439848Z go version go1.27.4 linux/amd64
+2026-11-30T14:14:04.8440444Z 
+2026-11-30T14:14:04.8441754Z ##[group]go env
+2026-11-30T14:14:04.8485591Z AR='ar'
+2026-11-30T14:14:04.8486475Z CC='gcc'
+2026-11-30T14:14:04.8487252Z CGO_CFLAGS='-O2 -g'
+2026-11-30T14:14:04.8488065Z CGO_CPPFLAGS=''
+2026-11-30T14:14:04.8489176Z CGO_CXXFLAGS='-O2 -g'
+2026-11-30T14:14:04.8490198Z CGO_ENABLED='1'
+2026-11-30T14:14:04.8491229Z CGO_FFLAGS='-O2 -g'
+2026-11-30T14:14:04.8492292Z CGO_LDFLAGS='-O2 -g'
+2026-11-30T14:14:04.8493702Z CXX='g++'
+2026-11-30T14:14:04.8494542Z GCCGO='gccgo'
+2026-11-30T14:14:04.8495464Z GO111MODULE=''
+2026-11-30T14:14:04.8496390Z GOAMD64='v1'
+2026-11-30T14:14:04.8497425Z GOARCH='amd64'
+2026-11-30T14:14:04.8498349Z GOAUTH='netrc'
+2026-11-30T14:14:04.8499387Z GOBIN='/home/runner/go/bin'
+2026-11-30T14:14:04.8500539Z GOCACHE='/home/runner/.cache/go-build'
+2026-11-30T14:14:04.8502032Z GOCACHEPROG=''
+2026-11-30T14:14:04.8502953Z GODEBUG=''
+2026-11-30T14:14:04.8504407Z GOENV='/home/runner/.config/go/env'
+2026-11-30T14:14:04.8505801Z GOEXE=''
+2026-11-30T14:14:04.8506853Z GOEXPERIMENT=''
+2026-11-30T14:14:04.8508136Z GOFIPS140='off'
+2026-11-30T14:14:04.8509352Z GOFLAGS=''
+2026-11-30T14:14:04.8512411Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build1784076083=/tmp/go-build -gno-record-gcc-switches'
+2026-11-30T14:14:04.8515822Z GOHOSTARCH='amd64'
+2026-11-30T14:14:04.8517136Z GOHOSTOS='linux'
+2026-11-30T14:14:04.8518241Z GOINSECURE=''
+2026-11-30T14:14:04.8519427Z GOMOD='/home/runner/work/gin/gin/go.mod'
+2026-11-30T14:14:04.8520765Z GOMODCACHE='/home/runner/go/pkg/mod'
+2026-11-30T14:14:04.8522273Z GONOPROXY=''
+2026-11-30T14:14:04.8523007Z GONOSUMDB=''
+2026-11-30T14:14:04.8524254Z GOOS='linux'
+2026-11-30T14:14:04.8525103Z GOPACKAGESDRIVER=''
+2026-11-30T14:14:04.8526278Z GOPATH='/home/runner/go'
+2026-11-30T14:14:04.8527071Z GOPRIVATE=''
+2026-11-30T14:14:04.8528277Z GOPROXY='https://proxy.golang.org,direct'
+2026-11-30T14:14:04.8529577Z GOROOT='/opt/hostedtoolcache/go/1.27.4/x64'
+2026-11-30T14:14:04.8530626Z GOSUMDB='sum.golang.org'
+2026-11-30T14:14:04.8531705Z GOTELEMETRY='local'
+2026-11-30T14:14:04.8532603Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+2026-11-30T14:14:04.8533794Z GOTMPDIR=''
+2026-11-30T14:14:04.8534558Z GOTOOLCHAIN='local'
+2026-11-30T14:14:04.8535587Z GOTOOLDIR='/opt/hostedtoolcache/go/1.27.4/x64/pkg/tool/linux_amd64'
+2026-11-30T14:14:04.8536825Z GOVCS=''
+2026-11-30T14:14:04.8537522Z GOVERSION='go1.27.4'
+2026-11-30T14:14:04.8538344Z GOWORK=''
+2026-11-30T14:14:04.8539412Z PKG_CONFIG='pkg-config'
+2026-11-30T14:14:04.8539994Z 
+2026-11-30T14:14:04.8541066Z ##[endgroup]
+2026-11-30T14:14:04.8740566Z ##[group]Run golangci/golangci-lint-action@v9
+2026-11-30T14:14:04.8741548Z with:
+2026-11-30T14:14:04.8742204Z   version: v2.11
+2026-11-30T14:14:04.8742939Z   args: --verbose
+2026-11-30T14:14:04.8743887Z   install-mode: binary
+2026-11-30T14:14:04.8744758Z   install-only: false
+2026-11-30T14:14:04.8751051Z   github-token: ***
+2026-11-30T14:14:04.8751732Z   verify: true
+2026-11-30T14:14:04.8752403Z   only-new-issues: false
+2026-11-30T14:14:04.8753247Z   skip-cache: false
+2026-11-30T14:14:04.8753996Z   skip-save-cache: false
+2026-11-30T14:14:04.8754825Z   cache-invalidation-interval: 7
+2026-11-30T14:14:04.8755682Z   problem-matchers: false
+2026-11-30T14:14:04.8756434Z env:
+2026-11-30T14:14:04.8757079Z   GOTOOLCHAIN: local
+2026-11-30T14:14:04.8757801Z ##[endgroup]
+2026-11-30T14:14:04.9898905Z ##[group]Restore cache
+2026-11-30T14:14:04.9902851Z Checking for go.mod: go.mod
+2026-11-30T14:14:05.1642924Z Cache hit for: golangci-lint.cache-Linux-2969-dbd982a7787fef4512f574f8639a6aac32087d10
+2026-11-30T14:14:05.4484498Z Received 6050 of 6050 (100.0%), 0.0 MBs/sec
+2026-11-30T14:14:05.4485143Z Cache Size: ~0 MB (6050 B)
+2026-11-30T14:14:05.4521618Z [command]/usr/bin/tar -xf /home/runner/work/_temp/07c1c542-6ce9-4e5c-88fb-4eec5a7896cd/cache.tzst -P -C /home/runner/work/gin/gin --use-compress-program unzstd
+2026-11-30T14:14:05.4600968Z Cache restored successfully
+2026-11-30T14:14:05.4604155Z Restored cache for golangci-lint from key 'golangci-lint.cache-Linux-2969-dbd982a7787fef4512f574f8639a6aac32087d10' in 471ms
+2026-11-30T14:14:05.4615173Z ##[endgroup]
+2026-11-30T14:14:05.4615755Z ##[group]Install
+2026-11-30T14:14:05.4616095Z Finding needed golangci-lint version...
+2026-11-30T14:14:05.5108357Z Requested golangci-lint 'v2.11', using 'v2.11.4', calculation took 50ms
+2026-11-30T14:14:05.5109333Z Installation mode: binary
+2026-11-30T14:14:05.5109910Z Installing golangci-lint binary v2.11.4...
+2026-11-30T14:14:05.5110666Z Downloading binary https://github.com/golangci/golangci-lint/releases/download/v2.11.4/golangci-lint-2.11.4-linux-amd64.tar.gz ...
+2026-11-30T14:14:05.8518013Z [command]/usr/bin/tar xz --overwrite --warning=no-unknown-keyword --overwrite -C /home/runner -f /home/runner/work/_temp/95f338cb-5fbb-470d-870b-d829291054a0
+2026-11-30T14:14:06.0171934Z Installed golangci-lint into /home/runner/golangci-lint-2.11.4-linux-amd64/golangci-lint in 506ms
+2026-11-30T14:14:06.0175187Z ##[endgroup]
+2026-11-30T14:14:06.0178265Z ##[group]run golangci-lint
+2026-11-30T14:14:06.0182298Z Running [/home/runner/golangci-lint-2.11.4-linux-amd64/golangci-lint config path] in [/home/runner/work/gin/gin] ...
+2026-11-30T14:14:06.0845705Z Running [/home/runner/golangci-lint-2.11.4-linux-amd64/golangci-lint config verify] in [/home/runner/work/gin/gin] ...
+2026-11-30T14:14:06.2299006Z Running [/home/runner/golangci-lint-2.11.4-linux-amd64/golangci-lint run  --verbose] in [/home/runner/work/gin/gin] ...
+2026-11-30T14:14:33.4226529Z level=info msg="golangci-lint has version 2.11.4 built with go1.26.1 from 8f3b0c7e on 2026-03-22T17:35:14Z"
+2026-11-30T14:14:33.4227912Z level=info msg="[config_reader] Config search paths: [./ /home/runner/work/gin/gin /home/runner/work/gin /home/runner/work /home/runner /home /]"
+2026-11-30T14:14:33.4228782Z level=info msg="[config_reader] Used config file .golangci.yml"
+2026-11-30T14:14:33.4229404Z level=info msg="[config_reader] Module name \"github.com/gin-gonic/gin\""
+2026-11-30T14:14:33.4230375Z level=info msg="[goenv] Read go env for 2.426688ms: map[string]string{\"GOCACHE\":\"/home/runner/.cache/go-build\", \"GOROOT\":\"/opt/hostedtoolcache/go/1.27.4/x64\"}"
+2026-11-30T14:14:33.4231968Z level=info msg="[lintersdb] Active 23 linters: [asciicheck copyloopvar dogsled durationcheck errcheck errorlint gofmt gofumpt goimports gosec govet ineffassign misspell nakedret nilerr nolintlint perfsprint revive staticcheck testifylint unused usestdlibvars wastedassign]"
+2026-11-30T14:14:33.4234011Z level=info msg="[loader] Go packages loading at mode 8767 (compiled_files|files|deps|exports_file|imports|name|types_sizes) took 26.035829107s"
+2026-11-30T14:14:33.4234899Z level=info msg="[runner/filename_unadjuster] Pre-built 0 adjustments in 16.082459ms"
+2026-11-30T14:14:33.4235695Z panic: file requires newer Go version go1.27 (application built with go1.26) [recovered, repanicked]
+2026-11-30T14:14:33.4236271Z 
+2026-11-30T14:14:33.4236733Z goroutine 2336 [running]:
+2026-11-30T14:14:33.4237260Z sync.(*WaitGroup).Go.func1.1()
+2026-11-30T14:14:33.4238449Z 	sync/waitgroup.go:251 +0x45
+2026-11-30T14:14:33.4238835Z panic({0x154c5a0?, 0x521f05f1910?})
+2026-11-30T14:14:33.4239171Z 	runtime/panic.go:860 +0x13a
+2026-11-30T14:14:33.4239537Z go/types.(*Checker).handleBailout(0x521ee1e3400, 0x521ee9c79b8)
+2026-11-30T14:14:33.4239985Z 	go/types/check.go:473 +0x91
+2026-11-30T14:14:33.4240266Z panic({0x154c5a0?, 0x521f05f1910?})
+2026-11-30T14:14:33.4240645Z 	runtime/panic.go:860 +0x13a
+2026-11-30T14:14:33.4241349Z github.com/golangci/golangci-lint/v2/pkg/goanalysis.(*loadingPackage).convertError(0x521eec57080, {0x1b86660?, 0x521f3e5d880})
+2026-11-30T14:14:33.4242172Z 	github.com/golangci/golangci-lint/v2/pkg/goanalysis/runner_loadingpackage.go:478 +0x6c7
+2026-11-30T14:14:33.4242969Z github.com/golangci/golangci-lint/v2/pkg/goanalysis.(*loadingPackage).loadFromSource.func2({0x1b86660?, 0x521f3e5d880?})
+2026-11-30T14:14:33.4244494Z 	github.com/golangci/golangci-lint/v2/pkg/goanalysis/runner_loadingpackage.go:202 +0x37
+2026-11-30T14:14:33.4245302Z go/types.(*Checker).handleError(0x521ee1e3400, 0x0, {0x1b875a0, 0x521f4957720}, 0x97, {0x521ef6d77c0, 0x45}, 0x0)
+2026-11-30T14:14:33.4246000Z 	go/types/errors.go:221 +0x442
+2026-11-30T14:14:33.4246358Z go/types.(*error_).report(0x521ee9c7738)
+2026-11-30T14:14:33.4246828Z 	go/types/errors.go:148 +0x2cc
+2026-11-30T14:14:33.4247363Z go/types.(*Checker).errorf(0x521ecc9e450?, {0x1b875a0, 0x521f4957720}, 0x6?, {0x18e195c?, 0x1604de0?}, {0x521ee9c7840?, 0x521f609ace0?, 0x4?})
+2026-11-30T14:14:33.4247897Z 	go/types/errors.go:243 +0x150
+2026-11-30T14:14:33.4248304Z go/types.(*Checker).initFiles(0x521ee1e3400, {0x521f2f6efc0, 0x6, 0x521ec956008?})
+2026-11-30T14:14:33.4248694Z 	go/types/check.go:421 +0x797
+2026-11-30T14:14:33.4249012Z go/types.(*Checker).checkFiles(0x521ee1e3400, {0x521f2f6efc0?, 0x6f5fe5?, 0x16b7ea0?})
+2026-11-30T14:14:33.4249481Z 	go/types/check.go:522 +0x18d
+2026-11-30T14:14:33.4249871Z go/types.(*Checker).Files(0x16033e0?, {0x521f2f6efc0?, 0x521ef914b40?, 0x5?})
+2026-11-30T14:14:33.4250180Z 	go/types/check.go:491 +0x75
+2026-11-30T14:14:33.4250558Z github.com/golangci/golangci-lint/v2/pkg/goanalysis.(*loadingPackage).loadFromSource(0x521eec57080, 0x2)
+2026-11-30T14:14:33.4251077Z 	github.com/golangci/golangci-lint/v2/pkg/goanalysis/runner_loadingpackage.go:208 +0x73a
+2026-11-30T14:14:33.4251615Z github.com/golangci/golangci-lint/v2/pkg/goanalysis.(*loadingPackage).loadImportedPackageWithFacts(0x521eec57080, 0x2)
+2026-11-30T14:14:33.4252358Z 	github.com/golangci/golangci-lint/v2/pkg/goanalysis/runner_loadingpackage.go:335 +0xe5
+2026-11-30T14:14:33.4252998Z github.com/golangci/golangci-lint/v2/pkg/goanalysis.(*loadingPackage).loadWithFacts(0x521ef00bda0?, 0x521ef00bce8?)
+2026-11-30T14:14:33.4253880Z 	github.com/golangci/golangci-lint/v2/pkg/goanalysis/runner_loadingpackage.go:315 +0x128
+2026-11-30T14:14:33.4254619Z github.com/golangci/golangci-lint/v2/pkg/goanalysis.(*loadingPackage).analyze(0x521eec57080, {0x1b96ca8, 0x521edc180a0}, 0x521eeb236f0, 0x2, 0x521eeb24c40)
+2026-11-30T14:14:33.4255544Z 	github.com/golangci/golangci-lint/v2/pkg/goanalysis/runner_loadingpackage.go:74 +0x145
+2026-11-30T14:14:33.4256157Z github.com/golangci/golangci-lint/v2/pkg/goanalysis.(*loadingPackage).analyzeRecursive.func1()
+2026-11-30T14:14:33.4256768Z 	github.com/golangci/golangci-lint/v2/pkg/goanalysis/runner_loadingpackage.go:57 +0x188
+2026-11-30T14:14:33.4257221Z sync.(*Once).doSlow(0x7009090a7b203631?, 0x746d662863696e61?)
+2026-11-30T14:14:33.4257557Z 	sync/once.go:78 +0xac
+2026-11-30T14:14:33.4257814Z sync.(*Once).Do(...)
+2026-11-30T14:14:33.4258105Z 	sync/once.go:69
+2026-11-30T14:14:33.4258874Z github.com/golangci/golangci-lint/v2/pkg/goanalysis.(*loadingPackage).analyzeRecursive(0x26206e7275746572?, {0x1b96ca8?, 0x521edc180a0?}, 0x0?, 0x0?, 0x0?)
+2026-11-30T14:14:33.4259603Z 	github.com/golangci/golangci-lint/v2/pkg/goanalysis/runner_loadingpackage.go:45 +0x59
+2026-11-30T14:14:33.4260169Z github.com/golangci/golangci-lint/v2/pkg/goanalysis.(*loadingPackage).analyzeRecursive.func1.1()
+2026-11-30T14:14:33.4260784Z 	github.com/golangci/golangci-lint/v2/pkg/goanalysis/runner_loadingpackage.go:51 +0x2b
+2026-11-30T14:14:33.4261193Z sync.(*WaitGroup).Go.func1()
+2026-11-30T14:14:33.4261478Z 	sync/waitgroup.go:258 +0x4a
+2026-11-30T14:14:33.4261797Z created by sync.(*WaitGroup).Go in goroutine 2330
+2026-11-30T14:14:33.4262151Z 	sync/waitgroup.go:238 +0x73
+2026-11-30T14:14:33.4262319Z 
+2026-11-30T14:14:33.4278630Z ##[error]golangci-lint exit with code 2
+2026-11-30T14:14:33.4284456Z Ran golangci-lint in 27193ms
+2026-11-30T14:14:33.4284911Z ##[endgroup]
+2026-11-30T14:14:33.4398528Z Post job cleanup.
+2026-11-30T14:14:33.5498646Z Cache hit occurred on the primary key golangci-lint.cache-Linux-2969-dbd982a7787fef4512f574f8639a6aac32087d10, not saving cache.
+2026-11-30T14:14:33.5614544Z Post job cleanup.
+2026-11-30T14:14:33.6239068Z [command]/usr/bin/git version
+2026-11-30T14:14:33.6265696Z git version 2.56.1
+2026-11-30T14:14:33.6288941Z Temporarily overriding HOME='/home/runner/work/_temp/07013bd6-3c1b-42a3-817a-10c577d7ed4e' before making global git config changes
+2026-11-30T14:14:33.6289812Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T14:14:33.6292004Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gin/gin
+2026-11-30T14:14:33.6314048Z Removing SSH command configuration
+2026-11-30T14:14:33.6318591Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T14:14:33.6344551Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T14:14:33.6521836Z Removing HTTP extra header
+2026-11-30T14:14:33.6526144Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T14:14:33.6547741Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T14:14:33.6710552Z Removing includeIf entries pointing to credentials config files
+2026-11-30T14:14:33.6713899Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T14:14:33.6730156Z includeif.gitdir:/home/runner/work/gin/gin/.git.path
+2026-11-30T14:14:33.6730639Z includeif.gitdir:/home/runner/work/gin/gin/.git/worktrees/*.path
+2026-11-30T14:14:33.6731029Z includeif.gitdir:/github/workspace/.git.path
+2026-11-30T14:14:33.6731398Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-30T14:14:33.6735686Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/gin/gin/.git.path
+2026-11-30T14:14:33.6750329Z /home/runner/work/_temp/git-credentials-66dc83c1-8986-4233-a040-937cc020c6db.config
+2026-11-30T14:14:33.6757120Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/gin/gin/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-66dc83c1\-8986\-4233\-a040\-937cc020c6db\.config
+2026-11-30T14:14:33.6786183Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/gin/gin/.git/worktrees/*.path
+2026-11-30T14:14:33.6801338Z /home/runner/work/_temp/git-credentials-66dc83c1-8986-4233-a040-937cc020c6db.config
+2026-11-30T14:14:33.6807987Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/gin/gin/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-66dc83c1\-8986\-4233\-a040\-937cc020c6db\.config
+2026-11-30T14:14:33.6831041Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-30T14:14:33.6845657Z /github/runner_temp/git-credentials-66dc83c1-8986-4233-a040-937cc020c6db.config
+2026-11-30T14:14:33.6850280Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-66dc83c1\-8986\-4233\-a040\-937cc020c6db\.config
+2026-11-30T14:14:33.6874425Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-30T14:14:33.6889292Z /github/runner_temp/git-credentials-66dc83c1-8986-4233-a040-937cc020c6db.config
+2026-11-30T14:14:33.6894411Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-66dc83c1\-8986\-4233\-a040\-937cc020c6db\.config
+2026-11-30T14:14:33.6918303Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T14:14:33.7078472Z Removing credentials config '/home/runner/work/_temp/git-credentials-66dc83c1-8986-4233-a040-937cc020c6db.config'
+2026-11-30T14:14:33.7181243Z Cleaning up orphan processes

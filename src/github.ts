@@ -1,0 +1,80 @@
+/** GitHub Actions URL parsing + (optional) API access. The only host we talk to is api.github.com. */
+
+export interface RunRef { owner: string; repo: string; runId?: number; jobId?: number }
+
+const NAME = '[A-Za-z0-9_.-]+';
+
+export function parseGithubUrl(input: string): RunRef | null {
+  const s = input.trim();
+  if (!s || /\s/.test(s) || s.length > 400) return null;
+  let u: URL;
+  try { u = new URL(/^https?:\/\//i.test(s) ? s : 'https://' + s); } catch { return null; }
+  if (u.hostname !== 'github.com' && u.hostname !== 'www.github.com') return null;
+  const path = u.pathname;
+  let m = new RegExp(`^/(${NAME})/(${NAME})/actions/runs/(\\d+)(?:/attempts/\\d+)?(?:/job/(\\d+))?/?$`).exec(path);
+  if (m) return { owner: m[1], repo: m[2], runId: Number(m[3]), jobId: m[4] ? Number(m[4]) : undefined };
+  m = new RegExp(`^/(${NAME})/(${NAME})/runs/(\\d+)/?$`).exec(path); // check-run URL == job id
+  if (m) return { owner: m[1], repo: m[2], jobId: Number(m[3]) };
+  m = new RegExp(`^/(${NAME})/(${NAME})/pull/\\d+/checks$`).exec(path);
+  const cr = u.searchParams.get('check_run_id');
+  if (m && cr && /^\d+$/.test(cr)) return { owner: m[1], repo: m[2], jobId: Number(cr) };
+  return null;
+}
+
+export interface Step { name: string; conclusion: string | null; number: number }
+export interface Job { id: number; name: string; conclusion: string | null; html_url: string; steps: Step[]; started_at?: string; completed_at?: string }
+export interface RunInfo { name: string; display_title: string; conclusion: string | null; head_branch: string; html_url: string; event: string; run_attempt: number; created_at: string }
+export interface Annotation { path: string; start_line: number; end_line: number; message: string; title: string; annotation_level: string }
+
+export class GhError extends Error {
+  constructor(public kind: 'not-found' | 'rate-limit' | 'auth' | 'network' | 'forbidden' | 'other', msg: string) { super(msg); }
+}
+
+const API = 'https://api.github.com';
+
+async function gh(path: string, token?: string, accept = 'application/vnd.github+json'): Promise<Response> {
+  const headers: Record<string, string> = { Accept: accept, 'X-GitHub-Api-Version': '2022-11-28' };
+  if (token) headers.Authorization = `Bearer ${token}`;
+  let res: Response;
+  try {
+    res = await fetch(API + path, { headers });
+  } catch {
+    throw new GhError('network', 'Could not reach api.github.com (offline, blocked, or CORS).');
+  }
+  if (res.ok) return res;
+  if (res.status === 404) throw new GhError('not-found', 'Not found. The repository may be private, or the run/job does not exist.');
+  if (res.status === 401) throw new GhError('auth', 'GitHub rejected the token (401).');
+  if (res.status === 403 || res.status === 429) {
+    const rem = res.headers.get('x-ratelimit-remaining');
+    if (rem === '0') throw new GhError('rate-limit', 'GitHub API rate limit reached (60 requests/hour without a token). Try again later or paste a log instead.');
+    throw new GhError('forbidden', token ? 'GitHub denied access (403). The token may lack "Actions: read" on this repository.' : 'GitHub requires authentication for this request (403).');
+  }
+  throw new GhError('other', `GitHub API error ${res.status}.`);
+}
+
+export async function fetchRun(ref: RunRef, token?: string): Promise<{ run?: RunInfo; jobs: Job[] }> {
+  const base = `/repos/${ref.owner}/${ref.repo}`;
+  if (ref.runId) {
+    const [runRes, jobsRes] = await Promise.all([gh(`${base}/actions/runs/${ref.runId}`, token), gh(`${base}/actions/runs/${ref.runId}/jobs?per_page=100&filter=latest`, token)]);
+    const run = (await runRes.json()) as RunInfo;
+    const jobs = ((await jobsRes.json()) as { jobs: Job[] }).jobs;
+    return { run, jobs };
+  }
+  const job = (await (await gh(`${base}/actions/jobs/${ref.jobId}`, token)).json()) as Job;
+  return { jobs: [job] };
+}
+
+export async function fetchAnnotations(ref: RunRef, jobId: number, token?: string): Promise<Annotation[]> {
+  try {
+    const r = await gh(`/repos/${ref.owner}/${ref.repo}/check-runs/${jobId}/annotations?per_page=50`, token);
+    return (await r.json()) as Annotation[];
+  } catch {
+    return [];
+  }
+}
+
+/** Needs a token: GitHub does not serve job logs to anonymous callers, even for public repos. */
+export async function fetchJobLog(ref: RunRef, jobId: number, token: string): Promise<string> {
+  const res = await gh(`/repos/${ref.owner}/${ref.repo}/actions/jobs/${jobId}/logs`, token, '*/*');
+  return await res.text();
+}

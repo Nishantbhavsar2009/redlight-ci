@@ -1,0 +1,369 @@
+2026-11-30T17:10:41.1910870Z Current runner version: '2.338.2'
+2026-11-30T17:10:41.1934623Z ##[group]Runner Image Provisioner
+2026-11-30T17:10:41.1935463Z Hosted Compute Agent
+2026-11-30T17:10:41.1936162Z Version: 20261111.635
+2026-11-30T17:10:41.1936747Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T17:10:41.1937461Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T17:10:41.1938104Z Worker ID: {62ccfe53-ea7b-47e2-9da7-e23a679c7a46}
+2026-11-30T17:10:41.1938735Z Region: westus2
+2026-11-30T17:10:41.1939303Z Cloud: Azure
+2026-11-30T17:10:41.1939795Z ##[endgroup]
+2026-11-30T17:10:41.1941248Z ##[group]Operating System
+2026-11-30T17:10:41.1941862Z Ubuntu
+2026-11-30T17:10:41.1942343Z 26.04.1
+2026-11-30T17:10:41.1942853Z LTS
+2026-11-30T17:10:41.1943333Z ##[endgroup]
+2026-11-30T17:10:41.1943853Z ##[group]Runner Image
+2026-11-30T17:10:41.1944426Z Image: ubuntu-26.04
+2026-11-30T17:10:41.1944945Z Version: 20261122.9.1
+2026-11-30T17:10:41.1946405Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-30T17:10:41.1947802Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-30T17:10:41.1948692Z ##[endgroup]
+2026-11-30T17:10:41.1949730Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T17:10:41.1951788Z Contents: read
+2026-11-30T17:10:41.1952350Z Metadata: read
+2026-11-30T17:10:41.1952935Z ##[endgroup]
+2026-11-30T17:10:41.1954905Z Secret source: None
+2026-11-30T17:10:41.1955787Z Cache mode: write
+2026-11-30T17:10:41.1957061Z Prepare workflow directory
+2026-11-30T17:10:41.2324370Z Prepare all required actions
+2026-11-30T17:10:41.2373642Z Getting action download info
+2026-11-30T17:10:41.6090448Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-30T17:10:41.6788713Z Download action repository 'actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1' (SHA:949feb2413d6458794dcd2491c4babbbce0c15c1)
+2026-11-30T17:10:41.7324489Z Download action repository 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+2026-11-30T17:10:41.8891808Z Complete job name: lint-js-and-md
+2026-11-30T17:10:41.9778033Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-11-30T17:10:41.9779115Z with:
+2026-11-30T17:10:41.9779628Z   persist-credentials: false
+2026-11-30T17:10:41.9780191Z   repository: nodejs/node
+2026-11-30T17:10:41.9784179Z   token: ***
+2026-11-30T17:10:41.9784653Z   ssh-strict: true
+2026-11-30T17:10:41.9785140Z   ssh-user: git
+2026-11-30T17:10:41.9785620Z   clean: true
+2026-11-30T17:10:41.9786311Z   sparse-checkout-cone-mode: true
+2026-11-30T17:10:41.9786933Z   fetch-depth: 1
+2026-11-30T17:10:41.9787449Z   fetch-tags: false
+2026-11-30T17:10:41.9787990Z   show-progress: true
+2026-11-30T17:10:41.9788523Z   lfs: false
+2026-11-30T17:10:41.9789004Z   submodules: false
+2026-11-30T17:10:41.9789532Z   set-safe-directory: true
+2026-11-30T17:10:41.9790099Z   allow-unsafe-pr-checkout: false
+2026-11-30T17:10:41.9791497Z env:
+2026-11-30T17:10:41.9792007Z   PYTHON_VERSION: 3.15
+2026-11-30T17:10:41.9792551Z   NODE_VERSION: lts/*
+2026-11-30T17:10:41.9793074Z ##[endgroup]
+2026-11-30T17:10:42.2136194Z Syncing repository: nodejs/node
+2026-11-30T17:10:42.2138535Z ##[group]Getting Git version info
+2026-11-30T17:10:42.2139334Z Working directory is '/home/runner/work/node/node'
+2026-11-30T17:10:42.2140376Z [command]/usr/bin/git version
+2026-11-30T17:10:42.2141006Z git version 2.56.1
+2026-11-30T17:10:42.2153772Z ##[endgroup]
+2026-11-30T17:10:42.2163641Z Temporarily overriding HOME='/home/runner/work/_temp/f733d314-ae2c-45e1-b175-79b57a815388' before making global git config changes
+2026-11-30T17:10:42.2165413Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T17:10:42.2168711Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/node/node
+2026-11-30T17:10:42.2217990Z Deleting the contents of '/home/runner/work/node/node'
+2026-11-30T17:10:42.2220685Z ##[group]Determining repository object format
+2026-11-30T17:10:42.2222192Z ##[endgroup]
+2026-11-30T17:10:42.2223075Z ##[group]Initializing the repository
+2026-11-30T17:10:42.2225920Z [command]/usr/bin/git init /home/runner/work/node/node
+2026-11-30T17:10:42.2300749Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T17:10:42.2302233Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T17:10:42.2303495Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T17:10:42.2304593Z hint: call:
+2026-11-30T17:10:42.2305322Z hint:
+2026-11-30T17:10:42.2306256Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T17:10:42.2307306Z hint:
+2026-11-30T17:10:42.2308054Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T17:10:42.2309601Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T17:10:42.2311319Z hint:
+2026-11-30T17:10:42.2312074Z hint: 	git branch -m <name>
+2026-11-30T17:10:42.2312683Z hint:
+2026-11-30T17:10:42.2313989Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T17:10:42.2315515Z Initialized empty Git repository in /home/runner/work/node/node/.git/
+2026-11-30T17:10:42.2321808Z [command]/usr/bin/git remote add origin https://github.com/nodejs/node
+2026-11-30T17:10:42.2363901Z ##[endgroup]
+2026-11-30T17:10:42.2365616Z ##[group]Disabling automatic garbage collection
+2026-11-30T17:10:42.2366972Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T17:10:42.2393184Z ##[endgroup]
+2026-11-30T17:10:42.2394618Z ##[group]Setting up auth
+2026-11-30T17:10:42.2417443Z Removing SSH command configuration
+2026-11-30T17:10:42.2419457Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T17:10:42.2428032Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T17:10:42.2767254Z Removing HTTP extra header
+2026-11-30T17:10:42.2773260Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T17:10:42.2806335Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T17:10:42.3021031Z Removing includeIf entries pointing to credentials config files
+2026-11-30T17:10:42.3026961Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T17:10:42.3055409Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T17:10:42.3260850Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-e81fb78a-7214-42f6-8ee2-2504a8e6d845.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T17:10:42.3290874Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/node/node/.git.path /home/runner/work/_temp/git-credentials-e81fb78a-7214-42f6-8ee2-2504a8e6d845.config
+2026-11-30T17:10:42.3316921Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/node/node/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-e81fb78a-7214-42f6-8ee2-2504a8e6d845.config
+2026-11-30T17:10:42.3345399Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-e81fb78a-7214-42f6-8ee2-2504a8e6d845.config
+2026-11-30T17:10:42.3370444Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-e81fb78a-7214-42f6-8ee2-2504a8e6d845.config
+2026-11-30T17:10:42.3394385Z ##[endgroup]
+2026-11-30T17:10:42.3396159Z ##[group]Fetching the repository
+2026-11-30T17:10:42.3402429Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +dcbecf341759b133db19c696038dea990faf0b39:refs/remotes/pull/66740/merge
+2026-11-30T17:10:59.5674208Z From https://github.com/nodejs/node
+2026-11-30T17:10:59.5680112Z  * [new ref]           dcbecf341759b133db19c696038dea990faf0b39 -> pull/66740/merge
+2026-11-30T17:10:59.5682270Z ##[endgroup]
+2026-11-30T17:10:59.5683086Z ##[group]Determining the checkout info
+2026-11-30T17:10:59.5683983Z ##[endgroup]
+2026-11-30T17:10:59.5686414Z [command]/usr/bin/git sparse-checkout disable
+2026-11-30T17:10:59.5733022Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-30T17:10:59.5757784Z ##[group]Checking out the ref
+2026-11-30T17:10:59.5761862Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/66740/merge
+2026-11-30T17:11:00.7404177Z Updating files:  28% (16250/57535)
+2026-11-30T17:11:00.7706783Z Updating files:  29% (16686/57535)
+2026-11-30T17:11:00.8047903Z Updating files:  30% (17261/57535)
+2026-11-30T17:11:00.8578415Z Updating files:  31% (17836/57535)
+2026-11-30T17:11:00.9125230Z Updating files:  32% (18412/57535)
+2026-11-30T17:11:00.9558750Z Updating files:  33% (18987/57535)
+2026-11-30T17:11:00.9991814Z Updating files:  34% (19562/57535)
+2026-11-30T17:11:01.0400589Z Updating files:  35% (20138/57535)
+2026-11-30T17:11:01.0894564Z Updating files:  36% (20713/57535)
+2026-11-30T17:11:01.1052619Z Updating files:  37% (21288/57535)
+2026-11-30T17:11:01.1206393Z Updating files:  38% (21864/57535)
+2026-11-30T17:11:01.1350044Z Updating files:  39% (22439/57535)
+2026-11-30T17:11:01.1509425Z Updating files:  40% (23014/57535)
+2026-11-30T17:11:01.1625603Z Updating files:  41% (23590/57535)
+2026-11-30T17:11:01.1792135Z Updating files:  42% (24165/57535)
+2026-11-30T17:11:01.1937135Z Updating files:  43% (24741/57535)
+2026-11-30T17:11:01.2102719Z Updating files:  44% (25316/57535)
+2026-11-30T17:11:01.2276387Z Updating files:  45% (25891/57535)
+2026-11-30T17:11:01.2432728Z Updating files:  46% (26467/57535)
+2026-11-30T17:11:01.2570293Z Updating files:  47% (27042/57535)
+2026-11-30T17:11:01.2734555Z Updating files:  48% (27617/57535)
+2026-11-30T17:11:01.2889293Z Updating files:  49% (28193/57535)
+2026-11-30T17:11:01.3031840Z Updating files:  50% (28768/57535)
+2026-11-30T17:11:01.3177522Z Updating files:  51% (29343/57535)
+2026-11-30T17:11:01.3314853Z Updating files:  52% (29919/57535)
+2026-11-30T17:11:01.3444962Z Updating files:  53% (30494/57535)
+2026-11-30T17:11:01.3626474Z Updating files:  54% (31069/57535)
+2026-11-30T17:11:01.3780029Z Updating files:  55% (31645/57535)
+2026-11-30T17:11:01.3941424Z Updating files:  56% (32220/57535)
+2026-11-30T17:11:01.4097030Z Updating files:  57% (32795/57535)
+2026-11-30T17:11:01.4315005Z Updating files:  58% (33371/57535)
+2026-11-30T17:11:01.4681940Z Updating files:  59% (33946/57535)
+2026-11-30T17:11:01.5684176Z Updating files:  60% (34521/57535)
+2026-11-30T17:11:01.5874908Z Updating files:  61% (35097/57535)
+2026-11-30T17:11:01.6058226Z Updating files:  62% (35672/57535)
+2026-11-30T17:11:01.6151792Z Updating files:  63% (36248/57535)
+2026-11-30T17:11:01.6396731Z Updating files:  63% (36362/57535)
+2026-11-30T17:11:01.6633763Z Updating files:  64% (36823/57535)
+2026-11-30T17:11:01.7035203Z Updating files:  65% (37398/57535)
+2026-11-30T17:11:01.7265829Z Updating files:  66% (37974/57535)
+2026-11-30T17:11:01.7390394Z Updating files:  67% (38549/57535)
+2026-11-30T17:11:01.7531064Z Updating files:  68% (39124/57535)
+2026-11-30T17:11:01.7698081Z Updating files:  69% (39700/57535)
+2026-11-30T17:11:01.8392553Z Updating files:  70% (40275/57535)
+2026-11-30T17:11:01.8732514Z Updating files:  71% (40850/57535)
+2026-11-30T17:11:01.8993758Z Updating files:  72% (41426/57535)
+2026-11-30T17:11:01.9314380Z Updating files:  73% (42001/57535)
+2026-11-30T17:11:02.0257620Z Updating files:  74% (42576/57535)
+2026-11-30T17:11:02.0663123Z Updating files:  75% (43152/57535)
+2026-11-30T17:11:02.0816592Z Updating files:  76% (43727/57535)
+2026-11-30T17:11:02.0953570Z Updating files:  77% (44302/57535)
+2026-11-30T17:11:02.1071139Z Updating files:  78% (44878/57535)
+2026-11-30T17:11:02.1397121Z Updating files:  79% (45453/57535)
+2026-11-30T17:11:02.1836701Z Updating files:  80% (46028/57535)
+2026-11-30T17:11:02.1997866Z Updating files:  81% (46604/57535)
+2026-11-30T17:11:02.2176511Z Updating files:  82% (47179/57535)
+2026-11-30T17:11:02.2575177Z Updating files:  83% (47755/57535)
+2026-11-30T17:11:02.2748042Z Updating files:  84% (48330/57535)
+2026-11-30T17:11:02.2901650Z Updating files:  85% (48905/57535)
+2026-11-30T17:11:02.3117414Z Updating files:  86% (49481/57535)
+2026-11-30T17:11:02.3252295Z Updating files:  87% (50056/57535)
+2026-11-30T17:11:02.3445141Z Updating files:  88% (50631/57535)
+2026-11-30T17:11:02.3629577Z Updating files:  89% (51207/57535)
+2026-11-30T17:11:02.3787428Z Updating files:  90% (51782/57535)
+2026-11-30T17:11:02.3949606Z Updating files:  91% (52357/57535)
+2026-11-30T17:11:02.4104194Z Updating files:  92% (52933/57535)
+2026-11-30T17:11:02.4268893Z Updating files:  93% (53508/57535)
+2026-11-30T17:11:02.4435443Z Updating files:  94% (54083/57535)
+2026-11-30T17:11:02.4645852Z Updating files:  95% (54659/57535)
+2026-11-30T17:11:02.4816536Z Updating files:  96% (55234/57535)
+2026-11-30T17:11:02.4996808Z Updating files:  97% (55809/57535)
+2026-11-30T17:11:02.5128603Z Updating files:  98% (56385/57535)
+2026-11-30T17:11:02.5449274Z Updating files:  99% (56960/57535)
+2026-11-30T17:11:02.5450185Z Updating files: 100% (57535/57535)
+2026-11-30T17:11:02.5451016Z Updating files: 100% (57535/57535), done.
+2026-11-30T17:11:02.6009713Z Note: switching to 'refs/remotes/pull/66740/merge'.
+2026-11-30T17:11:02.6010431Z 
+2026-11-30T17:11:02.6010778Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-30T17:11:02.6011642Z changes and commit them, and you can discard any commits you make in this
+2026-11-30T17:11:02.6012525Z state without impacting any branches by switching back to a branch.
+2026-11-30T17:11:02.6013040Z 
+2026-11-30T17:11:02.6013382Z If you want to create a new branch to retain commits you create, you may
+2026-11-30T17:11:02.6014240Z do so (now or later) by using -c with the switch command. Example:
+2026-11-30T17:11:02.6014720Z 
+2026-11-30T17:11:02.6015152Z   git switch -c <new-branch-name>
+2026-11-30T17:11:02.6015478Z 
+2026-11-30T17:11:02.6015658Z Or undo this operation with:
+2026-11-30T17:11:02.6016160Z 
+2026-11-30T17:11:02.6016322Z   git switch -
+2026-11-30T17:11:02.6016506Z 
+2026-11-30T17:11:02.6016851Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-30T17:11:02.6017372Z 
+2026-11-30T17:11:02.6018015Z HEAD is now at dcbecf34 Merge 51076d267d027d63c551c4ded5120ff52386adde into 4dd5396fb0dd4cbac0e48aec73afbf4748ffed1a
+2026-11-30T17:11:02.6070591Z ##[endgroup]
+2026-11-30T17:11:02.6116992Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T17:11:02.6142923Z dcbecf341759b133db19c696038dea990faf0b39
+2026-11-30T17:11:02.6152611Z ##[group]Removing auth
+2026-11-30T17:11:02.6153008Z Removing SSH command configuration
+2026-11-30T17:11:02.6157674Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T17:11:02.6183806Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T17:11:02.6461100Z Removing HTTP extra header
+2026-11-30T17:11:02.6487134Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T17:11:02.6505192Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T17:11:02.6773439Z Removing includeIf entries pointing to credentials config files
+2026-11-30T17:11:02.6783403Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T17:11:02.6800044Z includeif.gitdir:/home/runner/work/node/node/.git.path
+2026-11-30T17:11:02.6801294Z includeif.gitdir:/home/runner/work/node/node/.git/worktrees/*.path
+2026-11-30T17:11:02.6802048Z includeif.gitdir:/github/workspace/.git.path
+2026-11-30T17:11:02.6802653Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-30T17:11:02.6809591Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/node/node/.git.path
+2026-11-30T17:11:02.6829807Z /home/runner/work/_temp/git-credentials-e81fb78a-7214-42f6-8ee2-2504a8e6d845.config
+2026-11-30T17:11:02.6848870Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/node/node/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-e81fb78a\-7214\-42f6\-8ee2\-2504a8e6d845\.config
+2026-11-30T17:11:02.6881134Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/node/node/.git/worktrees/*.path
+2026-11-30T17:11:02.6899725Z /home/runner/work/_temp/git-credentials-e81fb78a-7214-42f6-8ee2-2504a8e6d845.config
+2026-11-30T17:11:02.6912909Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/node/node/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-e81fb78a\-7214\-42f6\-8ee2\-2504a8e6d845\.config
+2026-11-30T17:11:02.6942137Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-30T17:11:02.6960406Z /github/runner_temp/git-credentials-e81fb78a-7214-42f6-8ee2-2504a8e6d845.config
+2026-11-30T17:11:02.6969980Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-e81fb78a\-7214\-42f6\-8ee2\-2504a8e6d845\.config
+2026-11-30T17:11:02.7000629Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-30T17:11:02.7018607Z /github/runner_temp/git-credentials-e81fb78a-7214-42f6-8ee2-2504a8e6d845.config
+2026-11-30T17:11:02.7025230Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-e81fb78a\-7214\-42f6\-8ee2\-2504a8e6d845\.config
+2026-11-30T17:11:02.7052787Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T17:11:02.7329406Z Removing credentials config '/home/runner/work/_temp/git-credentials-e81fb78a-7214-42f6-8ee2-2504a8e6d845.config'
+2026-11-30T17:11:02.7339049Z ##[endgroup]
+2026-11-30T17:11:02.7635474Z ##[group]Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+2026-11-30T17:11:02.7635868Z with:
+2026-11-30T17:11:02.7636222Z   node-version: lts/*
+2026-11-30T17:11:02.7636453Z   cache: npm
+2026-11-30T17:11:02.7636923Z   cache-dependency-path: tools/doc/package-lock.json
+tools/eslint/package-lock.json
+tools/lint-md/package-lock.json
+
+2026-11-30T17:11:02.7637537Z   check-latest: false
+2026-11-30T17:11:02.7640090Z   token: ***
+2026-11-30T17:11:02.7640313Z   package-manager-cache: true
+2026-11-30T17:11:02.7640562Z env:
+2026-11-30T17:11:02.7640765Z   PYTHON_VERSION: 3.15
+2026-11-30T17:11:02.7641007Z   NODE_VERSION: lts/*
+2026-11-30T17:11:02.7641300Z ##[endgroup]
+2026-11-30T17:11:02.8832980Z Attempt to resolve LTS alias from manifest...
+2026-11-30T17:11:03.8241208Z Found in cache @ /opt/hostedtoolcache/node/26.13.1/x64
+2026-11-30T17:11:04.3343421Z ##[group]Environment details
+2026-11-30T17:11:05.7427468Z node: v26.13.1
+2026-11-30T17:11:05.7427965Z npm: 11.20.0
+2026-11-30T17:11:05.7428474Z yarn: 1.22.22
+2026-11-30T17:11:05.7429279Z ##[endgroup]
+2026-11-30T17:11:05.7448198Z [command]/opt/hostedtoolcache/node/26.13.1/x64/bin/npm config get cache
+2026-11-30T17:11:05.9421430Z /home/runner/.npm
+2026-11-30T17:11:06.1849589Z Cache hit for: node-cache-Linux-x64-npm-fe7534dbb75f598b88334851270f15fa3480e6f47a00994f3b94935c4522a1c3
+2026-11-30T17:11:07.4693630Z Received 12582912 of 64056794 (19.6%), 12.0 MBs/sec
+2026-11-30T17:11:08.4703984Z Received 59862490 of 64056794 (93.5%), 28.5 MBs/sec
+2026-11-30T17:11:09.2619684Z Received 64056794 of 64056794 (100.0%), 21.9 MBs/sec
+2026-11-30T17:11:09.2620654Z Cache Size: ~61 MB (64056794 B)
+2026-11-30T17:11:09.2737994Z [command]/usr/bin/tar -xf /home/runner/work/_temp/fc8e3247-57ff-4d17-abc2-1a3b0343d7d9/cache.tzst -P -C /home/runner/work/node/node --use-compress-program unzstd
+2026-11-30T17:11:09.4045568Z Cache restored successfully
+2026-11-30T17:11:09.4073765Z Cache restored from key: node-cache-Linux-x64-npm-fe7534dbb75f598b88334851270f15fa3480e6f47a00994f3b94935c4522a1c3
+2026-11-30T17:11:09.5319049Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-11-30T17:11:09.5319419Z with:
+2026-11-30T17:11:09.5319628Z   path: .eslintcache
+2026-11-30T17:11:09.5320247Z   key: eslint-Linux-v26.13.1-afec65f2ca6ff99a7ed30e8ad6e5af92d0fe9bbd072d884e64f3c4f8fab4631a-dcbecf341759b133db19c696038dea990faf0b39
+2026-11-30T17:11:09.5321137Z   restore-keys: eslint-Linux-v26.13.1-afec65f2ca6ff99a7ed30e8ad6e5af92d0fe9bbd072d884e64f3c4f8fab4631a-
+2026-11-30T17:11:09.5321660Z   enableCrossOsArchive: false
+2026-11-30T17:11:09.5321926Z   fail-on-cache-miss: false
+2026-11-30T17:11:09.5322192Z   lookup-only: false
+2026-11-30T17:11:09.5322413Z   save-always: false
+2026-11-30T17:11:09.5322624Z env:
+2026-11-30T17:11:09.5322824Z   PYTHON_VERSION: 3.15
+2026-11-30T17:11:09.5323060Z   NODE_VERSION: lts/*
+2026-11-30T17:11:09.5323524Z   cache-prefix: eslint-Linux-v26.13.1-afec65f2ca6ff99a7ed30e8ad6e5af92d0fe9bbd072d884e64f3c4f8fab4631a
+2026-11-30T17:11:09.5324020Z ##[endgroup]
+2026-11-30T17:11:09.8883718Z Cache hit for restore-key: eslint-Linux-v26.13.1-afec65f2ca6ff99a7ed30e8ad6e5af92d0fe9bbd072d884e64f3c4f8fab4631a-eecd2dee1a6a4175131f523690b2d4701e20341e
+2026-11-30T17:11:10.7295782Z Received 431544 of 431544 (100.0%), 0.7 MBs/sec
+2026-11-30T17:11:10.7299723Z Cache Size: ~0 MB (431544 B)
+2026-11-30T17:11:10.7326568Z [command]/usr/bin/tar -xf /home/runner/work/_temp/b2c286d1-8131-47b5-81ba-1507f2068770/cache.tzst -P -C /home/runner/work/node/node --use-compress-program unzstd
+2026-11-30T17:11:10.7426764Z Cache restored successfully
+2026-11-30T17:11:10.7576151Z Cache restored from key: eslint-Linux-v26.13.1-afec65f2ca6ff99a7ed30e8ad6e5af92d0fe9bbd072d884e64f3c4f8fab4631a-eecd2dee1a6a4175131f523690b2d4701e20341e
+2026-11-30T17:11:10.7660782Z ##[group]Run set +e
+2026-11-30T17:11:10.7661137Z ^[[36;1mset +e^[[0m
+2026-11-30T17:11:10.7661568Z ^[[36;1mNODE=$(command -v node) make lint-js ESLINT_CACHE_FLAGS='--cache --cache-strategy content'^[[0m
+2026-11-30T17:11:10.7662045Z ^[[36;1mEXIT_CODE="$?"^[[0m
+2026-11-30T17:11:10.7662323Z ^[[36;1mif [ "$EXIT_CODE" != "0" ]; then^[[0m
+2026-11-30T17:11:10.7662608Z ^[[36;1m  echo^[[0m
+2026-11-30T17:11:10.7663004Z ^[[36;1m  echo 'ERROR: The JavaScript lint validation failed (the errors are logged above).'^[[0m
+2026-11-30T17:11:10.7663478Z ^[[36;1m  echo '       Please fix the lint errors.'^[[0m
+2026-11-30T17:11:10.7663899Z ^[[36;1m  if NODE=$(command -v node) make lint-js-fix > /dev/null 2>&1; then^[[0m
+2026-11-30T17:11:10.7664274Z ^[[36;1m    echo '       Run:'^[[0m
+2026-11-30T17:11:10.7664557Z ^[[36;1m    echo '          make lint-js-fix'^[[0m
+2026-11-30T17:11:10.7664890Z ^[[36;1m    echo '       to fix the lint issues.'^[[0m
+2026-11-30T17:11:10.7665216Z ^[[36;1m    git --no-pager diff^[[0m
+2026-11-30T17:11:10.7665559Z ^[[36;1m  elif git diff --quiet --exit-code; then^[[0m
+2026-11-30T17:11:10.7666199Z ^[[36;1m    echo '       None of the issue is auto-fixable, so manual fixes for'^[[0m
+2026-11-30T17:11:10.7666719Z ^[[36;1m    echo '       all of the issues are required.'^[[0m
+2026-11-30T17:11:10.7667024Z ^[[36;1m  else^[[0m
+2026-11-30T17:11:10.7667248Z ^[[36;1m    echo '       Run:'^[[0m
+2026-11-30T17:11:10.7667533Z ^[[36;1m    echo '          make lint-js-fix'^[[0m
+2026-11-30T17:11:10.7667879Z ^[[36;1m    echo '       to fix the auto-fixable lint issues.'^[[0m
+2026-11-30T17:11:10.7668289Z ^[[36;1m    echo '       Note that some manual fixes are also required.'^[[0m
+2026-11-30T17:11:10.7668627Z ^[[36;1m  fi^[[0m
+2026-11-30T17:11:10.7668834Z ^[[36;1m  echo^[[0m
+2026-11-30T17:11:10.7669059Z ^[[36;1m  exit "$EXIT_CODE"^[[0m
+2026-11-30T17:11:10.7669297Z ^[[36;1mfi^[[0m
+2026-11-30T17:11:10.7693408Z shell: /usr/bin/bash -e {0}
+2026-11-30T17:11:10.7693861Z env:
+2026-11-30T17:11:10.7694086Z   PYTHON_VERSION: 3.15
+2026-11-30T17:11:10.7694337Z   NODE_VERSION: lts/*
+2026-11-30T17:11:10.7694567Z ##[endgroup]
+2026-11-30T17:11:10.9628039Z cd tools/eslint && if [ -x '/opt/hostedtoolcache/node/26.13.1/x64/bin/node' ] && [ -e '/opt/hostedtoolcache/node/26.13.1/x64/bin/node' ]; then PATH='/home/runner/work/node/node/out/Release:$PATH' '/opt/hostedtoolcache/node/26.13.1/x64/bin/node' /home/runner/work/node/node/./deps/npm/bin/npm-cli.js ci --omit=dev; elif [ -x `command -v node` ] && [ -e `command -v node` ] && [ `command -v node` ]; then `command -v node` /home/runner/work/node/node/./deps/npm/bin/npm-cli.js ci --omit=dev; else echo "No available node, cannot run \"node /home/runner/work/node/node/./deps/npm/bin/npm-cli.js ci --omit=dev\""; exit 1; fi;
+2026-11-30T17:11:13.4500623Z 
+2026-11-30T17:11:13.4501278Z added 240 packages, and audited 241 packages in 2s
+2026-11-30T17:11:13.4501808Z 
+2026-11-30T17:11:13.4502251Z 99 packages are looking for funding
+2026-11-30T17:11:13.4503536Z   run `npm fund` for details
+2026-11-30T17:11:13.5062745Z 
+2026-11-30T17:11:13.5063747Z 8 vulnerabilities (3 low, 5 moderate)
+2026-11-30T17:11:13.5064143Z 
+2026-11-30T17:11:13.5064540Z To address issues that do not require attention, run:
+2026-11-30T17:11:13.5065147Z   npm audit fix
+2026-11-30T17:11:13.5065372Z 
+2026-11-30T17:11:13.5065769Z To address all issues (including breaking changes), run:
+2026-11-30T17:11:13.5066545Z   npm audit fix --force
+2026-11-30T17:11:13.5066793Z 
+2026-11-30T17:11:13.5067003Z Run `npm audit` for details.
+2026-11-30T17:11:13.5668605Z Running JS linter...
+2026-11-30T17:11:19.2862199Z 
+2026-11-30T17:11:19.2863406Z /home/runner/work/node/node/lib/internal/bootstrap/realm.js
+2026-11-30T17:11:19.2898597Z ##[error]  53:3  error  'ArrayPrototypeFilter' is assigned a value but never used  no-unused-vars
+2026-11-30T17:11:19.2907920Z 
+2026-11-30T17:11:19.2908640Z ✖ 1 problem (1 error, 0 warnings)
+2026-11-30T17:11:19.2909055Z 
+2026-11-30T17:11:19.2910006Z (node:2660) ESLintPoorConcurrencyWarning: You may disable concurrency to improve performance.
+2026-11-30T17:11:19.2911750Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-11-30T17:11:19.4324186Z make: *** [Makefile:1562: lint-js] Error 1
+2026-11-30T17:11:19.4327326Z 
+2026-11-30T17:11:19.4327872Z ERROR: The JavaScript lint validation failed (the errors are logged above).
+2026-11-30T17:11:19.4328344Z        Please fix the lint errors.
+2026-11-30T17:11:22.6655825Z        None of the issue is auto-fixable, so manual fixes for
+2026-11-30T17:11:22.6657181Z        all of the issues are required.
+2026-11-30T17:11:22.6657824Z 
+2026-11-30T17:11:22.6664805Z ##[error]Process completed with exit code 2.
+2026-11-30T17:11:24.8701483Z Post job cleanup.
+2026-11-30T17:11:24.9560618Z [command]/usr/bin/git version
+2026-11-30T17:11:24.9598647Z git version 2.56.1
+2026-11-30T17:11:24.9632475Z Temporarily overriding HOME='/home/runner/work/_temp/9f9430f4-a09b-43c4-91d6-65d0d2f2dcd4' before making global git config changes
+2026-11-30T17:11:24.9634423Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T17:11:24.9637422Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/node/node
+2026-11-30T17:11:24.9666116Z Removing SSH command configuration
+2026-11-30T17:11:24.9672515Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T17:11:24.9704988Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T17:11:24.9995541Z Removing HTTP extra header
+2026-11-30T17:11:25.0000980Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T17:11:25.0033510Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T17:11:25.0313046Z Removing includeIf entries pointing to credentials config files
+2026-11-30T17:11:25.0319834Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T17:11:25.0351662Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T17:11:25.0824923Z Cleaning up orphan processes

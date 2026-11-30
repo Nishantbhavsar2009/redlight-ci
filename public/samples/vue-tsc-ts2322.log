@@ -1,0 +1,354 @@
+2026-11-28T11:10:28.6914974Z Current runner version: '2.338.2'
+2026-11-28T11:10:28.6931237Z ##[group]Runner Image Provisioner
+2026-11-28T11:10:28.6931871Z Hosted Compute Agent
+2026-11-28T11:10:28.6932332Z Version: 20261111.635
+2026-11-28T11:10:28.6932820Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-28T11:10:28.6933327Z Build Date: 2026-11-11T01:49:01Z
+2026-11-28T11:10:28.6933853Z Worker ID: {45b35259-29ee-46af-bb59-ccf019085b08}
+2026-11-28T11:10:28.6934350Z Region: us-west-2
+2026-11-28T11:10:28.6934941Z Cloud: AWS
+2026-11-28T11:10:28.6935329Z ##[endgroup]
+2026-11-28T11:10:28.6936208Z ##[group]Operating System
+2026-11-28T11:10:28.6936646Z Ubuntu
+2026-11-28T11:10:28.6937016Z 26.04.1
+2026-11-28T11:10:28.6937366Z LTS
+2026-11-28T11:10:28.6937776Z ##[endgroup]
+2026-11-28T11:10:28.6938172Z ##[group]Runner Image
+2026-11-28T11:10:28.6938974Z Image: ubuntu-26.04
+2026-11-28T11:10:28.6939432Z Version: 20261122.9.1
+2026-11-28T11:10:28.6940365Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-28T11:10:28.6941479Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-28T11:10:28.6942151Z ##[endgroup]
+2026-11-28T11:10:28.6942909Z ##[group]GITHUB_TOKEN Permissions
+2026-11-28T11:10:28.6944434Z Contents: read
+2026-11-28T11:10:28.6944836Z Metadata: read
+2026-11-28T11:10:28.6945223Z ##[endgroup]
+2026-11-28T11:10:28.6946882Z Secret source: Actions
+2026-11-28T11:10:28.6947512Z Cache mode: write
+2026-11-28T11:10:28.6948025Z Prepare workflow directory
+2026-11-28T11:10:28.7205439Z Prepare all required actions
+2026-11-28T11:10:28.7240532Z Getting action download info
+2026-11-28T11:10:29.0654233Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-28T11:10:29.6745437Z Download action repository 'pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115' (SHA:73e46992e05b19abd31f2f3c20e0e7370d762115)
+2026-11-28T11:10:29.9487753Z Download action repository 'actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1' (SHA:949feb2413d6458794dcd2491c4babbbce0c15c1)
+2026-11-28T11:10:30.1664693Z Uses: vuejs/core/.github/workflows/test.yml@refs/heads/renovate/compiler (a0ff0c33c11f04ec0b1d05e0e1933152ad355a03)
+2026-11-28T11:10:30.1669124Z Complete job name: test / lint-and-test-dts
+2026-11-28T11:10:30.2375174Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-11-28T11:10:30.2376427Z with:
+2026-11-28T11:10:30.2377176Z   persist-credentials: false
+2026-11-28T11:10:30.2377957Z   repository: vuejs/core
+2026-11-28T11:10:30.2384929Z   token: ***
+2026-11-28T11:10:30.2385622Z   ssh-strict: true
+2026-11-28T11:10:30.2386286Z   ssh-user: git
+2026-11-28T11:10:30.2386947Z   clean: true
+2026-11-28T11:10:30.2387633Z   sparse-checkout-cone-mode: true
+2026-11-28T11:10:30.2388435Z   fetch-depth: 1
+2026-11-28T11:10:30.2389321Z   fetch-tags: false
+2026-11-28T11:10:30.2390041Z   show-progress: true
+2026-11-28T11:10:30.2390754Z   lfs: false
+2026-11-28T11:10:30.2391418Z   submodules: false
+2026-11-28T11:10:30.2392101Z   set-safe-directory: true
+2026-11-28T11:10:30.2392927Z   allow-unsafe-pr-checkout: false
+2026-11-28T11:10:30.2393899Z env:
+2026-11-28T11:10:30.2394553Z   PUPPETEER_SKIP_DOWNLOAD: true
+2026-11-28T11:10:30.2395330Z ##[endgroup]
+2026-11-28T11:10:31.5887263Z Syncing repository: vuejs/core
+2026-11-28T11:10:31.5889081Z ##[group]Getting Git version info
+2026-11-28T11:10:31.5889655Z Working directory is '/home/runner/work/core/core'
+2026-11-28T11:10:31.5890605Z [command]/usr/bin/git version
+2026-11-28T11:10:31.5891186Z git version 2.56.1
+2026-11-28T11:10:31.5904457Z ##[endgroup]
+2026-11-28T11:10:31.5911031Z Temporarily overriding HOME='/home/runner/work/_temp/c6a3f76d-759e-42cb-b58a-13cbb9051940' before making global git config changes
+2026-11-28T11:10:31.5912214Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-28T11:10:31.5914190Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/core/core
+2026-11-28T11:10:31.5983797Z Deleting the contents of '/home/runner/work/core/core'
+2026-11-28T11:10:31.5985454Z ##[group]Determining repository object format
+2026-11-28T11:10:31.5986359Z ##[endgroup]
+2026-11-28T11:10:31.5987130Z ##[group]Initializing the repository
+2026-11-28T11:10:31.5988744Z [command]/usr/bin/git init /home/runner/work/core/core
+2026-11-28T11:10:31.6118151Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-28T11:10:31.6119038Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-28T11:10:31.6119673Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-28T11:10:31.6120214Z hint: call:
+2026-11-28T11:10:31.6120585Z hint:
+2026-11-28T11:10:31.6121032Z hint: 	git config --global init.defaultBranch <name>
+2026-11-28T11:10:31.6121504Z hint:
+2026-11-28T11:10:31.6122071Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-28T11:10:31.6122778Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-28T11:10:31.6123322Z hint:
+2026-11-28T11:10:31.6123681Z hint: 	git branch -m <name>
+2026-11-28T11:10:31.6124086Z hint:
+2026-11-28T11:10:31.6124563Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-28T11:10:31.6138988Z Initialized empty Git repository in /home/runner/work/core/core/.git/
+2026-11-28T11:10:31.6145379Z [command]/usr/bin/git remote add origin https://github.com/vuejs/core
+2026-11-28T11:10:31.6200755Z ##[endgroup]
+2026-11-28T11:10:31.6201878Z ##[group]Disabling automatic garbage collection
+2026-11-28T11:10:31.6202947Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-28T11:10:31.6223453Z ##[endgroup]
+2026-11-28T11:10:31.6224362Z ##[group]Setting up auth
+2026-11-28T11:10:31.6224862Z Removing SSH command configuration
+2026-11-28T11:10:31.6227630Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-28T11:10:31.6249204Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-28T11:10:31.7501951Z Removing HTTP extra header
+2026-11-28T11:10:31.7505656Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-28T11:10:31.7527193Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-28T11:10:31.7698209Z Removing includeIf entries pointing to credentials config files
+2026-11-28T11:10:31.7702363Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-28T11:10:31.7729557Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-28T11:10:31.7904564Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-853b4de9-87d7-443a-a20d-d807ecc84333.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-28T11:10:31.7930583Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/core/core/.git.path /home/runner/work/_temp/git-credentials-853b4de9-87d7-443a-a20d-d807ecc84333.config
+2026-11-28T11:10:31.7950208Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/core/core/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-853b4de9-87d7-443a-a20d-d807ecc84333.config
+2026-11-28T11:10:31.7975486Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-853b4de9-87d7-443a-a20d-d807ecc84333.config
+2026-11-28T11:10:31.7995659Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-853b4de9-87d7-443a-a20d-d807ecc84333.config
+2026-11-28T11:10:31.8013677Z ##[endgroup]
+2026-11-28T11:10:31.8014929Z ##[group]Fetching the repository
+2026-11-28T11:10:31.8018963Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a0ff0c33c11f04ec0b1d05e0e1933152ad355a03:refs/remotes/origin/renovate/compiler
+2026-11-28T11:10:32.5965574Z From https://github.com/vuejs/core
+2026-11-28T11:10:32.5966332Z  * [new ref]         a0ff0c33c11f04ec0b1d05e0e1933152ad355a03 -> origin/renovate/compiler
+2026-11-28T11:10:32.5972790Z [command]/usr/bin/git branch --list --remote origin/renovate/compiler
+2026-11-28T11:10:32.5993077Z   origin/renovate/compiler
+2026-11-28T11:10:32.5998511Z [command]/usr/bin/git rev-parse refs/remotes/origin/renovate/compiler
+2026-11-28T11:10:32.6016843Z a0ff0c33c11f04ec0b1d05e0e1933152ad355a03
+2026-11-28T11:10:32.6019038Z ##[endgroup]
+2026-11-28T11:10:32.6019564Z ##[group]Determining the checkout info
+2026-11-28T11:10:32.6019981Z ##[endgroup]
+2026-11-28T11:10:32.6022861Z [command]/usr/bin/git sparse-checkout disable
+2026-11-28T11:10:32.6071799Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-28T11:10:32.6092344Z ##[group]Checking out the ref
+2026-11-28T11:10:32.6095129Z [command]/usr/bin/git checkout --progress --force -B renovate/compiler refs/remotes/origin/renovate/compiler
+2026-11-28T11:10:32.6449258Z Switched to a new branch 'renovate/compiler'
+2026-11-28T11:10:32.6461395Z branch 'renovate/compiler' set up to track 'origin/renovate/compiler'.
+2026-11-28T11:10:32.6464795Z ##[endgroup]
+2026-11-28T11:10:32.6505746Z [command]/usr/bin/git log -1 --format=%H
+2026-11-28T11:10:32.6523755Z a0ff0c33c11f04ec0b1d05e0e1933152ad355a03
+2026-11-28T11:10:32.6529844Z ##[group]Removing auth
+2026-11-28T11:10:32.6530119Z Removing SSH command configuration
+2026-11-28T11:10:32.6532529Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-28T11:10:32.6554166Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-28T11:10:32.6735443Z Removing HTTP extra header
+2026-11-28T11:10:32.6737514Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-28T11:10:32.6758992Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-28T11:10:32.6929587Z Removing includeIf entries pointing to credentials config files
+2026-11-28T11:10:32.6930715Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-28T11:10:32.6947345Z includeif.gitdir:/home/runner/work/core/core/.git.path
+2026-11-28T11:10:32.6947837Z includeif.gitdir:/home/runner/work/core/core/.git/worktrees/*.path
+2026-11-28T11:10:32.6948410Z includeif.gitdir:/github/workspace/.git.path
+2026-11-28T11:10:32.6949040Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-28T11:10:32.6953161Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/core/core/.git.path
+2026-11-28T11:10:32.6968969Z /home/runner/work/_temp/git-credentials-853b4de9-87d7-443a-a20d-d807ecc84333.config
+2026-11-28T11:10:32.6974905Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/core/core/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-853b4de9\-87d7\-443a\-a20d\-d807ecc84333\.config
+2026-11-28T11:10:32.7003001Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/core/core/.git/worktrees/*.path
+2026-11-28T11:10:32.7018079Z /home/runner/work/_temp/git-credentials-853b4de9-87d7-443a-a20d-d807ecc84333.config
+2026-11-28T11:10:32.7023897Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/core/core/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-853b4de9\-87d7\-443a\-a20d\-d807ecc84333\.config
+2026-11-28T11:10:32.7046465Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-28T11:10:32.7062164Z /github/runner_temp/git-credentials-853b4de9-87d7-443a-a20d-d807ecc84333.config
+2026-11-28T11:10:32.7068395Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-853b4de9\-87d7\-443a\-a20d\-d807ecc84333\.config
+2026-11-28T11:10:32.7090348Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-28T11:10:32.7104808Z /github/runner_temp/git-credentials-853b4de9-87d7-443a-a20d-d807ecc84333.config
+2026-11-28T11:10:32.7110564Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-853b4de9\-87d7\-443a\-a20d\-d807ecc84333\.config
+2026-11-28T11:10:32.7133211Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-28T11:10:32.7303045Z Removing credentials config '/home/runner/work/_temp/git-credentials-853b4de9-87d7-443a-a20d-d807ecc84333.config'
+2026-11-28T11:10:32.7309359Z ##[endgroup]
+2026-11-28T11:10:32.7501006Z ##[group]Run pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+2026-11-28T11:10:32.7501349Z with:
+2026-11-28T11:10:32.7501581Z   dest: ~/setup-pnpm
+2026-11-28T11:10:32.7501811Z   run_install: null
+2026-11-28T11:10:32.7502019Z   cache: false
+2026-11-28T11:10:32.7502236Z   cache_dependency_path: pnpm-lock.yaml
+2026-11-28T11:10:32.7502578Z   package_json_file: package.json
+2026-11-28T11:10:32.7502841Z   standalone: false
+2026-11-28T11:10:32.7503062Z env:
+2026-11-28T11:10:32.7503275Z   PUPPETEER_SKIP_DOWNLOAD: true
+2026-11-28T11:10:32.7503498Z ##[endgroup]
+2026-11-28T11:10:32.8670984Z ##[group]Running self-installer...
+2026-11-28T11:10:37.9944171Z 
+2026-11-28T11:10:37.9945264Z added 2 packages, and audited 3 packages in 2s
+2026-11-28T11:10:37.9950310Z 
+2026-11-28T11:10:37.9950836Z found 0 vulnerabilities
+2026-11-28T11:10:38.0234516Z Checking for updates...
+2026-11-28T11:10:38.1450307Z Switching pnpm from v12.17.0 to v12.21.0...
+2026-11-28T11:10:38.7686873Z Downloading @pnpm/exe.linux-x64@12.21.0: 0.00 B/28.51 MB
+2026-11-28T11:10:38.7722068Z Packages are copied from the content-addressable store to the virtual store.
+2026-11-28T11:10:38.7723254Z   Content-addressable store is at: /home/runner/setup-pnpm/node_modules/.bin/store/v11
+2026-11-28T11:10:38.7723872Z   Virtual store is at:             node_modules/.bin/global/v11/a08-18ec310299e5006f-0/node_modules/.pnpm
+2026-11-28T11:10:39.1894051Z .../global/v11/a08-18ec310299e5006f-0    | Progress: resolved 2, reused 0, downloaded 2, added 2, done
+2026-11-28T11:10:39.2217300Z Successfully updated pnpm to v12.21.0
+2026-11-28T11:10:39.2286316Z ##[endgroup]
+2026-11-28T11:10:39.2286601Z Installation Completed!
+2026-11-28T11:10:39.2419786Z ##[group]Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+2026-11-28T11:10:39.2420177Z with:
+2026-11-28T11:10:39.2420433Z   node-version-file: .node-version
+2026-11-28T11:10:39.2420698Z   cache: pnpm
+2026-11-28T11:10:39.2420912Z   check-latest: false
+2026-11-28T11:10:39.2422862Z   token: ***
+2026-11-28T11:10:39.2423100Z   package-manager-cache: true
+2026-11-28T11:10:39.2423367Z env:
+2026-11-28T11:10:39.2423575Z   PUPPETEER_SKIP_DOWNLOAD: true
+2026-11-28T11:10:39.2423915Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-11-28T11:10:39.2424201Z ##[endgroup]
+2026-11-28T11:10:39.3377815Z Node version file is not JSON file
+2026-11-28T11:10:39.3381038Z Node version file is not TOML file
+2026-11-28T11:10:39.3382232Z Resolved .node-version as lts/*
+2026-11-28T11:10:39.3384834Z Attempt to resolve LTS alias from manifest...
+2026-11-28T11:10:40.2354773Z Found in cache @ /opt/hostedtoolcache/node/26.13.1/x64
+2026-11-28T11:10:41.2368372Z ##[group]Environment details
+2026-11-28T11:10:42.8549934Z node: v26.13.1
+2026-11-28T11:10:42.8550245Z npm: 11.20.0
+2026-11-28T11:10:42.8550486Z yarn: 1.22.22
+2026-11-28T11:10:42.8551075Z ##[endgroup]
+2026-11-28T11:10:42.8564106Z [command]/home/runner/setup-pnpm/node_modules/.bin/bin/pnpm store path --silent
+2026-11-28T11:10:42.8722271Z /home/runner/setup-pnpm/node_modules/.bin/store/v11
+2026-11-28T11:10:43.1000810Z pnpm cache is not found
+2026-11-28T11:10:43.1117374Z ##[group]Run pnpm install
+2026-11-28T11:10:43.1117786Z ^[[36;1mpnpm install^[[0m
+2026-11-28T11:10:43.2711938Z shell: /usr/bin/bash -e {0}
+2026-11-28T11:10:43.2712394Z env:
+2026-11-28T11:10:43.2712626Z   PUPPETEER_SKIP_DOWNLOAD: true
+2026-11-28T11:10:43.2712944Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-11-28T11:10:43.2713256Z ##[endgroup]
+2026-11-28T11:10:43.3045113Z Scope: all 18 workspace projects
+2026-11-28T11:10:43.3219082Z ? Verifying lockfile against supply-chain policies (628 entries)...
+2026-11-28T11:10:43.4105048Z Packages are hard linked from the content-addressable store to the virtual store.
+2026-11-28T11:10:43.4105621Z   Content-addressable store is at: /home/runner/setup-pnpm/node_modules/.bin/store/v11
+2026-11-28T11:10:43.4106223Z   Virtual store is at:             node_modules/.pnpm
+2026-11-28T11:10:43.4372847Z Downloading monaco-editor@0.57.0: 0.00 B/18.57 MB
+2026-11-28T11:10:43.8235364Z Downloading @swc/core-linux-x64-gnu@1.16.22: 0.00 B/10.37 MB
+2026-11-28T11:10:43.8430475Z Downloading @rolldown/binding-linux-x64-gnu@1.2.19: 0.00 B/8.83 MB
+2026-11-28T11:10:44.8462267Z Progress: resolved 504, reused 0, downloaded 466, added 458
+2026-11-28T11:10:46.1617533Z ✓ Lockfile passes supply-chain policies (628 entries in 2.8s)
+2026-11-28T11:10:46.1618109Z Lockfile is up to date, resolution step is skipped
+2026-11-28T11:10:46.1669304Z Packages: +504
+2026-11-28T11:10:46.1669670Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2026-11-28T11:10:46.1817077Z Progress: resolved 504, reused 0, downloaded 503, added 504, done
+2026-11-28T11:10:46.1852982Z .../node_modules/@swc/core postinstall$ node postinstall.js
+2026-11-28T11:10:46.1855498Z .../esbuild@0.28.2/node_modules/esbuild postinstall$ node install.js
+2026-11-28T11:10:46.1856372Z .../node_modules/unrs-resolver postinstall$ napi-postinstall unrs-resolver 1.11.1 check
+2026-11-28T11:10:46.1856964Z .../node_modules/puppeteer postinstall$ node install.mjs
+2026-11-28T11:10:46.1859564Z .../node_modules/simple-git-hooks postinstall$ node ./postinstall.js
+2026-11-28T11:10:46.2489742Z .../node_modules/simple-git-hooks postinstall: [INFO] Successfully set the pre-commit with command: pnpm lint-staged && pnpm check
+2026-11-28T11:10:46.2529065Z .../node_modules/simple-git-hooks postinstall: [INFO] Successfully set the commit-msg with command: node scripts/verify-commit.js
+2026-11-28T11:10:46.3030036Z .../esbuild@0.28.2/node_modules/esbuild postinstall: Done
+2026-11-28T11:10:46.3030883Z .../node_modules/unrs-resolver postinstall: Done
+2026-11-28T11:10:46.3109922Z .../node_modules/@swc/core postinstall: Done
+2026-11-28T11:10:46.3216876Z .../node_modules/simple-git-hooks postinstall: Done
+2026-11-28T11:10:46.3247829Z .../node_modules/puppeteer postinstall: **INFO** Skipping downloading browsers as instructed.
+2026-11-28T11:10:46.3278762Z .../node_modules/puppeteer postinstall: Done
+2026-11-28T11:10:46.3559729Z . postinstall$ simple-git-hooks
+2026-11-28T11:10:46.4423921Z . postinstall: Done
+2026-11-28T11:10:46.4437072Z 
+2026-11-28T11:10:46.4437696Z devDependencies:
+2026-11-28T11:10:46.4438205Z + @babel/parser 7.29.15
+2026-11-28T11:10:46.4438725Z + @babel/types 7.29.15
+2026-11-28T11:10:46.4439121Z + @rollup/plugin-alias 6.0.1
+2026-11-28T11:10:46.4439472Z + @rollup/plugin-commonjs 29.0.3
+2026-11-28T11:10:46.4439819Z + @rollup/plugin-json 6.1.0
+2026-11-28T11:10:46.4440274Z + @rollup/plugin-node-resolve 16.0.3
+2026-11-28T11:10:46.4440621Z + @rollup/plugin-replace 5.0.4
+2026-11-28T11:10:46.4441004Z + @swc/core 1.16.22
+2026-11-28T11:10:46.4441368Z + @types/hash-sum 1.0.2
+2026-11-28T11:10:46.4441705Z + @types/node 26.6.6
+2026-11-28T11:10:46.4442077Z + @types/serve-handler 6.1.4
+2026-11-28T11:10:46.4442456Z + @vitest/browser-playwright 4.1.11
+2026-11-28T11:10:46.4442864Z + @vitest/coverage-v8 4.1.11
+2026-11-28T11:10:46.4443709Z + @vitest/eslint-plugin 1.6.27
+2026-11-28T11:10:46.4444149Z + @vue/consolidate 1.0.0
+2026-11-28T11:10:46.4444593Z + conventional-changelog 8.1.3
+2026-11-28T11:10:46.4445183Z + conventional-changelog-angular 9.4.0
+2026-11-28T11:10:46.4445654Z + enquirer 2.4.1
+2026-11-28T11:10:46.4446055Z + esbuild 0.28.2
+2026-11-28T11:10:46.4446465Z + esbuild-plugin-polyfill-node 0.3.0
+2026-11-28T11:10:46.4446918Z + eslint 10.15.0
+2026-11-28T11:10:46.4447315Z + eslint-plugin-import-x 4.18.1
+2026-11-28T11:10:46.4447795Z + estree-walker 2.0.2
+2026-11-28T11:10:46.4448176Z + jsdom 30.0.1
+2026-11-28T11:10:46.4449046Z + lint-staged 17.6.1
+2026-11-28T11:10:46.4449555Z + lodash 4.18.1
+2026-11-28T11:10:46.4450106Z + magic-string 0.30.21
+2026-11-28T11:10:46.4450471Z + markdown-table 3.1.0
+2026-11-28T11:10:46.4450800Z + marked 13.0.3
+2026-11-28T11:10:46.4451077Z + npm-run-all2 9.0.4
+2026-11-28T11:10:46.4451398Z + picocolors 1.1.1
+2026-11-28T11:10:46.4451608Z + playwright 1.65.1
+2026-11-28T11:10:46.4451871Z + prettier 3.10.1
+2026-11-28T11:10:46.4452107Z + pretty-bytes 7.2.0
+2026-11-28T11:10:46.4452427Z + pug 3.0.4
+2026-11-28T11:10:46.4452653Z + puppeteer 25.11.0
+2026-11-28T11:10:46.4452884Z + rimraf 6.1.4
+2026-11-28T11:10:46.4453116Z + rollup 4.68.7
+2026-11-28T11:10:46.4453367Z + rollup-plugin-dts 6.5.1
+2026-11-28T11:10:46.4453623Z + rollup-plugin-esbuild 6.2.1
+2026-11-28T11:10:46.4453923Z + rollup-plugin-polyfill-node 0.13.0
+2026-11-28T11:10:46.4454176Z + serve 14.2.8
+2026-11-28T11:10:46.4454430Z + serve-handler 6.1.8
+2026-11-28T11:10:46.4454685Z + simple-git-hooks 2.14.0
+2026-11-28T11:10:46.4455202Z + todomvc-app-css 2.4.3
+2026-11-28T11:10:46.4455449Z + tslib 2.9.1
+2026-11-28T11:10:46.4455675Z + typescript 6.0.3
+2026-11-28T11:10:46.4455925Z + typescript-eslint 8.73.0
+2026-11-28T11:10:46.4456203Z + verkit 0.5.0
+2026-11-28T11:10:46.4456409Z + vite 8.3.8
+2026-11-28T11:10:46.4456625Z + vitest 4.1.11
+2026-11-28T11:10:46.4456760Z 
+2026-11-28T11:10:46.4472937Z Done in 3.2s using pnpm v12.21.0
+2026-11-28T11:10:46.4801897Z ##[group]Run pnpm run lint
+2026-11-28T11:10:46.4802307Z ^[[36;1mpnpm run lint^[[0m
+2026-11-28T11:10:46.4834550Z shell: /usr/bin/bash -e {0}
+2026-11-28T11:10:46.4834963Z env:
+2026-11-28T11:10:46.4835210Z   PUPPETEER_SKIP_DOWNLOAD: true
+2026-11-28T11:10:46.4835527Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-11-28T11:10:46.4835828Z ##[endgroup]
+2026-11-28T11:10:46.4912278Z ##[group]Run pnpm run format-check
+2026-11-28T11:10:46.4912717Z ^[[36;1mpnpm run format-check^[[0m
+2026-11-28T11:10:46.4946670Z shell: /usr/bin/bash -e {0}
+2026-11-28T11:10:46.4947057Z env:
+2026-11-28T11:10:46.4947476Z   PUPPETEER_SKIP_DOWNLOAD: true
+2026-11-28T11:10:46.4947912Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-11-28T11:10:46.4948318Z ##[endgroup]
+2026-11-28T11:10:46.5054285Z Waiting for background step(s) to complete: Run eslint, Run prettier
+2026-11-28T11:10:46.5081687Z $ eslint --cache .
+2026-11-28T11:10:46.5279680Z $ prettier --check --cache .
+2026-11-28T11:10:46.5934459Z Checking formatting...
+2026-11-28T11:10:55.4746983Z All matched files use Prettier code style!
+2026-11-28T11:10:55.5077705Z Finished waiting for background step(s).
+2026-11-28T11:10:55.5078130Z   Run eslint: Succeeded
+2026-11-28T11:10:55.5078439Z   Run prettier: Succeeded
+2026-11-28T11:10:55.5104179Z ##[group]Run pnpm run check
+2026-11-28T11:10:55.5104468Z ^[[36;1mpnpm run check^[[0m
+2026-11-28T11:10:55.5135240Z shell: /usr/bin/bash -e {0}
+2026-11-28T11:10:55.5135572Z env:
+2026-11-28T11:10:55.5135800Z   PUPPETEER_SKIP_DOWNLOAD: true
+2026-11-28T11:10:55.5136079Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-11-28T11:10:55.5136405Z ##[endgroup]
+2026-11-28T11:10:55.5339841Z $ tsc --incremental --noEmit
+2026-11-28T11:11:06.3158452Z ##[error]packages/compiler-sfc/src/style/pluginScoped.ts(192,13): error TS2322: Type 'Node' is not assignable to type 'Root | String | ClassName | Identifier | Tag | Comment | Pseudo | Nesting | Combinator | Attribute | Universal'.
+2026-11-28T11:11:06.3166070Z   Type 'Selector' is not assignable to type 'Root | String | ClassName | Identifier | Tag | Comment | Pseudo | Nesting | Combinator | Attribute | Universal'.
+2026-11-28T11:11:06.3167519Z     Type 'Selector' is not assignable to type 'String | ClassName | Identifier | Tag | Comment | Pseudo | Nesting | Combinator | Attribute | Universal'.
+2026-11-28T11:11:06.3168248Z       Type 'Selector' is not assignable to type 'Pseudo'.
+2026-11-28T11:11:06.3168954Z         Types of property 'type' are incompatible.
+2026-11-28T11:11:06.3169387Z           Type '"selector"' is not assignable to type '"pseudo"'.
+2026-11-28T11:11:06.3171275Z ##[error]packages/compiler-sfc/src/style/pluginScoped.ts(237,11): error TS2322: Type 'Node' is not assignable to type 'Root | String | ClassName | Identifier | Tag | Comment | Pseudo | Nesting | Combinator | Attribute | Universal'.
+2026-11-28T11:11:06.3173085Z   Type 'Selector' is not assignable to type 'Root | String | ClassName | Identifier | Tag | Comment | Pseudo | Nesting | Combinator | Attribute | Universal'.
+2026-11-28T11:11:06.3174107Z     Type 'Selector' is not assignable to type 'String | ClassName | Identifier | Tag | Comment | Pseudo | Nesting | Combinator | Attribute | Universal'.
+2026-11-28T11:11:06.3174895Z       Type 'Selector' is not assignable to type 'Pseudo'.
+2026-11-28T11:11:06.3175392Z         Types of property 'type' are incompatible.
+2026-11-28T11:11:06.3175850Z           Type '"selector"' is not assignable to type '"pseudo"'.
+2026-11-28T11:11:06.3498453Z [ELIFECYCLE] Command failed with exit code 2.
+2026-11-28T11:11:06.3512605Z ##[error]Process completed with exit code 2.
+2026-11-28T11:11:06.3593807Z Post job cleanup.
+2026-11-28T11:11:06.4682760Z Pruning is unnecessary.
+2026-11-28T11:11:06.4776802Z Post job cleanup.
+2026-11-28T11:11:06.5369910Z [command]/usr/bin/git version
+2026-11-28T11:11:06.5396657Z git version 2.56.1
+2026-11-28T11:11:06.5417938Z Temporarily overriding HOME='/home/runner/work/_temp/a2356431-bae4-46fd-b709-c8d3368da34b' before making global git config changes
+2026-11-28T11:11:06.5418904Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-28T11:11:06.5421811Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/core/core
+2026-11-28T11:11:06.5444068Z Removing SSH command configuration
+2026-11-28T11:11:06.5448468Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-28T11:11:06.5471850Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-28T11:11:06.5645689Z Removing HTTP extra header
+2026-11-28T11:11:06.5648812Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-28T11:11:06.5670795Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-28T11:11:06.5833330Z Removing includeIf entries pointing to credentials config files
+2026-11-28T11:11:06.5836796Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-28T11:11:06.5858780Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-28T11:11:06.6127568Z Cleaning up orphan processes

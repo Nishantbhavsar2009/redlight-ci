@@ -1,0 +1,2015 @@
+2026-11-26T10:00:29.8847077Z Current runner version: '2.338.2'
+2026-11-26T10:00:29.8864111Z ##[group]Runner Image Provisioner
+2026-11-26T10:00:29.8864628Z Hosted Compute Agent
+2026-11-26T10:00:29.8865026Z Version: 20261111.635
+2026-11-26T10:00:29.8865424Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-26T10:00:29.8865840Z Build Date: 2026-11-11T01:49:01Z
+2026-11-26T10:00:29.8866268Z Worker ID: {c2bbfc9f-f415-4051-99a1-5f85610001ae}
+2026-11-26T10:00:29.8866665Z Region: westus3
+2026-11-26T10:00:29.8867003Z Cloud: Azure
+2026-11-26T10:00:29.8867358Z ##[endgroup]
+2026-11-26T10:00:29.8868191Z ##[group]Operating System
+2026-11-26T10:00:29.8868585Z Ubuntu
+2026-11-26T10:00:29.8868886Z 26.04.1
+2026-11-26T10:00:29.8869203Z LTS
+2026-11-26T10:00:29.8869545Z ##[endgroup]
+2026-11-26T10:00:29.8869863Z ##[group]Runner Image
+2026-11-26T10:00:29.8870346Z Image: ubuntu-26.04
+2026-11-26T10:00:29.8870678Z Version: 20261116.202.1
+2026-11-26T10:00:29.8871459Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261116.202/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-26T10:00:29.8872306Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261116.202
+2026-11-26T10:00:29.8872874Z ##[endgroup]
+2026-11-26T10:00:29.8873563Z ##[group]GITHUB_TOKEN Permissions
+2026-11-26T10:00:29.8874718Z Contents: read
+2026-11-26T10:00:29.8875048Z Metadata: read
+2026-11-26T10:00:29.8875433Z Packages: write
+2026-11-26T10:00:29.8875768Z ##[endgroup]
+2026-11-26T10:00:29.8876966Z Secret source: Actions
+2026-11-26T10:00:29.8877533Z Cache mode: write
+2026-11-26T10:00:29.8877934Z Prepare workflow directory
+2026-11-26T10:00:29.9105139Z Prepare all required actions
+2026-11-26T10:00:29.9135751Z Getting action download info
+2026-11-26T10:00:30.2229125Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-26T10:00:30.3149248Z Download action repository 'docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302' (SHA:dc802804100637a589fabce1cb79ff13a1411302)
+2026-11-26T10:00:30.9944525Z Download action repository 'docker/setup-qemu-action@1f40c72289eff860ee54a304f1438e3cff362e0a' (SHA:1f40c72289eff860ee54a304f1438e3cff362e0a)
+2026-11-26T10:00:31.6145037Z Download action repository 'docker/setup-buildx-action@37fe631027851001ddb9b187196cc803df7f5f0e' (SHA:37fe631027851001ddb9b187196cc803df7f5f0e)
+2026-11-26T10:00:32.2144909Z Download action repository 'aws-actions/configure-aws-credentials@cbe3b392738ccf3f987d68400dafcf4b0624a56c' (SHA:cbe3b392738ccf3f987d68400dafcf4b0624a56c)
+2026-11-26T10:00:32.7561100Z Download action repository 'docker/login-action@dbcb813823bdd20940b903addbd779551569679f' (SHA:dbcb813823bdd20940b903addbd779551569679f)
+2026-11-26T10:00:33.4890462Z Uses: docker/build-push-action/.github/workflows/.e2e-run.yml@refs/heads/master (45f22b1c11cde996551e271bed2de12d5a091009)
+2026-11-26T10:00:33.4893121Z ##[group] Inputs
+2026-11-26T10:00:33.4893279Z   id: harbor
+2026-11-26T10:00:33.4893397Z   type: local
+2026-11-26T10:00:33.4893538Z   provider: none
+2026-11-26T10:00:33.4893669Z   name: Harbor
+2026-11-26T10:00:33.4893786Z   registry: 
+2026-11-26T10:00:33.4893942Z   slug: 
+2026-11-26T10:00:33.4894066Z ##[endgroup]
+2026-11-26T10:00:33.4894301Z Complete job name: build (Harbor, harbor, none, local) / run (latest, moby/buildkit:buildx-stable-1)
+2026-11-26T10:00:33.5503999Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-11-26T10:00:33.5504378Z with:
+2026-11-26T10:00:33.5504515Z   repository: docker/build-push-action
+2026-11-26T10:00:33.5506253Z   token: ***
+2026-11-26T10:00:33.5506371Z   ssh-strict: true
+2026-11-26T10:00:33.5506489Z   ssh-user: git
+2026-11-26T10:00:33.5506614Z   persist-credentials: true
+2026-11-26T10:00:33.5506756Z   clean: true
+2026-11-26T10:00:33.5506883Z   sparse-checkout-cone-mode: true
+2026-11-26T10:00:33.5507028Z   fetch-depth: 1
+2026-11-26T10:00:33.5507142Z   fetch-tags: false
+2026-11-26T10:00:33.5507259Z   show-progress: true
+2026-11-26T10:00:33.5507378Z   lfs: false
+2026-11-26T10:00:33.5507488Z   submodules: false
+2026-11-26T10:00:33.5507836Z   set-safe-directory: true
+2026-11-26T10:00:33.5507996Z   allow-unsafe-pr-checkout: false
+2026-11-26T10:00:33.5508259Z env:
+2026-11-26T10:00:33.5508379Z   HARBOR_VERSION: v2.13.2
+2026-11-26T10:00:33.5508515Z   NEXUS_VERSION: 3.47.1
+2026-11-26T10:00:33.5508700Z   DISTRIBUTION_VERSION: 3.0.0
+2026-11-26T10:00:33.5508843Z ##[endgroup]
+2026-11-26T10:00:33.7431767Z Syncing repository: docker/build-push-action
+2026-11-26T10:00:33.7433127Z ##[group]Getting Git version info
+2026-11-26T10:00:33.7433527Z Working directory is '/home/runner/work/build-push-action/build-push-action'
+2026-11-26T10:00:33.7434152Z [command]/usr/bin/git version
+2026-11-26T10:00:33.7434383Z git version 2.56.1
+2026-11-26T10:00:33.7439148Z ##[endgroup]
+2026-11-26T10:00:33.7446285Z Temporarily overriding HOME='/home/runner/work/_temp/a4830387-24bf-4d5b-bd61-4e18306777ab' before making global git config changes
+2026-11-26T10:00:33.7446985Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-26T10:00:33.7450040Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/build-push-action/build-push-action
+2026-11-26T10:00:33.7497434Z Deleting the contents of '/home/runner/work/build-push-action/build-push-action'
+2026-11-26T10:00:33.7499749Z ##[group]Determining repository object format
+2026-11-26T10:00:33.7500576Z ##[endgroup]
+2026-11-26T10:00:33.7500931Z ##[group]Initializing the repository
+2026-11-26T10:00:33.7503593Z [command]/usr/bin/git init /home/runner/work/build-push-action/build-push-action
+2026-11-26T10:00:33.7577902Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-26T10:00:33.7578323Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-26T10:00:33.7578753Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-26T10:00:33.7579071Z hint: call:
+2026-11-26T10:00:33.7579189Z hint:
+2026-11-26T10:00:33.7579377Z hint: 	git config --global init.defaultBranch <name>
+2026-11-26T10:00:33.7579571Z hint:
+2026-11-26T10:00:33.7579738Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-26T10:00:33.7580006Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-26T10:00:33.7580402Z hint:
+2026-11-26T10:00:33.7580592Z hint: 	git branch -m <name>
+2026-11-26T10:00:33.7580762Z hint:
+2026-11-26T10:00:33.7580940Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-26T10:00:33.7588054Z Initialized empty Git repository in /home/runner/work/build-push-action/build-push-action/.git/
+2026-11-26T10:00:33.7594526Z [command]/usr/bin/git remote add origin https://github.com/docker/build-push-action
+2026-11-26T10:00:33.7633807Z ##[endgroup]
+2026-11-26T10:00:33.7634041Z ##[group]Disabling automatic garbage collection
+2026-11-26T10:00:33.7636512Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-26T10:00:33.7662332Z ##[endgroup]
+2026-11-26T10:00:33.7662924Z ##[group]Setting up auth
+2026-11-26T10:00:33.7663308Z Removing SSH command configuration
+2026-11-26T10:00:33.7666263Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-26T10:00:33.7692092Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-26T10:00:33.8010963Z Removing HTTP extra header
+2026-11-26T10:00:33.8015016Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-26T10:00:33.8040963Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-26T10:00:33.8248708Z Removing includeIf entries pointing to credentials config files
+2026-11-26T10:00:33.8252757Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-26T10:00:33.8285607Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-26T10:00:33.8496719Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-09daba89-ac10-481c-91e3-42ba942b614b.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-26T10:00:33.8526294Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/build-push-action/build-push-action/.git.path /home/runner/work/_temp/git-credentials-09daba89-ac10-481c-91e3-42ba942b614b.config
+2026-11-26T10:00:33.8551031Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/build-push-action/build-push-action/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-09daba89-ac10-481c-91e3-42ba942b614b.config
+2026-11-26T10:00:33.8579071Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-09daba89-ac10-481c-91e3-42ba942b614b.config
+2026-11-26T10:00:33.8605269Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-09daba89-ac10-481c-91e3-42ba942b614b.config
+2026-11-26T10:00:33.8629829Z ##[endgroup]
+2026-11-26T10:00:33.8630202Z ##[group]Fetching the repository
+2026-11-26T10:00:33.8635250Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +45f22b1c11cde996551e271bed2de12d5a091009:refs/remotes/origin/master
+2026-11-26T10:00:34.6465973Z From https://github.com/docker/build-push-action
+2026-11-26T10:00:34.6466926Z  * [new ref]         45f22b1c11cde996551e271bed2de12d5a091009 -> origin/master
+2026-11-26T10:00:34.6474386Z [command]/usr/bin/git branch --list --remote origin/master
+2026-11-26T10:00:34.6498940Z   origin/master
+2026-11-26T10:00:34.6505896Z [command]/usr/bin/git rev-parse refs/remotes/origin/master
+2026-11-26T10:00:34.6527024Z 45f22b1c11cde996551e271bed2de12d5a091009
+2026-11-26T10:00:34.6531106Z ##[endgroup]
+2026-11-26T10:00:34.6531603Z ##[group]Determining the checkout info
+2026-11-26T10:00:34.6532037Z ##[endgroup]
+2026-11-26T10:00:34.6534808Z [command]/usr/bin/git sparse-checkout disable
+2026-11-26T10:00:34.6577400Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-26T10:00:34.6604149Z ##[group]Checking out the ref
+2026-11-26T10:00:34.6606895Z [command]/usr/bin/git checkout --progress --force -B master refs/remotes/origin/master
+2026-11-26T10:00:34.7075246Z Reset branch 'master'
+2026-11-26T10:00:34.7080709Z branch 'master' set up to track 'origin/master'.
+2026-11-26T10:00:34.7083915Z ##[endgroup]
+2026-11-26T10:00:34.7133635Z [command]/usr/bin/git log -1 --format=%H
+2026-11-26T10:00:34.7158244Z 45f22b1c11cde996551e271bed2de12d5a091009
+2026-11-26T10:00:34.7363110Z ##[group]Run cat ./.github/e2e/${ID}/env >> $GITHUB_ENV
+2026-11-26T10:00:34.7363389Z ^[[36;1mcat ./.github/e2e/${ID}/env >> $GITHUB_ENV^[[0m
+2026-11-26T10:00:34.7391881Z shell: /usr/bin/bash -e {0}
+2026-11-26T10:00:34.7392066Z env:
+2026-11-26T10:00:34.7392188Z   HARBOR_VERSION: v2.13.2
+2026-11-26T10:00:34.7392341Z   NEXUS_VERSION: 3.47.1
+2026-11-26T10:00:34.7392489Z   DISTRIBUTION_VERSION: 3.0.0
+2026-11-26T10:00:34.7392642Z   ID: harbor
+2026-11-26T10:00:34.7392772Z ##[endgroup]
+2026-11-26T10:00:34.7505525Z ##[group]Run touch /tmp/buildkitd.toml
+2026-11-26T10:00:34.7505728Z ^[[36;1mtouch /tmp/buildkitd.toml^[[0m
+2026-11-26T10:00:34.7505909Z ^[[36;1mif [ "${TYPE}" = "local" ]; then^[[0m
+2026-11-26T10:00:34.7506191Z ^[[36;1m  echo -e "[registry.\"localhost:8081\"]\nhttp = true\ninsecure = true" > /tmp/buildkitd.toml^[[0m
+2026-11-26T10:00:34.7506439Z ^[[36;1mfi^[[0m
+2026-11-26T10:00:34.7530869Z shell: /usr/bin/bash -e {0}
+2026-11-26T10:00:34.7531022Z env:
+2026-11-26T10:00:34.7531140Z   HARBOR_VERSION: v2.13.2
+2026-11-26T10:00:34.7531282Z   NEXUS_VERSION: 3.47.1
+2026-11-26T10:00:34.7531419Z   DISTRIBUTION_VERSION: 3.0.0
+2026-11-26T10:00:34.7531566Z   REGISTRY_FQDN: localhost:8081
+2026-11-26T10:00:34.7531850Z   REGISTRY_USER: admin
+2026-11-26T10:00:34.7532012Z   REGISTRY_PASSWORD: Harbor12345
+2026-11-26T10:00:34.7532267Z   REGISTRY_SLUG: localhost:8081/test-docker-action/test-docker-action
+2026-11-26T10:00:34.7532481Z   HARBOR_HOST: localhost
+2026-11-26T10:00:34.7532615Z   HARBOR_PORT: 8081
+2026-11-26T10:00:34.7532795Z   HARBOR_PROJECT: test-docker-action
+2026-11-26T10:00:34.7532955Z   TYPE: local
+2026-11-26T10:00:34.7533076Z ##[endgroup]
+2026-11-26T10:00:34.7631369Z ##[group]Run if [ ! -e /etc/docker/daemon.json ]; then
+2026-11-26T10:00:34.7631633Z ^[[36;1mif [ ! -e /etc/docker/daemon.json ]; then^[[0m
+2026-11-26T10:00:34.7631848Z ^[[36;1m  echo '{}' | sudo tee /etc/docker/daemon.json >/dev/null^[[0m
+2026-11-26T10:00:34.7632042Z ^[[36;1mfi^[[0m
+2026-11-26T10:00:34.7632322Z ^[[36;1mDOCKERD_CONFIG=$(jq '.+{"insecure-registries":["http://localhost:8081"]}' /etc/docker/daemon.json)^[[0m
+2026-11-26T10:00:34.7632649Z ^[[36;1msudo tee /etc/docker/daemon.json <<<"$DOCKERD_CONFIG" >/dev/null^[[0m
+2026-11-26T10:00:34.7632868Z ^[[36;1mcat /etc/docker/daemon.json^[[0m
+2026-11-26T10:00:34.7633038Z ^[[36;1msudo service docker restart^[[0m
+2026-11-26T10:00:34.7658161Z shell: /usr/bin/bash -e {0}
+2026-11-26T10:00:34.7658304Z env:
+2026-11-26T10:00:34.7658425Z   HARBOR_VERSION: v2.13.2
+2026-11-26T10:00:34.7658564Z   NEXUS_VERSION: 3.47.1
+2026-11-26T10:00:34.7658704Z   DISTRIBUTION_VERSION: 3.0.0
+2026-11-26T10:00:34.7658850Z   REGISTRY_FQDN: localhost:8081
+2026-11-26T10:00:34.7659032Z   REGISTRY_USER: admin
+2026-11-26T10:00:34.7659173Z   REGISTRY_PASSWORD: Harbor12345
+2026-11-26T10:00:34.7659376Z   REGISTRY_SLUG: localhost:8081/test-docker-action/test-docker-action
+2026-11-26T10:00:34.7659584Z   HARBOR_HOST: localhost
+2026-11-26T10:00:34.7659719Z   HARBOR_PORT: 8081
+2026-11-26T10:00:34.7659879Z   HARBOR_PROJECT: test-docker-action
+2026-11-26T10:00:34.7660108Z ##[endgroup]
+2026-11-26T10:00:34.7886408Z {
+2026-11-26T10:00:34.7886599Z   "insecure-registries": [
+2026-11-26T10:00:34.7886827Z     "http://localhost:8081"
+2026-11-26T10:00:34.7886978Z   ]
+2026-11-26T10:00:34.7887100Z }
+2026-11-26T10:00:35.1652307Z ##[group]Run sudo -E bash ./.github/e2e/${ID}/install.sh
+2026-11-26T10:00:35.1652608Z ^[[36;1msudo -E bash ./.github/e2e/${ID}/install.sh^[[0m
+2026-11-26T10:00:35.1652807Z ^[[36;1msudo chown $(id -u):$(id -g) -R ~/.docker^[[0m
+2026-11-26T10:00:35.1679602Z shell: /usr/bin/bash -e {0}
+2026-11-26T10:00:35.1679753Z env:
+2026-11-26T10:00:35.1679878Z   HARBOR_VERSION: v2.13.2
+2026-11-26T10:00:35.1680019Z   NEXUS_VERSION: 3.47.1
+2026-11-26T10:00:35.1680160Z   DISTRIBUTION_VERSION: 3.0.0
+2026-11-26T10:00:35.1680506Z   REGISTRY_FQDN: localhost:8081
+2026-11-26T10:00:35.1680713Z   REGISTRY_USER: admin
+2026-11-26T10:00:35.1680854Z   REGISTRY_PASSWORD: Harbor12345
+2026-11-26T10:00:35.1681059Z   REGISTRY_SLUG: localhost:8081/test-docker-action/test-docker-action
+2026-11-26T10:00:35.1681276Z   HARBOR_HOST: localhost
+2026-11-26T10:00:35.1681407Z   HARBOR_PORT: 8081
+2026-11-26T10:00:35.1681545Z   HARBOR_PROJECT: test-docker-action
+2026-11-26T10:00:35.1681721Z   ID: harbor
+2026-11-26T10:00:35.1681964Z ##[endgroup]
+2026-11-26T10:00:35.1737927Z sudo: preserving the entire environment is not supported, '-E' is ignored
+2026-11-26T10:00:35.1787139Z ##[group]Downloading Harbor v2.7.0
+2026-11-26T10:00:35.1789104Z + wget -q https://github.com/goharbor/harbor/releases/download/v2.7.0/harbor-offline-installer-v2.7.0.tgz -O harbor-online-installer.tgz
+2026-11-26T10:00:49.8459199Z + tar xvf harbor-online-installer.tgz
+2026-11-26T10:00:49.8481184Z harbor/harbor.v2.7.0.tar.gz
+2026-11-26T10:00:51.3261721Z harbor/prepare
+2026-11-26T10:00:51.3261923Z harbor/LICENSE
+2026-11-26T10:00:51.3262326Z harbor/install.sh
+2026-11-26T10:00:51.3266605Z harbor/common.sh
+2026-11-26T10:00:51.3266838Z harbor/harbor.yml.tmpl
+2026-11-26T10:00:51.3267454Z ##[endgroup]
+2026-11-26T10:00:51.3268121Z ##[group]Configuring Harbor
+2026-11-26T10:00:51.3270905Z + cp harbor.yml.tmpl harbor.yml
+2026-11-26T10:00:51.3289412Z ++ harborHost=localhost
+2026-11-26T10:00:51.3289750Z ++ harborPort=49154
+2026-11-26T10:00:51.3290474Z ++ harborPwd=Harbor12345
+2026-11-26T10:00:51.3291064Z ++ yq --no-colors '.hostname = env(harborHost) | .http.port = env(harborPort) | .harbor_admin_password = env(harborPwd) | del(.https)' harbor.yml
+2026-11-26T10:00:51.8662902Z + harborConfig=$'# Configuration file of Harbor\n\n# The IP address or hostname to access admin UI and registry service.\n# DO NOT use localhost or 127.0.0.1, because Harbor needs to be accessed by external clients.\nhostname: localhost\n# http related config\nhttp:\n  # port for http, default is 80. If https enabled, this port will redirect to https port\n  port: 49154\n# # Uncomment following will enable tls communication between all harbor components\n# internal_tls:\n#   # set enabled to true means internal tls is enabled\n#   enabled: true\n#   # put your cert and key files on dir\n#   dir: /etc/harbor/tls/internal\n\n# Uncomment external_url if you want to enable external proxy\n# And when it enabled the hostname will no longer used\n# external_url: https://reg.mydomain.com:8433\n\n# The initial password of Harbor admin\n# It only works in first time to install harbor\n# Remember Change the admin password from UI after launching Harbor.\nharbor_admin_password: Harbor12345\n# Harbor DB configuration\ndatabase:\n  # The password for the root user of Harbor DB. Change this before any production use.\n  password: root123\n  # The maximum number of connections in the idle connection pool. If it <=0, no idle connections are retained.\n  max_idle_conns: 100\n  # The maximum number of open connections to the database. If it <= 0, then there is no limit on the number of open connections.\n  # Note: the default number of connections is 1024 for postgres of harbor.\n  max_open_conns: 900\n  # The maximum amount of time a connection may be reused. Expired connections may be closed lazily before reuse. If it <= 0, connections are not closed due to a connection\'s age.\n  # The value is a duration string. A duration string is a possibly signed sequence of decimal numbers, each with optional fraction and a unit suffix, such as "300ms", "-1.5h" or "2h45m". Valid time units are "ns", "us" (or "µs"), "ms", "s", "m", "h".\n  conn_max_lifetime: 5m\n  # The maximum amount of time a connection may be idle. Expired connections may be closed lazily before reuse. If it <= 0, connections are not closed due to a connection\'s idle time.\n  # The value is a duration string. A duration string is a possibly signed sequence of decimal numbers, each with optional fraction and a unit suffix, such as "300ms", "-1.5h" or "2h45m". Valid time units are "ns", "us" (or "µs"), "ms", "s", "m", "h".\n  conn_max_idle_time: 0\n# The default data volume\ndata_volume: /data\n# Harbor Storage settings by default is using /data dir on local filesystem\n# Uncomment storage_service setting If you want to using external storage\n# storage_service:\n#   # ca_bundle is the path to the custom root ca certificate, which will be injected into the truststore\n#   # of registry\'s and chart repository\'s containers.  This is usually needed when the user hosts a internal storage with self signed certificate.\n#   ca_bundle:\n\n#   # storage backend, default is filesystem, options include filesystem, azure, gcs, s3, swift and oss\n#   # for more info about this configuration please refer https://docs.docker.com/registry/configuration/\n#   filesystem:\n#     maxthreads: 100\n#   # set disable to true when you want to disable registry redirect\n#   redirect:\n#     disabled: false\n\n# Trivy configuration\n#\n# Trivy DB contains vulnerability information from NVD, Red Hat, and many other upstream vulnerability databases.\n# It is downloaded by Trivy from the GitHub release page https://github.com/aquasecurity/trivy-db/releases and cached\n# in the local file system. In addition, the database contains the update timestamp so Trivy can detect whether it\n# should download a newer version from the Internet or use the cached one. Currently, the database is updated every\n# 12 hours and published as a new release to GitHub.\ntrivy:\n  # ignoreUnfixed The flag to display only fixed vulnerabilities\n  ignore_unfixed: false\n  # skipUpdate The flag to enable or disable Trivy DB downloads from GitHub\n  #\n  # You might want to enable this flag in test or CI/CD environments to avoid GitHub rate limiting issues.\n  # If the flag is enabled you have to download the `trivy-offline.tar.gz` archive manually, extract `trivy.db` and\n  # `metadata.json` files and mount them in the `/home/scanner/.cache/trivy/db` path.\n  skip_update: false\n  #\n  # The offline_scan option prevents Trivy from sending API requests to identify dependencies.\n  # Scanning JAR files and pom.xml may require Internet access for better detection, but this option tries to avoid it.\n  # For example, the offline mode will not try to resolve transitive dependencies in pom.xml when the dependency doesn\'t\n  # exist in the local repositories. It means a number of detected vulnerabilities might be fewer in offline mode.\n  # It would work if all the dependencies are in local.\n  # This option doesn’t affect DB download. You need to specify "skip-update" as well as "offline-scan" in an air-gapped environment.\n  offline_scan: false\n  #\n  # Comma-separated list of what security issues to detect. Possible values are `vuln`, `config` and `secret`. Defaults to `vuln`.\n  security_check: vuln\n  #\n  # insecure The flag to skip verifying registry certificate\n  insecure: false\n  # github_token The GitHub access token to download Trivy DB\n  #\n  # Anonymous downloads from GitHub are subject to the limit of 60 requests per hour. Normally such rate limit is enough\n  # for production operations. If, for any reason, it\'s not enough, you could increase the rate limit to 5000\n  # requests per hour by specifying the GitHub access token. For more details on GitHub rate limiting please consult\n  # https://developer.github.com/v3/#rate-limiting\n  #\n  # You can create a GitHub token by following the instructions in\n  # https://help.github.com/en/github/authenticating-to-github/creating-a-personal-access-token-for-the-command-line\n  #\n  # github_token: xxx\njobservice:\n  # Maximum number of job workers in job service\n  max_job_workers: 10\nnotification:\n  # Maximum retry count for webhook job\n  webhook_job_max_retry: 10\nchart:\n  # Change the value of absolute_url to enabled can enable absolute url in chart\n  absolute_url: disabled\n# Log configurations\nlog:\n  # options are debug, info, warning, error, fatal\n  level: info\n  # configs for logs in local storage\n  local:\n    # Log files are rotated log_rotate_count times before being removed. If count is 0, old versions are removed rather than rotated.\n    rotate_count: 50\n    # Log files are rotated only if they grow bigger than log_rotate_size bytes. If size is followed by k, the size is assumed to be in kilobytes.\n    # If the M is used, the size is in megabytes, and if G is used, the size is in gigabytes. So size 100, size 100k, size 100M and size 100G\n    # are all valid.\n    rotate_size: 200M\n    # The directory on your host that store log\n    location: /var/log/harbor\n    # Uncomment following lines to enable external syslog endpoint.\n    # external_endpoint:\n    #   # protocol used to transmit log to external endpoint, options is tcp or udp\n    #   protocol: tcp\n    #   # The host of external endpoint\n    #   host: localhost\n    #   # Port of external endpoint\n    #   port: 5140\n#This attribute is for migrator to detect the version of the .cfg file, DO NOT MODIFY!\n_version: 2.7.0\n# Uncomment external_database if using external database.\n# external_database:\n#   harbor:\n#     host: harbor_db_host\n#     port: harbor_db_port\n#     db_name: harbor_db_name\n#     username: harbor_db_username\n#     password: harbor_db_password\n#     ssl_mode: disable\n#     max_idle_conns: 2\n#     max_open_conns: 0\n#   notary_signer:\n#     host: notary_signer_db_host\n#     port: notary_signer_db_port\n#     db_name: notary_signer_db_name\n#     username: notary_signer_db_username\n#     password: notary_signer_db_password\n#     ssl_mode: disable\n#   notary_server:\n#     host: notary_server_db_host\n#     port: notary_server_db_port\n#     db_name: notary_server_db_name\n#     username: notary_server_db_username\n#     password: notary_server_db_password\n#     ssl_mode: disable\n\n# Uncomment external_redis if using external Redis server\n# external_redis:\n#   # support redis, redis+sentinel\n#   # host for redis: <host_redis>:<port_redis>\n#   # host for redis+sentinel:\n#   #  <host_sentinel1>:<port_sentinel1>,<host_sentinel2>:<port_sentinel2>,<host_sentinel3>:<port_sentinel3>\n#   host: redis:6379\n#   password: \n#   # sentinel_master_set must be set to support redis+sentinel\n#   #sentinel_master_set:\n#   # db_index 0 is for core, it\'s unchangeable\n#   registry_db_index: 1\n#   jobservice_db_index: 2\n#   chartmuseum_db_index: 3\n#   trivy_db_index: 5\n#   idle_timeout_seconds: 30\n\n# Uncomment uaa for trusting the certificate of uaa instance that is hosted via self-signed cert.\n# uaa:\n#   ca_file: /path/to/ca\n\n# Global proxy\n# Config http proxy for components, e.g. http://my.proxy.com:3128\n# Components doesn\'t need to connect to each others via http proxy.\n# Remove component from `components` array if want disable proxy\n# for it. If you want use proxy for replication, MUST enable proxy\n# for core and jobservice, and set `http_proxy` and `https_proxy`.\n# Add domain to the `no_proxy` field, when you want disable proxy\n# for some special registry.\nproxy:\n  http_proxy:\n  https_proxy:\n  no_proxy:\n  components:\n    - core\n    - jobservice\n    - trivy\n# metric:\n#   enabled: false\n#   port: 9090\n#   path: /metrics\n\n# Trace related config\n# only can enable one trace provider(jaeger or otel) at the same time,\n# and when using jaeger as provider, can only enable it with agent mode or collector mode.\n# if using jaeger collector mode, uncomment endpoint and uncomment username, password if needed\n# if using jaeger agetn mode uncomment agent_host and agent_port\n# trace:\n#   enabled: true\n#   # set sample_rate to 1 if you wanna sampling 100% of trace data; set 0.5 if you wanna sampling 50% of trace data, and so forth\n#   sample_rate: 1\n#   # # namespace used to differenciate different harbor services\n#   # namespace:\n#   # # attributes is a key value dict contains user defined attributes used to initialize trace provider\n#   # attributes:\n#   #   application: harbor\n#   # # jaeger should be 1.26 or newer.\n#   # jaeger:\n#   #   endpoint: http://hostname:14268/api/traces\n#   #   username:\n#   #   password:\n#   #   agent_host: hostname\n#   #   # export trace data by jaeger.thrift in compact mode\n#   #   agent_port: 6831\n#   # otel:\n#   #   endpoint: hostname:4318\n#   #   url_path: /v1/traces\n#   #   compression: false\n#   #   insecure: true\n#   #   timeout: 10s\n\n# enable purge _upload directories\nupload_purging:\n  enabled: true\n  # remove files in _upload directories which exist for a period of time, default is one week.\n  age: 168h\n  # the interval of the purge operations\n  interval: 24h\n  dryrun: false\n# cache layer configurations\n# If this feature enabled, harbor will cache the resource\n# `project/project_metadata/repository/artifact/manifest` in the redis\n# which can especially help to improve the performance of high concurrent\n# manifest pulling.\n# NOTICE\n# If you are deploying Harbor in HA mode, make sure that all the harbor\n# instances have the same behaviour, all with caching enabled or disabled,\n# otherwise it can lead to potential data inconsistency.\ncache:\n  # not enabled by default\n  enabled: false\n  # keep cache for one day by default\n  expire_hours: 24'
+2026-11-26T10:00:51.8686416Z + tee harbor.yml
+2026-11-26T10:00:51.8686620Z + yq --no-colors harbor.yml
+2026-11-26T10:00:51.8705160Z # Configuration file of Harbor
+2026-11-26T10:00:51.8705342Z 
+2026-11-26T10:00:51.8705538Z # The IP address or hostname to access admin UI and registry service.
+2026-11-26T10:00:51.8706107Z # DO NOT use localhost or 127.0.0.1, because Harbor needs to be accessed by external clients.
+2026-11-26T10:00:51.8706660Z hostname: localhost
+2026-11-26T10:00:51.8706794Z # http related config
+2026-11-26T10:00:51.8706925Z http:
+2026-11-26T10:00:51.8707131Z   # port for http, default is 80. If https enabled, this port will redirect to https port
+2026-11-26T10:00:51.8707439Z   port: 49154
+2026-11-26T10:00:51.8707782Z # # Uncomment following will enable tls communication between all harbor components
+2026-11-26T10:00:51.8708232Z # internal_tls:
+2026-11-26T10:00:51.8708468Z #   # set enabled to true means internal tls is enabled
+2026-11-26T10:00:51.8708758Z #   enabled: true
+2026-11-26T10:00:51.8708970Z #   # put your cert and key files on dir
+2026-11-26T10:00:51.8709237Z #   dir: /etc/harbor/tls/internal
+2026-11-26T10:00:51.8709409Z 
+2026-11-26T10:00:51.8709565Z # Uncomment external_url if you want to enable external proxy
+2026-11-26T10:00:51.8709966Z # And when it enabled the hostname will no longer used
+2026-11-26T10:00:51.8710456Z # external_url: https://reg.mydomain.com:8433
+2026-11-26T10:00:51.8710666Z 
+2026-11-26T10:00:51.8710789Z # The initial password of Harbor admin
+2026-11-26T10:00:51.8711060Z # It only works in first time to install harbor
+2026-11-26T10:00:51.8711440Z # Remember Change the admin password from UI after launching Harbor.
+2026-11-26T10:00:51.8711777Z harbor_admin_password: Harbor12345
+2026-11-26T10:00:51.8712034Z # Harbor DB configuration
+2026-11-26T10:00:51.8712240Z database:
+2026-11-26T10:00:51.8712558Z   # The password for the root user of Harbor DB. Change this before any production use.
+2026-11-26T10:00:51.8712957Z   password: root123
+2026-11-26T10:00:51.8713399Z   # The maximum number of connections in the idle connection pool. If it <=0, no idle connections are retained.
+2026-11-26T10:00:51.8713874Z   max_idle_conns: 100
+2026-11-26T10:00:51.8714299Z   # The maximum number of open connections to the database. If it <= 0, then there is no limit on the number of open connections.
+2026-11-26T10:00:51.8714852Z   # Note: the default number of connections is 1024 for postgres of harbor.
+2026-11-26T10:00:51.8715342Z   max_open_conns: 900
+2026-11-26T10:00:51.8715906Z   # The maximum amount of time a connection may be reused. Expired connections may be closed lazily before reuse. If it <= 0, connections are not closed due to a connection's age.
+2026-11-26T10:00:51.8717127Z   # The value is a duration string. A duration string is a possibly signed sequence of decimal numbers, each with optional fraction and a unit suffix, such as "300ms", "-1.5h" or "2h45m". Valid time units are "ns", "us" (or "µs"), "ms", "s", "m", "h".
+2026-11-26T10:00:51.8717635Z   conn_max_lifetime: 5m
+2026-11-26T10:00:51.8718004Z   # The maximum amount of time a connection may be idle. Expired connections may be closed lazily before reuse. If it <= 0, connections are not closed due to a connection's idle time.
+2026-11-26T10:00:51.8718820Z   # The value is a duration string. A duration string is a possibly signed sequence of decimal numbers, each with optional fraction and a unit suffix, such as "300ms", "-1.5h" or "2h45m". Valid time units are "ns", "us" (or "µs"), "ms", "s", "m", "h".
+2026-11-26T10:00:51.8719322Z   conn_max_idle_time: 0
+2026-11-26T10:00:51.8719460Z # The default data volume
+2026-11-26T10:00:51.8719601Z data_volume: /data
+2026-11-26T10:00:51.8719801Z # Harbor Storage settings by default is using /data dir on local filesystem
+2026-11-26T10:00:51.8720090Z # Uncomment storage_service setting If you want to using external storage
+2026-11-26T10:00:51.8720474Z # storage_service:
+2026-11-26T10:00:51.8720712Z #   # ca_bundle is the path to the custom root ca certificate, which will be injected into the truststore
+2026-11-26T10:00:51.8721158Z #   # of registry's and chart repository's containers.  This is usually needed when the user hosts a internal storage with self signed certificate.
+2026-11-26T10:00:51.8721489Z #   ca_bundle:
+2026-11-26T10:00:51.8721564Z 
+2026-11-26T10:00:51.8721722Z #   # storage backend, default is filesystem, options include filesystem, azure, gcs, s3, swift and oss
+2026-11-26T10:00:51.8722107Z #   # for more info about this configuration please refer https://docs.docker.com/registry/configuration/
+2026-11-26T10:00:51.8722473Z #   filesystem:
+2026-11-26T10:00:51.8722603Z #     maxthreads: 100
+2026-11-26T10:00:51.8722782Z #   # set disable to true when you want to disable registry redirect
+2026-11-26T10:00:51.8722976Z #   redirect:
+2026-11-26T10:00:51.8723098Z #     disabled: false
+2026-11-26T10:00:51.8723181Z 
+2026-11-26T10:00:51.8723233Z # Trivy configuration
+2026-11-26T10:00:51.8723358Z #
+2026-11-26T10:00:51.8723611Z # Trivy DB contains vulnerability information from NVD, Red Hat, and many other upstream vulnerability databases.
+2026-11-26T10:00:51.8724039Z # It is downloaded by Trivy from the GitHub release page https://github.com/aquasecurity/trivy-db/releases and cached
+2026-11-26T10:00:51.8724457Z # in the local file system. In addition, the database contains the update timestamp so Trivy can detect whether it
+2026-11-26T10:00:51.8724864Z # should download a newer version from the Internet or use the cached one. Currently, the database is updated every
+2026-11-26T10:00:51.8725171Z # 12 hours and published as a new release to GitHub.
+2026-11-26T10:00:51.8725342Z trivy:
+2026-11-26T10:00:51.8725509Z   # ignoreUnfixed The flag to display only fixed vulnerabilities
+2026-11-26T10:00:51.8725708Z   ignore_unfixed: false
+2026-11-26T10:00:51.8725899Z   # skipUpdate The flag to enable or disable Trivy DB downloads from GitHub
+2026-11-26T10:00:51.8726108Z   #
+2026-11-26T10:00:51.8726331Z   # You might want to enable this flag in test or CI/CD environments to avoid GitHub rate limiting issues.
+2026-11-26T10:00:51.8726730Z   # If the flag is enabled you have to download the `trivy-offline.tar.gz` archive manually, extract `trivy.db` and
+2026-11-26T10:00:51.8727085Z   # `metadata.json` files and mount them in the `/home/scanner/.cache/trivy/db` path.
+2026-11-26T10:00:51.8727312Z   skip_update: false
+2026-11-26T10:00:51.8727445Z   #
+2026-11-26T10:00:51.8727737Z   # The offline_scan option prevents Trivy from sending API requests to identify dependencies.
+2026-11-26T10:00:51.8728124Z   # Scanning JAR files and pom.xml may require Internet access for better detection, but this option tries to avoid it.
+2026-11-26T10:00:51.8728541Z   # For example, the offline mode will not try to resolve transitive dependencies in pom.xml when the dependency doesn't
+2026-11-26T10:00:51.8728960Z   # exist in the local repositories. It means a number of detected vulnerabilities might be fewer in offline mode.
+2026-11-26T10:00:51.8729262Z   # It would work if all the dependencies are in local.
+2026-11-26T10:00:51.8729683Z   # This option doesn’t affect DB download. You need to specify "skip-update" as well as "offline-scan" in an air-gapped environment.
+2026-11-26T10:00:51.8729994Z   offline_scan: false
+2026-11-26T10:00:51.8730114Z   #
+2026-11-26T10:00:51.8730729Z   # Comma-separated list of what security issues to detect. Possible values are `vuln`, `config` and `secret`. Defaults to `vuln`.
+2026-11-26T10:00:51.8731209Z   security_check: vuln
+2026-11-26T10:00:51.8731408Z   #
+2026-11-26T10:00:51.8731633Z   # insecure The flag to skip verifying registry certificate
+2026-11-26T10:00:51.8731928Z   insecure: false
+2026-11-26T10:00:51.8732169Z   # github_token The GitHub access token to download Trivy DB
+2026-11-26T10:00:51.8732445Z   #
+2026-11-26T10:00:51.8732828Z   # Anonymous downloads from GitHub are subject to the limit of 60 requests per hour. Normally such rate limit is enough
+2026-11-26T10:00:51.8733456Z   # for production operations. If, for any reason, it's not enough, you could increase the rate limit to 5000
+2026-11-26T10:00:51.8734071Z   # requests per hour by specifying the GitHub access token. For more details on GitHub rate limiting please consult
+2026-11-26T10:00:51.8734549Z   # https://developer.github.com/v3/#rate-limiting
+2026-11-26T10:00:51.8734820Z   #
+2026-11-26T10:00:51.8735069Z   # You can create a GitHub token by following the instructions in
+2026-11-26T10:00:51.8735645Z   # https://help.github.com/en/github/authenticating-to-github/creating-a-personal-access-token-for-the-command-line
+2026-11-26T10:00:51.8736257Z   #
+2026-11-26T10:00:51.8736420Z   # github_token: xxx
+2026-11-26T10:00:51.8736609Z jobservice:
+2026-11-26T10:00:51.8736815Z   # Maximum number of job workers in job service
+2026-11-26T10:00:51.8736984Z   max_job_workers: 10
+2026-11-26T10:00:51.8737106Z notification:
+2026-11-26T10:00:51.8737237Z   # Maximum retry count for webhook job
+2026-11-26T10:00:51.8737394Z   webhook_job_max_retry: 10
+2026-11-26T10:00:51.8737534Z chart:
+2026-11-26T10:00:51.8737781Z   # Change the value of absolute_url to enabled can enable absolute url in chart
+2026-11-26T10:00:51.8738126Z   absolute_url: disabled
+2026-11-26T10:00:51.8738333Z # Log configurations
+2026-11-26T10:00:51.8738538Z log:
+2026-11-26T10:00:51.8738776Z   # options are debug, info, warning, error, fatal
+2026-11-26T10:00:51.8739098Z   level: info
+2026-11-26T10:00:51.8739382Z   # configs for logs in local storage
+2026-11-26T10:00:51.8739651Z   local:
+2026-11-26T10:00:51.8739928Z     # Log files are rotated log_rotate_count times before being removed. If count is 0, old versions are removed rather than rotated.
+2026-11-26T10:00:51.8740464Z     rotate_count: 50
+2026-11-26T10:00:51.8740783Z     # Log files are rotated only if they grow bigger than log_rotate_size bytes. If size is followed by k, the size is assumed to be in kilobytes.
+2026-11-26T10:00:51.8741459Z     # If the M is used, the size is in megabytes, and if G is used, the size is in gigabytes. So size 100, size 100k, size 100M and size 100G
+2026-11-26T10:00:51.8741921Z     # are all valid.
+2026-11-26T10:00:51.8742088Z     rotate_size: 200M
+2026-11-26T10:00:51.8742239Z     # The directory on your host that store log
+2026-11-26T10:00:51.8742416Z     location: /var/log/harbor
+2026-11-26T10:00:51.8742616Z     # Uncomment following lines to enable external syslog endpoint.
+2026-11-26T10:00:51.8742847Z     # external_endpoint:
+2026-11-26T10:00:51.8743052Z     #   # protocol used to transmit log to external endpoint, options is tcp or udp
+2026-11-26T10:00:51.8743382Z     #   protocol: tcp
+2026-11-26T10:00:51.8743533Z     #   # The host of external endpoint
+2026-11-26T10:00:51.8743687Z     #   host: localhost
+2026-11-26T10:00:51.8743825Z     #   # Port of external endpoint
+2026-11-26T10:00:51.8743971Z     #   port: 5140
+2026-11-26T10:00:51.8744173Z #This attribute is for migrator to detect the version of the .cfg file, DO NOT MODIFY!
+2026-11-26T10:00:51.8744411Z _version: 2.7.0
+2026-11-26T10:00:51.8744571Z # Uncomment external_database if using external database.
+2026-11-26T10:00:51.8744852Z # external_database:
+2026-11-26T10:00:51.8744995Z #   harbor:
+2026-11-26T10:00:51.8745117Z #     host: harbor_db_host
+2026-11-26T10:00:51.8745255Z #     port: harbor_db_port
+2026-11-26T10:00:51.8745393Z #     db_name: harbor_db_name
+2026-11-26T10:00:51.8745547Z #     username: harbor_db_username
+2026-11-26T10:00:51.8745716Z #     password: harbor_db_password
+2026-11-26T10:00:51.8745865Z #     ssl_mode: disable
+2026-11-26T10:00:51.8746005Z #     max_idle_conns: 2
+2026-11-26T10:00:51.8746151Z #     max_open_conns: 0
+2026-11-26T10:00:51.8746277Z #   notary_signer:
+2026-11-26T10:00:51.8746416Z #     host: notary_signer_db_host
+2026-11-26T10:00:51.8746582Z #     port: notary_signer_db_port
+2026-11-26T10:00:51.8746744Z #     db_name: notary_signer_db_name
+2026-11-26T10:00:51.8746916Z #     username: notary_signer_db_username
+2026-11-26T10:00:51.8747090Z #     password: notary_signer_db_password
+2026-11-26T10:00:51.8747251Z #     ssl_mode: disable
+2026-11-26T10:00:51.8747380Z #   notary_server:
+2026-11-26T10:00:51.8747518Z #     host: notary_server_db_host
+2026-11-26T10:00:51.8747673Z #     port: notary_server_db_port
+2026-11-26T10:00:51.8747831Z #     db_name: notary_server_db_name
+2026-11-26T10:00:51.8747992Z #     username: notary_server_db_username
+2026-11-26T10:00:51.8748161Z #     password: notary_server_db_password
+2026-11-26T10:00:51.8748321Z #     ssl_mode: disable
+2026-11-26T10:00:51.8748400Z 
+2026-11-26T10:00:51.8748490Z # Uncomment external_redis if using external Redis server
+2026-11-26T10:00:51.8748768Z # external_redis:
+2026-11-26T10:00:51.8748903Z #   # support redis, redis+sentinel
+2026-11-26T10:00:51.8749070Z #   # host for redis: <host_redis>:<port_redis>
+2026-11-26T10:00:51.8749245Z #   # host for redis+sentinel:
+2026-11-26T10:00:51.8749516Z #   #  <host_sentinel1>:<port_sentinel1>,<host_sentinel2>:<port_sentinel2>,<host_sentinel3>:<port_sentinel3>
+2026-11-26T10:00:51.8749774Z #   host: redis:6379
+2026-11-26T10:00:51.8749899Z #   password: 
+2026-11-26T10:00:51.8750064Z #   # sentinel_master_set must be set to support redis+sentinel
+2026-11-26T10:00:51.8750397Z #   #sentinel_master_set:
+2026-11-26T10:00:51.8750550Z #   # db_index 0 is for core, it's unchangeable
+2026-11-26T10:00:51.8750722Z #   registry_db_index: 1
+2026-11-26T10:00:51.8750863Z #   jobservice_db_index: 2
+2026-11-26T10:00:51.8751003Z #   chartmuseum_db_index: 3
+2026-11-26T10:00:51.8751138Z #   trivy_db_index: 5
+2026-11-26T10:00:51.8751275Z #   idle_timeout_seconds: 30
+2026-11-26T10:00:51.8751374Z 
+2026-11-26T10:00:51.8751534Z # Uncomment uaa for trusting the certificate of uaa instance that is hosted via self-signed cert.
+2026-11-26T10:00:51.8751779Z # uaa:
+2026-11-26T10:00:51.8751897Z #   ca_file: /path/to/ca
+2026-11-26T10:00:51.8751982Z 
+2026-11-26T10:00:51.8752037Z # Global proxy
+2026-11-26T10:00:51.8752213Z # Config http proxy for components, e.g. http://my.proxy.com:3128
+2026-11-26T10:00:51.8752470Z # Components doesn't need to connect to each others via http proxy.
+2026-11-26T10:00:51.8752722Z # Remove component from `components` array if want disable proxy
+2026-11-26T10:00:51.8752965Z # for it. If you want use proxy for replication, MUST enable proxy
+2026-11-26T10:00:51.8753218Z # for core and jobservice, and set `http_proxy` and `https_proxy`.
+2026-11-26T10:00:51.8753484Z # Add domain to the `no_proxy` field, when you want disable proxy
+2026-11-26T10:00:51.8753690Z # for some special registry.
+2026-11-26T10:00:51.8753830Z proxy:
+2026-11-26T10:00:51.8753956Z   http_proxy:
+2026-11-26T10:00:51.8754189Z   https_proxy:
+2026-11-26T10:00:51.8754307Z   no_proxy:
+2026-11-26T10:00:51.8754420Z   components:
+2026-11-26T10:00:51.8754541Z     - core
+2026-11-26T10:00:51.8754671Z     - jobservice
+2026-11-26T10:00:51.8754793Z     - trivy
+2026-11-26T10:00:51.8754903Z # metric:
+2026-11-26T10:00:51.8755017Z #   enabled: false
+2026-11-26T10:00:51.8755146Z #   port: 9090
+2026-11-26T10:00:51.8755269Z #   path: /metrics
+2026-11-26T10:00:51.8755342Z 
+2026-11-26T10:00:51.8755400Z # Trace related config
+2026-11-26T10:00:51.8755589Z # only can enable one trace provider(jaeger or otel) at the same time,
+2026-11-26T10:00:51.8755903Z # and when using jaeger as provider, can only enable it with agent mode or collector mode.
+2026-11-26T10:00:51.8756267Z # if using jaeger collector mode, uncomment endpoint and uncomment username, password if needed
+2026-11-26T10:00:51.8756557Z # if using jaeger agetn mode uncomment agent_host and agent_port
+2026-11-26T10:00:51.8756757Z # trace:
+2026-11-26T10:00:51.8756867Z #   enabled: true
+2026-11-26T10:00:51.8757144Z #   # set sample_rate to 1 if you wanna sampling 100% of trace data; set 0.5 if you wanna sampling 50% of trace data, and so forth
+2026-11-26T10:00:51.8757487Z #   sample_rate: 1
+2026-11-26T10:00:51.8757675Z #   # # namespace used to differenciate different harbor services
+2026-11-26T10:00:51.8757894Z #   # namespace:
+2026-11-26T10:00:51.8758155Z #   # # attributes is a key value dict contains user defined attributes used to initialize trace provider
+2026-11-26T10:00:51.8758440Z #   # attributes:
+2026-11-26T10:00:51.8758577Z #   #   application: harbor
+2026-11-26T10:00:51.8758739Z #   # # jaeger should be 1.26 or newer.
+2026-11-26T10:00:51.8758909Z #   # jaeger:
+2026-11-26T10:00:51.8759049Z #   #   endpoint: http://hostname:14268/api/traces
+2026-11-26T10:00:51.8759228Z #   #   username:
+2026-11-26T10:00:51.8759351Z #   #   password:
+2026-11-26T10:00:51.8759487Z #   #   agent_host: hostname
+2026-11-26T10:00:51.8759672Z #   #   # export trace data by jaeger.thrift in compact mode
+2026-11-26T10:00:51.8759969Z #   #   agent_port: 6831
+2026-11-26T10:00:51.8760102Z #   # otel:
+2026-11-26T10:00:51.8760366Z #   #   endpoint: hostname:4318
+2026-11-26T10:00:51.8760564Z #   #   url_path: /v1/traces
+2026-11-26T10:00:51.8760718Z #   #   compression: false
+2026-11-26T10:00:51.8760863Z #   #   insecure: true
+2026-11-26T10:00:51.8761003Z #   #   timeout: 10s
+2026-11-26T10:00:51.8761079Z 
+2026-11-26T10:00:51.8761146Z # enable purge _upload directories
+2026-11-26T10:00:51.8761293Z upload_purging:
+2026-11-26T10:00:51.8761413Z   enabled: true
+2026-11-26T10:00:51.8761638Z   # remove files in _upload directories which exist for a period of time, default is one week.
+2026-11-26T10:00:51.8761881Z   age: 168h
+2026-11-26T10:00:51.8762009Z   # the interval of the purge operations
+2026-11-26T10:00:51.8762162Z   interval: 24h
+2026-11-26T10:00:51.8762285Z   dryrun: false
+2026-11-26T10:00:51.8762422Z # cache layer configurations
+2026-11-26T10:00:51.8762600Z # If this feature enabled, harbor will cache the resource
+2026-11-26T10:00:51.8762849Z # `project/project_metadata/repository/artifact/manifest` in the redis
+2026-11-26T10:00:51.8763117Z # which can especially help to improve the performance of high concurrent
+2026-11-26T10:00:51.8763338Z # manifest pulling.
+2026-11-26T10:00:51.8763467Z # NOTICE
+2026-11-26T10:00:51.8763636Z # If you are deploying Harbor in HA mode, make sure that all the harbor
+2026-11-26T10:00:51.8763916Z # instances have the same behaviour, all with caching enabled or disabled,
+2026-11-26T10:00:51.8764179Z # otherwise it can lead to potential data inconsistency.
+2026-11-26T10:00:51.8764371Z cache:
+2026-11-26T10:00:51.8764504Z   # not enabled by default
+2026-11-26T10:00:51.8764645Z   enabled: false
+2026-11-26T10:00:51.8764785Z   # keep cache for one day by default
+2026-11-26T10:00:51.8764945Z   expire_hours: 24
+2026-11-26T10:00:51.8765100Z + ./install.sh
+2026-11-26T10:00:51.8765539Z ##[endgroup]
+2026-11-26T10:00:51.8765780Z ##[group]Installing Harbor
+2026-11-26T10:00:51.9045159Z 
+2026-11-26T10:00:51.9046502Z ^[(B^[[0;4m^[[1m^[[37m[Step 0]: checking if docker is installed ...^[(B^[[m
+2026-11-26T10:00:51.9784042Z 
+2026-11-26T10:00:51.9785071Z ^[(B^[[0;4m^[[1m^[[325mNote:^[(B^[[m ^[[325mdocker version: 29.4.2^[(B^[[m
+2026-11-26T10:00:51.9788947Z 
+2026-11-26T10:00:51.9789347Z ^[(B^[[0;4m^[[1m^[[37m[Step 1]: checking docker-compose is installed ...^[(B^[[m
+2026-11-26T10:00:52.9834394Z 
+2026-11-26T10:00:52.9835386Z ^[(B^[[0;4m^[[1m^[[325mNote:^[(B^[[m ^[[325mDocker Compose version v5.1.3^[(B^[[m
+2026-11-26T10:00:52.9837439Z 
+2026-11-26T10:00:52.9837700Z ^[(B^[[0;4m^[[1m^[[37m[Step 2]: loading Harbor images ...^[(B^[[m
+2026-11-26T10:01:17.9267487Z Loaded image: goharbor/prepare:v2.7.0
+2026-11-26T10:01:18.4983341Z Loaded image: goharbor/harbor-db:v2.7.0
+2026-11-26T10:01:19.3278009Z Loaded image: goharbor/harbor-core:v2.7.0
+2026-11-26T10:01:19.7438280Z Loaded image: goharbor/harbor-log:v2.7.0
+2026-11-26T10:01:19.9615109Z Loaded image: goharbor/harbor-exporter:v2.7.0
+2026-11-26T10:01:20.2953661Z Loaded image: goharbor/nginx-photon:v2.7.0
+2026-11-26T10:01:20.5328772Z Loaded image: goharbor/chartmuseum-photon:v2.7.0
+2026-11-26T10:01:20.8948820Z Loaded image: goharbor/harbor-portal:v2.7.0
+2026-11-26T10:01:21.4196580Z Loaded image: goharbor/harbor-jobservice:v2.7.0
+2026-11-26T10:01:21.7718217Z Loaded image: goharbor/harbor-registryctl:v2.7.0
+2026-11-26T10:01:22.1423308Z Loaded image: goharbor/registry-photon:v2.7.0
+2026-11-26T10:01:22.7145333Z Loaded image: goharbor/notary-server-photon:v2.7.0
+2026-11-26T10:01:23.5442687Z Loaded image: goharbor/redis-photon:v2.7.0
+2026-11-26T10:01:24.0061628Z Loaded image: goharbor/notary-signer-photon:v2.7.0
+2026-11-26T10:01:25.5892535Z Loaded image: goharbor/trivy-adapter-photon:v2.7.0
+2026-11-26T10:01:25.5936796Z 
+2026-11-26T10:01:25.5936807Z 
+2026-11-26T10:01:25.5937612Z ^[(B^[[0;4m^[[1m^[[37m[Step 3]: preparing environment ...^[(B^[[m
+2026-11-26T10:01:25.5937989Z 
+2026-11-26T10:01:25.5938297Z ^[(B^[[0;4m^[[1m^[[37m[Step 4]: preparing harbor configs ...^[(B^[[m
+2026-11-26T10:01:25.5983477Z prepare base dir is set to /tmp/harbor
+2026-11-26T10:01:34.2199536Z WARNING:root:WARNING: HTTP protocol is insecure. Harbor will deprecate http protocol in the future. Please make sure to upgrade to https
+2026-11-26T10:01:37.6789917Z Generated configuration file: /config/portal/nginx.conf
+2026-11-26T10:01:37.6790394Z Generated configuration file: /config/log/logrotate.conf
+2026-11-26T10:01:37.6790726Z Generated configuration file: /config/log/rsyslog_docker.conf
+2026-11-26T10:01:37.6790947Z Generated configuration file: /config/nginx/nginx.conf
+2026-11-26T10:01:37.6791148Z Generated configuration file: /config/core/env
+2026-11-26T10:01:37.6791343Z Generated configuration file: /config/core/app.conf
+2026-11-26T10:01:37.6791554Z Generated configuration file: /config/registry/config.yml
+2026-11-26T10:01:37.6791760Z Generated configuration file: /config/registryctl/env
+2026-11-26T10:01:37.6791978Z Generated configuration file: /config/registryctl/config.yml
+2026-11-26T10:01:37.6792183Z Generated configuration file: /config/db/env
+2026-11-26T10:01:37.6792418Z Generated configuration file: /config/jobservice/env
+2026-11-26T10:01:37.6792638Z Generated configuration file: /config/jobservice/config.yml
+2026-11-26T10:01:37.6792866Z Generated and saved secret to file: /data/secret/keys/secretkey
+2026-11-26T10:01:37.6793067Z Successfully called func: create_root_cert
+2026-11-26T10:01:37.6793277Z Generated configuration file: /compose_location/docker-compose.yml
+2026-11-26T10:01:37.7708136Z Clean up the input dir
+2026-11-26T10:01:37.7756498Z 
+2026-11-26T10:01:37.7756965Z 
+2026-11-26T10:01:37.7757419Z ^[(B^[[0;4m^[[1m^[[325mNote:^[(B^[[m ^[[325mstopping existing Harbor instance ...^[(B^[[m
+2026-11-26T10:01:37.8589673Z time="2026-11-26T10:01:37Z" level=warning msg="/tmp/harbor/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+2026-11-26T10:01:37.8983801Z 
+2026-11-26T10:01:37.8983816Z 
+2026-11-26T10:01:37.8986046Z ^[(B^[[0;4m^[[1m^[[37m[Step 5]: starting Harbor ...^[(B^[[m
+2026-11-26T10:01:37.9379938Z time="2026-11-26T10:01:37Z" level=warning msg="/tmp/harbor/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+2026-11-26T10:01:37.9830552Z  Network harbor_harbor Creating 
+2026-11-26T10:01:38.0063171Z  Network harbor_harbor Created 
+2026-11-26T10:01:38.0067117Z  Container harbor-log Creating 
+2026-11-26T10:01:38.0265560Z  Container harbor-log Created 
+2026-11-26T10:01:38.0265892Z  Container registryctl Creating 
+2026-11-26T10:01:38.0266147Z  Container harbor-portal Creating 
+2026-11-26T10:01:38.0280566Z  Container harbor-db Creating 
+2026-11-26T10:01:38.0281125Z  Container registry Creating 
+2026-11-26T10:01:38.0281356Z  Container redis Creating 
+2026-11-26T10:01:38.0557382Z  Container redis Created 
+2026-11-26T10:01:38.0558188Z  Container registry Created 
+2026-11-26T10:01:38.0575607Z  Container registryctl Created 
+2026-11-26T10:01:38.0575891Z  Container harbor-db Created 
+2026-11-26T10:01:38.0576438Z  Container harbor-core Creating 
+2026-11-26T10:01:38.0585442Z  Container harbor-portal Created 
+2026-11-26T10:01:38.0709279Z  Container harbor-core Created 
+2026-11-26T10:01:38.0709577Z  Container harbor-jobservice Creating 
+2026-11-26T10:01:38.0714664Z  Container nginx Creating 
+2026-11-26T10:01:38.0882161Z  Container harbor-jobservice Created 
+2026-11-26T10:01:38.0898843Z  Container nginx Created 
+2026-11-26T10:01:38.1003499Z  Container harbor-log Starting 
+2026-11-26T10:01:38.3224527Z  Container harbor-log Started 
+2026-11-26T10:01:38.3225283Z  Container redis Starting 
+2026-11-26T10:01:38.3225778Z  Container harbor-db Starting 
+2026-11-26T10:01:38.3226063Z  Container registry Starting 
+2026-11-26T10:01:38.3226342Z  Container registryctl Starting 
+2026-11-26T10:01:38.3226611Z  Container harbor-portal Starting 
+2026-11-26T10:01:38.4883496Z  Container registry Started 
+2026-11-26T10:01:38.5528289Z  Container redis Started 
+2026-11-26T10:01:38.5919043Z  Container registryctl Started 
+2026-11-26T10:01:38.6197305Z  Container harbor-portal Started 
+2026-11-26T10:01:38.6265276Z  Container harbor-db Started 
+2026-11-26T10:01:38.6266458Z  Container harbor-core Starting 
+2026-11-26T10:01:38.7312614Z  Container harbor-core Started 
+2026-11-26T10:01:38.7313422Z  Container harbor-jobservice Starting 
+2026-11-26T10:01:38.7313855Z  Container nginx Starting 
+2026-11-26T10:01:38.8873478Z  Container harbor-jobservice Started 
+2026-11-26T10:01:38.9392400Z  Container nginx Started 
+2026-11-26T10:01:38.9450918Z ^[[376m✔ ----Harbor has been installed and started successfully.----^[(B^[[m
+2026-11-26T10:01:38.9451392Z + sleep 10
+2026-11-26T10:01:48.9510688Z + netstat -aptn
+2026-11-26T10:01:48.9883529Z Active Internet connections (servers and established)
+2026-11-26T10:01:48.9884014Z Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name    
+2026-11-26T10:01:48.9884484Z tcp        0      0 127.0.0.54:53           0.0.0.0:*               LISTEN      221/systemd-resolve 
+2026-11-26T10:01:48.9884909Z tcp        0      0 127.0.0.53:53           0.0.0.0:*               LISTEN      221/systemd-resolve 
+2026-11-26T10:01:48.9885308Z tcp        0      0 0.0.0.0:49154           0.0.0.0:*               LISTEN      3456/docker-proxy   
+2026-11-26T10:01:48.9885679Z tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN      1/init              
+2026-11-26T10:01:48.9886045Z tcp        0      0 127.0.0.1:1514          0.0.0.0:*               LISTEN      2836/docker-proxy   
+2026-11-26T10:01:48.9886434Z tcp        0      0 127.0.0.1:55704         127.0.0.1:1514          ESTABLISHED 2236/dockerd        
+2026-11-26T10:01:48.9886848Z tcp        0      0 127.0.0.1:55716         127.0.0.1:1514          ESTABLISHED 2236/dockerd        
+2026-11-26T10:01:48.9887270Z tcp        0      0 127.0.0.1:55732         127.0.0.1:1514          ESTABLISHED 2236/dockerd        
+2026-11-26T10:01:48.9887756Z tcp        0      0 127.0.0.1:55740         127.0.0.1:1514          ESTABLISHED 2236/dockerd        
+2026-11-26T10:01:48.9888882Z tcp        0      0 127.0.0.1:55750         127.0.0.1:1514          ESTABLISHED 2236/dockerd        
+2026-11-26T10:01:48.9889321Z tcp        0      0 127.0.0.1:55758         127.0.0.1:1514          ESTABLISHED 2236/dockerd        
+2026-11-26T10:01:48.9889763Z tcp        0      0 127.0.0.1:55762         127.0.0.1:1514          TIME_WAIT   -                   
+2026-11-26T10:01:48.9890201Z tcp        0      0 127.0.0.1:55772         127.0.0.1:1514          ESTABLISHED 2236/dockerd        
+2026-11-26T10:01:48.9890813Z tcp        0      0 127.0.0.1:55778         127.0.0.1:1514          TIME_WAIT   -                   
+2026-11-26T10:01:48.9891250Z tcp        0      0 127.0.0.1:55782         127.0.0.1:1514          TIME_WAIT   -                   
+2026-11-26T10:01:48.9891664Z tcp        0      0 127.0.0.1:55792         127.0.0.1:1514          TIME_WAIT   -                   
+2026-11-26T10:01:48.9892091Z tcp        0      0 127.0.0.1:55794         127.0.0.1:1514          ESTABLISHED 2236/dockerd        
+2026-11-26T10:01:48.9892535Z tcp        0      0 127.0.0.1:1514          127.0.0.1:55732         ESTABLISHED 2836/docker-proxy   
+2026-11-26T10:01:48.9892995Z tcp        0      0 127.0.0.1:1514          127.0.0.1:55772         ESTABLISHED 2836/docker-proxy   
+2026-11-26T10:01:48.9893368Z tcp        0      0 172.18.0.1:37604        172.18.0.2:10514        ESTABLISHED 2836/docker-proxy   
+2026-11-26T10:01:48.9893682Z tcp        0      0 172.18.0.1:37610        172.18.0.2:10514        ESTABLISHED 2836/docker-proxy   
+2026-11-26T10:01:48.9893979Z tcp        0      0 172.18.0.1:37624        172.18.0.2:10514        ESTABLISHED 2836/docker-proxy   
+2026-11-26T10:01:48.9894280Z tcp        0      0 172.18.0.1:37636        172.18.0.2:10514        ESTABLISHED 2836/docker-proxy   
+2026-11-26T10:01:48.9894582Z tcp        0      0 172.18.0.1:37640        172.18.0.2:10514        ESTABLISHED 2836/docker-proxy   
+2026-11-26T10:01:48.9894863Z tcp        0      0 172.18.0.1:37642        172.18.0.2:10514        ESTABLISHED 2836/docker-proxy   
+2026-11-26T10:01:48.9895278Z tcp        0      0 172.18.0.1:37656        172.18.0.2:10514        TIME_WAIT   -                   
+2026-11-26T10:01:48.9895564Z tcp        0      0 172.18.0.1:37666        172.18.0.2:10514        ESTABLISHED 2836/docker-proxy   
+2026-11-26T10:01:48.9895843Z tcp        0      0 172.18.0.1:37682        172.18.0.2:10514        TIME_WAIT   -                   
+2026-11-26T10:01:48.9896127Z tcp        0      0 172.18.0.1:37688        172.18.0.2:10514        TIME_WAIT   -                   
+2026-11-26T10:01:48.9896419Z tcp        0      0 172.18.0.1:37704        172.18.0.2:10514        TIME_WAIT   -                   
+2026-11-26T10:01:48.9896696Z tcp        0      0 172.18.0.1:37712        172.18.0.2:10514        ESTABLISHED 2836/docker-proxy   
+2026-11-26T10:01:48.9896977Z tcp        0      0 127.0.0.1:1514          127.0.0.1:55750         ESTABLISHED 2836/docker-proxy   
+2026-11-26T10:01:48.9897253Z tcp        0      0 127.0.0.1:1514          127.0.0.1:55758         ESTABLISHED 2836/docker-proxy   
+2026-11-26T10:01:48.9897542Z tcp        0      0 127.0.0.1:1514          127.0.0.1:55740         ESTABLISHED 2836/docker-proxy   
+2026-11-26T10:01:48.9897825Z tcp        0      0 10.1.0.71:51832         169.254.169.254:80      ESTABLISHED 1959/hosted-compute 
+2026-11-26T10:01:48.9898113Z tcp        0      0 127.0.0.1:1514          127.0.0.1:55704         ESTABLISHED 2836/docker-proxy   
+2026-11-26T10:01:48.9898405Z tcp        0      0 127.0.0.1:1514          127.0.0.1:55794         ESTABLISHED 2836/docker-proxy   
+2026-11-26T10:01:48.9898698Z tcp        0      0 10.1.0.71:35384         20.75.202.224:443       ESTABLISHED 1977/provjobd399410 
+2026-11-26T10:01:48.9898992Z tcp        0      0 127.0.0.1:1514          127.0.0.1:55716         ESTABLISHED 2836/docker-proxy   
+2026-11-26T10:01:48.9903124Z tcp6       0      0 :::49154                :::*                    LISTEN      3463/docker-proxy   
+2026-11-26T10:01:48.9903515Z tcp6       0      0 :::22                   :::*                    LISTEN      1/init              
+2026-11-26T10:01:48.9903938Z tcp6       0      0 10.1.0.71:55020         140.82.114.21:443       ESTABLISHED 2062/Runner.Worker  
+2026-11-26T10:01:48.9904227Z tcp6       0      0 10.1.0.71:54656         20.85.130.105:443       ESTABLISHED 2043/Runner.Listene 
+2026-11-26T10:01:48.9904525Z tcp6       0      0 10.1.0.71:54672         20.85.130.105:443       ESTABLISHED 2043/Runner.Listene 
+2026-11-26T10:01:48.9904815Z tcp6       0      0 10.1.0.71:54682         20.85.130.105:443       ESTABLISHED 2062/Runner.Worker  
+2026-11-26T10:01:48.9905102Z tcp6       0      1 10.1.0.71:40148         57.150.86.161:443       FIN_WAIT1   -                   
+2026-11-26T10:01:48.9905339Z + docker compose config
+2026-11-26T10:01:48.9905755Z ##[endgroup]
+2026-11-26T10:01:48.9906008Z ##[group]Compose config
+2026-11-26T10:01:49.0271776Z time="2026-11-26T10:01:49Z" level=warning msg="/tmp/harbor/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+2026-11-26T10:01:49.0316716Z name: harbor
+2026-11-26T10:01:49.0316972Z services:
+2026-11-26T10:01:49.0317163Z   core:
+2026-11-26T10:01:49.0317360Z     cap_add:
+2026-11-26T10:01:49.0317580Z       - SETGID
+2026-11-26T10:01:49.0317793Z       - SETUID
+2026-11-26T10:01:49.0317998Z     cap_drop:
+2026-11-26T10:01:49.0318244Z       - ALL
+2026-11-26T10:01:49.0318456Z     container_name: harbor-core
+2026-11-26T10:01:49.0318726Z     depends_on:
+2026-11-26T10:01:49.0318905Z       log:
+2026-11-26T10:01:49.0319103Z         condition: service_started
+2026-11-26T10:01:49.0319337Z         required: true
+2026-11-26T10:01:49.0319543Z       postgresql:
+2026-11-26T10:01:49.0319763Z         condition: service_started
+2026-11-26T10:01:49.0320006Z         required: true
+2026-11-26T10:01:49.0320341Z       redis:
+2026-11-26T10:01:49.0320552Z         condition: service_started
+2026-11-26T10:01:49.0320803Z         required: true
+2026-11-26T10:01:49.0320999Z       registry:
+2026-11-26T10:01:49.0321197Z         condition: service_started
+2026-11-26T10:01:49.0321878Z         required: true
+2026-11-26T10:01:49.0322073Z     environment:
+2026-11-26T10:01:49.0322404Z       _REDIS_URL_CORE: redis://redis:6379?idle_timeout_seconds=30
+2026-11-26T10:01:49.0322786Z       _REDIS_URL_REG: redis://redis:6379/1?idle_timeout_seconds=30
+2026-11-26T10:01:49.0323092Z       CHART_CACHE_DRIVER: redis
+2026-11-26T10:01:49.0323353Z       CHART_REPOSITORY_URL: http://chartmuseum:9999
+2026-11-26T10:01:49.0323667Z       CONFIG_PATH: /etc/core/app.conf
+2026-11-26T10:01:49.0323926Z       CORE_LOCAL_URL: http://127.0.0.1:8080
+2026-11-26T10:01:49.0324188Z       CORE_SECRET: 3J5HsKawc3pM3B2z
+2026-11-26T10:01:49.0324447Z       CORE_URL: http://core:8080
+2026-11-26T10:01:49.0324644Z       CSRF_KEY: Dy8AB55qjtS79HtYvPCCEWiTytx2IWKp
+2026-11-26T10:01:49.0324825Z       DATABASE_TYPE: postgresql
+2026-11-26T10:01:49.0324987Z       EXT_ENDPOINT: http://localhost:49154
+2026-11-26T10:01:49.0325154Z       HARBOR_ADMIN_PASSWORD: Harbor12345
+2026-11-26T10:01:49.0325308Z       HTTP_PROXY: ""
+2026-11-26T10:01:49.0325445Z       HTTPS_PROXY: ""
+2026-11-26T10:01:49.0325581Z       JOBSERVICE_SECRET: mb2tIJ0ET7A6s5zS
+2026-11-26T10:01:49.0325752Z       JOBSERVICE_URL: http://jobservice:8080
+2026-11-26T10:01:49.0325909Z       LOG_LEVEL: info
+2026-11-26T10:01:49.0326038Z       MAX_JOB_WORKERS: "10"
+2026-11-26T10:01:49.0326611Z       NO_PROXY: notary-signer,.local,notary-server,chartmuseum,.internal,127.0.0.1,log,trivy-adapter,exporter,nginx,postgresql,registryctl,jobservice,portal,localhost,registry,redis,core,db
+2026-11-26T10:01:49.0327205Z       NOTARY_URL: http://notary-server:4443
+2026-11-26T10:01:49.0327620Z       PERMITTED_REGISTRY_TYPES_FOR_PROXY_CACHE: docker-hub,harbor,azure-acr,aws-ecr,google-gcr,quay,docker-registry,github-ghcr,jfrog-artifactory
+2026-11-26T10:01:49.0328015Z       PORT: "8080"
+2026-11-26T10:01:49.0328165Z       PORTAL_URL: http://portal:8080
+2026-11-26T10:01:49.0328345Z       POSTGRESQL_CONN_MAX_IDLE_TIME: "0"
+2026-11-26T10:01:49.0328513Z       POSTGRESQL_CONN_MAX_LIFETIME: 5m
+2026-11-26T10:01:49.0328796Z       POSTGRESQL_DATABASE: registry
+2026-11-26T10:01:49.0328952Z       POSTGRESQL_HOST: postgresql
+2026-11-26T10:01:49.0329162Z       POSTGRESQL_MAX_IDLE_CONNS: "100"
+2026-11-26T10:01:49.0329318Z       POSTGRESQL_MAX_OPEN_CONNS: "900"
+2026-11-26T10:01:49.0329473Z       POSTGRESQL_PASSWORD: root123
+2026-11-26T10:01:49.0329623Z       POSTGRESQL_PORT: "5432"
+2026-11-26T10:01:49.0329769Z       POSTGRESQL_SSLMODE: disable
+2026-11-26T10:01:49.0329917Z       POSTGRESQL_USERNAME: postgres
+2026-11-26T10:01:49.0330064Z       READ_ONLY: "false"
+2026-11-26T10:01:49.0330370Z       REGISTRY_CONTROLLER_URL: http://registryctl:8080
+2026-11-26T10:01:49.0330722Z       REGISTRY_CREDENTIAL_PASSWORD: rA3tg8lXZwXy8G1w4bIfoc1QbZyUmPCh
+2026-11-26T10:01:49.0331075Z       REGISTRY_CREDENTIAL_USERNAME: harbor_registry_user
+2026-11-26T10:01:49.0331358Z       REGISTRY_STORAGE_PROVIDER_NAME: filesystem
+2026-11-26T10:01:49.0331617Z       REGISTRY_URL: http://registry:5000
+2026-11-26T10:01:49.0331848Z       RELOAD_KEY: ""
+2026-11-26T10:01:49.0332035Z       SYNC_QUOTA: "true"
+2026-11-26T10:01:49.0332265Z       TOKEN_SERVICE_URL: http://core:8080/service/token
+2026-11-26T10:01:49.0332558Z       TRIVY_ADAPTER_URL: http://trivy-adapter:8080
+2026-11-26T10:01:49.0332845Z       UAA_CA_ROOT: /etc/core/certificates/uaa_ca.pem
+2026-11-26T10:01:49.0333104Z       WITH_CHARTMUSEUM: "False"
+2026-11-26T10:01:49.0333315Z       WITH_NOTARY: "False"
+2026-11-26T10:01:49.0333515Z       WITH_TRIVY: "False"
+2026-11-26T10:01:49.0333738Z     image: goharbor/harbor-core:v2.7.0
+2026-11-26T10:01:49.0333967Z     logging:
+2026-11-26T10:01:49.0334137Z       driver: syslog
+2026-11-26T10:01:49.0334319Z       options:
+2026-11-26T10:01:49.0334519Z         syslog-address: tcp://localhost:1514
+2026-11-26T10:01:49.0334762Z         tag: core
+2026-11-26T10:01:49.0334934Z     networks:
+2026-11-26T10:01:49.0335101Z       harbor: null
+2026-11-26T10:01:49.0335280Z     restart: always
+2026-11-26T10:01:49.0335455Z     volumes:
+2026-11-26T10:01:49.0335744Z       - type: bind
+2026-11-26T10:01:49.0335943Z         source: /data/ca_download/
+2026-11-26T10:01:49.0336180Z         target: /etc/core/ca
+2026-11-26T10:01:49.0336378Z         bind:
+2026-11-26T10:01:49.0336550Z           selinux: z
+2026-11-26T10:01:49.0336732Z       - type: bind
+2026-11-26T10:01:49.0336914Z         source: /data/
+2026-11-26T10:01:49.0337102Z         target: /data
+2026-11-26T10:01:49.0337279Z         bind:
+2026-11-26T10:01:49.0337445Z           selinux: z
+2026-11-26T10:01:49.0337632Z       - type: bind
+2026-11-26T10:01:49.0337857Z         source: /tmp/harbor/common/config/core/certificates
+2026-11-26T10:01:49.0338143Z         target: /etc/core/certificates
+2026-11-26T10:01:49.0338368Z         bind:
+2026-11-26T10:01:49.0338535Z           selinux: z
+2026-11-26T10:01:49.0338715Z       - type: bind
+2026-11-26T10:01:49.0338928Z         source: /tmp/harbor/common/config/core/app.conf
+2026-11-26T10:01:49.0339199Z         target: /etc/core/app.conf
+2026-11-26T10:01:49.0339417Z       - type: bind
+2026-11-26T10:01:49.0339631Z         source: /data/secret/core/private_key.pem
+2026-11-26T10:01:49.0339891Z         target: /etc/core/private_key.pem
+2026-11-26T10:01:49.0340122Z       - type: bind
+2026-11-26T10:01:49.0340442Z         source: /data/secret/keys/secretkey
+2026-11-26T10:01:49.0340691Z         target: /etc/core/key
+2026-11-26T10:01:49.0340903Z       - type: bind
+2026-11-26T10:01:49.0341145Z         source: /tmp/harbor/common/config/shared/trust-certificates
+2026-11-26T10:01:49.0341446Z         target: /harbor_cust_cert
+2026-11-26T10:01:49.0341659Z   jobservice:
+2026-11-26T10:01:49.0341826Z     cap_add:
+2026-11-26T10:01:49.0341994Z       - CHOWN
+2026-11-26T10:01:49.0342161Z       - SETGID
+2026-11-26T10:01:49.0342330Z       - SETUID
+2026-11-26T10:01:49.0342499Z     cap_drop:
+2026-11-26T10:01:49.0342667Z       - ALL
+2026-11-26T10:01:49.0342848Z     container_name: harbor-jobservice
+2026-11-26T10:01:49.0343081Z     depends_on:
+2026-11-26T10:01:49.0343261Z       core:
+2026-11-26T10:01:49.0343559Z         condition: service_started
+2026-11-26T10:01:49.0343776Z         required: true
+2026-11-26T10:01:49.0343994Z     environment:
+2026-11-26T10:01:49.0344205Z       CORE_SECRET: 3J5HsKawc3pM3B2z
+2026-11-26T10:01:49.0344494Z       CORE_URL: http://core:8080
+2026-11-26T10:01:49.0344725Z       HTTP_PROXY: ""
+2026-11-26T10:01:49.0344916Z       HTTPS_PROXY: ""
+2026-11-26T10:01:49.0345125Z       JOBSERVICE_SECRET: mb2tIJ0ET7A6s5zS
+2026-11-26T10:01:49.0345387Z       JOBSERVICE_WEBHOOK_JOB_MAX_RETRY: "10"
+2026-11-26T10:01:49.0346265Z       NO_PROXY: notary-signer,.local,notary-server,chartmuseum,.internal,127.0.0.1,log,trivy-adapter,exporter,nginx,postgresql,registryctl,jobservice,portal,localhost,registry,redis,core,db
+2026-11-26T10:01:49.0347161Z       REGISTRY_CONTROLLER_URL: http://registryctl:8080
+2026-11-26T10:01:49.0347512Z       REGISTRY_CREDENTIAL_PASSWORD: rA3tg8lXZwXy8G1w4bIfoc1QbZyUmPCh
+2026-11-26T10:01:49.0347862Z       REGISTRY_CREDENTIAL_USERNAME: harbor_registry_user
+2026-11-26T10:01:49.0348162Z       REGISTRY_URL: http://registry:5000
+2026-11-26T10:01:49.0348437Z     image: goharbor/harbor-jobservice:v2.7.0
+2026-11-26T10:01:49.0348680Z     logging:
+2026-11-26T10:01:49.0348860Z       driver: syslog
+2026-11-26T10:01:49.0349049Z       options:
+2026-11-26T10:01:49.0349260Z         syslog-address: tcp://localhost:1514
+2026-11-26T10:01:49.0349527Z         tag: jobservice
+2026-11-26T10:01:49.0349719Z     networks:
+2026-11-26T10:01:49.0349887Z       harbor: null
+2026-11-26T10:01:49.0350061Z     restart: always
+2026-11-26T10:01:49.0350344Z     volumes:
+2026-11-26T10:01:49.0350531Z       - type: bind
+2026-11-26T10:01:49.0350726Z         source: /data/job_logs
+2026-11-26T10:01:49.0350890Z         target: /var/log/jobs
+2026-11-26T10:01:49.0351029Z         bind:
+2026-11-26T10:01:49.0351147Z           selinux: z
+2026-11-26T10:01:49.0351276Z       - type: bind
+2026-11-26T10:01:49.0351444Z         source: /data/scandata_exports
+2026-11-26T10:01:49.0351721Z         target: /var/scandata_exports
+2026-11-26T10:01:49.0351989Z         bind:
+2026-11-26T10:01:49.0352114Z           selinux: z
+2026-11-26T10:01:49.0352311Z       - type: bind
+2026-11-26T10:01:49.0352575Z         source: /tmp/harbor/common/config/jobservice/config.yml
+2026-11-26T10:01:49.0352888Z         target: /etc/jobservice/config.yml
+2026-11-26T10:01:49.0353118Z       - type: bind
+2026-11-26T10:01:49.0353295Z         source: /tmp/harbor/common/config/shared/trust-certificates
+2026-11-26T10:01:49.0353492Z         target: /harbor_cust_cert
+2026-11-26T10:01:49.0353631Z   log:
+2026-11-26T10:01:49.0353742Z     cap_add:
+2026-11-26T10:01:49.0353862Z       - CHOWN
+2026-11-26T10:01:49.0353978Z       - DAC_OVERRIDE
+2026-11-26T10:01:49.0354102Z       - SETGID
+2026-11-26T10:01:49.0354216Z       - SETUID
+2026-11-26T10:01:49.0354329Z     cap_drop:
+2026-11-26T10:01:49.0354441Z       - ALL
+2026-11-26T10:01:49.0354562Z     container_name: harbor-log
+2026-11-26T10:01:49.0354711Z     image: goharbor/harbor-log:v2.7.0
+2026-11-26T10:01:49.0354859Z     networks:
+2026-11-26T10:01:49.0354974Z       harbor: null
+2026-11-26T10:01:49.0355096Z     ports:
+2026-11-26T10:01:49.0355206Z       - mode: ingress
+2026-11-26T10:01:49.0355340Z         host_ip: 127.0.0.1
+2026-11-26T10:01:49.0355472Z         target: 10514
+2026-11-26T10:01:49.0355602Z         published: "1514"
+2026-11-26T10:01:49.0355733Z         protocol: tcp
+2026-11-26T10:01:49.0355853Z     restart: always
+2026-11-26T10:01:49.0355971Z     volumes:
+2026-11-26T10:01:49.0356084Z       - type: bind
+2026-11-26T10:01:49.0356204Z         source: /var/log/harbor/
+2026-11-26T10:01:49.0356348Z         target: /var/log/docker
+2026-11-26T10:01:49.0356481Z         bind:
+2026-11-26T10:01:49.0356594Z           selinux: z
+2026-11-26T10:01:49.0356718Z       - type: bind
+2026-11-26T10:01:49.0356880Z         source: /tmp/harbor/common/config/log/logrotate.conf
+2026-11-26T10:01:49.0357077Z         target: /etc/logrotate.d/logrotate.conf
+2026-11-26T10:01:49.0357246Z       - type: bind
+2026-11-26T10:01:49.0357409Z         source: /tmp/harbor/common/config/log/rsyslog_docker.conf
+2026-11-26T10:01:49.0357725Z         target: /etc/rsyslog.d/rsyslog_docker.conf
+2026-11-26T10:01:49.0357893Z   portal:
+2026-11-26T10:01:49.0358004Z     cap_add:
+2026-11-26T10:01:49.0358133Z       - CHOWN
+2026-11-26T10:01:49.0358260Z       - SETGID
+2026-11-26T10:01:49.0358616Z       - SETUID
+2026-11-26T10:01:49.0358810Z       - NET_BIND_SERVICE
+2026-11-26T10:01:49.0359082Z     cap_drop:
+2026-11-26T10:01:49.0359279Z       - ALL
+2026-11-26T10:01:49.0359471Z     container_name: harbor-portal
+2026-11-26T10:01:49.0359719Z     depends_on:
+2026-11-26T10:01:49.0359910Z       log:
+2026-11-26T10:01:49.0360191Z         condition: service_started
+2026-11-26T10:01:49.0360778Z         required: true
+2026-11-26T10:01:49.0361068Z     image: goharbor/harbor-portal:v2.7.0
+2026-11-26T10:01:49.0361405Z     logging:
+2026-11-26T10:01:49.0361648Z       driver: syslog
+2026-11-26T10:01:49.0362059Z       options:
+2026-11-26T10:01:49.0362337Z         syslog-address: tcp://localhost:1514
+2026-11-26T10:01:49.0362654Z         tag: portal
+2026-11-26T10:01:49.0362947Z     networks:
+2026-11-26T10:01:49.0363193Z       harbor: null
+2026-11-26T10:01:49.0363542Z     restart: always
+2026-11-26T10:01:49.0363813Z     volumes:
+2026-11-26T10:01:49.0364059Z       - type: bind
+2026-11-26T10:01:49.0364403Z         source: /tmp/harbor/common/config/portal/nginx.conf
+2026-11-26T10:01:49.0364809Z         target: /etc/nginx/nginx.conf
+2026-11-26T10:01:49.0380458Z   postgresql:
+2026-11-26T10:01:49.0380653Z     cap_add:
+2026-11-26T10:01:49.0380872Z       - CHOWN
+2026-11-26T10:01:49.0381082Z       - DAC_OVERRIDE
+2026-11-26T10:01:49.0381294Z       - SETGID
+2026-11-26T10:01:49.0381475Z       - SETUID
+2026-11-26T10:01:49.0381668Z     cap_drop:
+2026-11-26T10:01:49.0381880Z       - ALL
+2026-11-26T10:01:49.0382097Z     container_name: harbor-db
+2026-11-26T10:01:49.0382346Z     depends_on:
+2026-11-26T10:01:49.0382542Z       log:
+2026-11-26T10:01:49.0382680Z         condition: service_started
+2026-11-26T10:01:49.0382843Z         required: true
+2026-11-26T10:01:49.0383241Z     environment:
+2026-11-26T10:01:49.0383393Z       POSTGRES_PASSWORD: root123
+2026-11-26T10:01:49.0383570Z     image: goharbor/harbor-db:v2.7.0
+2026-11-26T10:01:49.0383735Z     logging:
+2026-11-26T10:01:49.0383861Z       driver: syslog
+2026-11-26T10:01:49.0383991Z       options:
+2026-11-26T10:01:49.0384140Z         syslog-address: tcp://localhost:1514
+2026-11-26T10:01:49.0384321Z         tag: postgresql
+2026-11-26T10:01:49.0384454Z     networks:
+2026-11-26T10:01:49.0384577Z       harbor: null
+2026-11-26T10:01:49.0384707Z     restart: always
+2026-11-26T10:01:49.0384844Z     shm_size: "1073741824"
+2026-11-26T10:01:49.0384988Z     volumes:
+2026-11-26T10:01:49.0385115Z       - type: bind
+2026-11-26T10:01:49.0385264Z         source: /data/database
+2026-11-26T10:01:49.0385440Z         target: /var/lib/postgresql/data
+2026-11-26T10:01:49.0385603Z         bind:
+2026-11-26T10:01:49.0385725Z           selinux: z
+2026-11-26T10:01:49.0385854Z   proxy:
+2026-11-26T10:01:49.0385968Z     cap_add:
+2026-11-26T10:01:49.0386094Z       - CHOWN
+2026-11-26T10:01:49.0386211Z       - SETGID
+2026-11-26T10:01:49.0386330Z       - SETUID
+2026-11-26T10:01:49.0386454Z       - NET_BIND_SERVICE
+2026-11-26T10:01:49.0386703Z     cap_drop:
+2026-11-26T10:01:49.0386895Z       - ALL
+2026-11-26T10:01:49.0387076Z     container_name: nginx
+2026-11-26T10:01:49.0387225Z     depends_on:
+2026-11-26T10:01:49.0387354Z       core:
+2026-11-26T10:01:49.0387486Z         condition: service_started
+2026-11-26T10:01:49.0387653Z         required: true
+2026-11-26T10:01:49.0387792Z       log:
+2026-11-26T10:01:49.0387919Z         condition: service_started
+2026-11-26T10:01:49.0388080Z         required: true
+2026-11-26T10:01:49.0388223Z       portal:
+2026-11-26T10:01:49.0388363Z         condition: service_started
+2026-11-26T10:01:49.0388537Z         required: true
+2026-11-26T10:01:49.0388676Z       registry:
+2026-11-26T10:01:49.0388821Z         condition: service_started
+2026-11-26T10:01:49.0388989Z         required: true
+2026-11-26T10:01:49.0389253Z     image: goharbor/nginx-photon:v2.7.0
+2026-11-26T10:01:49.0389420Z     logging:
+2026-11-26T10:01:49.0389545Z       driver: syslog
+2026-11-26T10:01:49.0389672Z       options:
+2026-11-26T10:01:49.0389816Z         syslog-address: tcp://localhost:1514
+2026-11-26T10:01:49.0389986Z         tag: proxy
+2026-11-26T10:01:49.0390111Z     networks:
+2026-11-26T10:01:49.0390371Z       harbor: null
+2026-11-26T10:01:49.0390539Z     ports:
+2026-11-26T10:01:49.0390659Z       - mode: ingress
+2026-11-26T10:01:49.0390804Z         target: 8080
+2026-11-26T10:01:49.0390938Z         published: "49154"
+2026-11-26T10:01:49.0391088Z         protocol: tcp
+2026-11-26T10:01:49.0391222Z     restart: always
+2026-11-26T10:01:49.0391348Z     volumes:
+2026-11-26T10:01:49.0391480Z       - type: bind
+2026-11-26T10:01:49.0391634Z         source: /tmp/harbor/common/config/nginx
+2026-11-26T10:01:49.0391816Z         target: /etc/nginx
+2026-11-26T10:01:49.0391954Z         bind:
+2026-11-26T10:01:49.0392084Z           selinux: z
+2026-11-26T10:01:49.0392216Z       - type: bind
+2026-11-26T10:01:49.0392390Z         source: /tmp/harbor/common/config/shared/trust-certificates
+2026-11-26T10:01:49.0392611Z         target: /harbor_cust_cert
+2026-11-26T10:01:49.0392765Z   redis:
+2026-11-26T10:01:49.0392884Z     cap_add:
+2026-11-26T10:01:49.0393005Z       - CHOWN
+2026-11-26T10:01:49.0393123Z       - SETGID
+2026-11-26T10:01:49.0393246Z       - SETUID
+2026-11-26T10:01:49.0393369Z     cap_drop:
+2026-11-26T10:01:49.0393488Z       - ALL
+2026-11-26T10:01:49.0393610Z     container_name: redis
+2026-11-26T10:01:49.0393761Z     depends_on:
+2026-11-26T10:01:49.0393884Z       log:
+2026-11-26T10:01:49.0394009Z         condition: service_started
+2026-11-26T10:01:49.0394169Z         required: true
+2026-11-26T10:01:49.0394316Z     image: goharbor/redis-photon:v2.7.0
+2026-11-26T10:01:49.0394484Z     logging:
+2026-11-26T10:01:49.0394610Z       driver: syslog
+2026-11-26T10:01:49.0394744Z       options:
+2026-11-26T10:01:49.0394890Z         syslog-address: tcp://localhost:1514
+2026-11-26T10:01:49.0395218Z         tag: redis
+2026-11-26T10:01:49.0395345Z     networks:
+2026-11-26T10:01:49.0395471Z       harbor: null
+2026-11-26T10:01:49.0395602Z     restart: always
+2026-11-26T10:01:49.0395728Z     volumes:
+2026-11-26T10:01:49.0395849Z       - type: bind
+2026-11-26T10:01:49.0395984Z         source: /data/redis
+2026-11-26T10:01:49.0396134Z         target: /var/lib/redis
+2026-11-26T10:01:49.0396292Z         bind: {}
+2026-11-26T10:01:49.0396423Z   registry:
+2026-11-26T10:01:49.0396552Z     cap_add:
+2026-11-26T10:01:49.0396673Z       - CHOWN
+2026-11-26T10:01:49.0396796Z       - SETGID
+2026-11-26T10:01:49.0396919Z       - SETUID
+2026-11-26T10:01:49.0397043Z     cap_drop:
+2026-11-26T10:01:49.0397162Z       - ALL
+2026-11-26T10:01:49.0397298Z     container_name: registry
+2026-11-26T10:01:49.0397443Z     depends_on:
+2026-11-26T10:01:49.0397562Z       log:
+2026-11-26T10:01:49.0397688Z         condition: service_started
+2026-11-26T10:01:49.0397839Z         required: true
+2026-11-26T10:01:49.0397996Z     image: goharbor/registry-photon:v2.7.0
+2026-11-26T10:01:49.0398175Z     logging:
+2026-11-26T10:01:49.0398300Z       driver: syslog
+2026-11-26T10:01:49.0398434Z       options:
+2026-11-26T10:01:49.0398575Z         syslog-address: tcp://localhost:1514
+2026-11-26T10:01:49.0398751Z         tag: registry
+2026-11-26T10:01:49.0398878Z     networks:
+2026-11-26T10:01:49.0399000Z       harbor: null
+2026-11-26T10:01:49.0399131Z     restart: always
+2026-11-26T10:01:49.0399255Z     volumes:
+2026-11-26T10:01:49.0399374Z       - type: bind
+2026-11-26T10:01:49.0399514Z         source: /data/registry
+2026-11-26T10:01:49.0399661Z         target: /storage
+2026-11-26T10:01:49.0399794Z         bind:
+2026-11-26T10:01:49.0399914Z           selinux: z
+2026-11-26T10:01:49.0400043Z       - type: bind
+2026-11-26T10:01:49.0400197Z         source: /tmp/harbor/common/config/registry
+2026-11-26T10:01:49.0400532Z         target: /etc/registry
+2026-11-26T10:01:49.0400679Z         bind:
+2026-11-26T10:01:49.0400799Z           selinux: z
+2026-11-26T10:01:49.0401056Z       - type: bind
+2026-11-26T10:01:49.0401193Z         source: /data/secret/registry/root.crt
+2026-11-26T10:01:49.0401372Z         target: /etc/registry/root.crt
+2026-11-26T10:01:49.0401535Z       - type: bind
+2026-11-26T10:01:49.0401703Z         source: /tmp/harbor/common/config/shared/trust-certificates
+2026-11-26T10:01:49.0401910Z         target: /harbor_cust_cert
+2026-11-26T10:01:49.0402060Z   registryctl:
+2026-11-26T10:01:49.0402178Z     cap_add:
+2026-11-26T10:01:49.0402291Z       - CHOWN
+2026-11-26T10:01:49.0402410Z       - SETGID
+2026-11-26T10:01:49.0402531Z       - SETUID
+2026-11-26T10:01:49.0402643Z     cap_drop:
+2026-11-26T10:01:49.0402755Z       - ALL
+2026-11-26T10:01:49.0402887Z     container_name: registryctl
+2026-11-26T10:01:49.0403046Z     depends_on:
+2026-11-26T10:01:49.0403164Z       log:
+2026-11-26T10:01:49.0403282Z         condition: service_started
+2026-11-26T10:01:49.0403438Z         required: true
+2026-11-26T10:01:49.0403571Z     environment:
+2026-11-26T10:01:49.0403714Z       CORE_SECRET: 3J5HsKawc3pM3B2z
+2026-11-26T10:01:49.0403883Z       JOBSERVICE_SECRET: mb2tIJ0ET7A6s5zS
+2026-11-26T10:01:49.0404066Z     image: goharbor/harbor-registryctl:v2.7.0
+2026-11-26T10:01:49.0404236Z     logging:
+2026-11-26T10:01:49.0404347Z       driver: syslog
+2026-11-26T10:01:49.0404471Z       options:
+2026-11-26T10:01:49.0404608Z         syslog-address: tcp://localhost:1514
+2026-11-26T10:01:49.0404781Z         tag: registryctl
+2026-11-26T10:01:49.0404909Z     networks:
+2026-11-26T10:01:49.0405028Z       harbor: null
+2026-11-26T10:01:49.0405153Z     restart: always
+2026-11-26T10:01:49.0405273Z     volumes:
+2026-11-26T10:01:49.0405391Z       - type: bind
+2026-11-26T10:01:49.0405522Z         source: /data/registry
+2026-11-26T10:01:49.0405666Z         target: /storage
+2026-11-26T10:01:49.0405789Z         bind:
+2026-11-26T10:01:49.0405904Z           selinux: z
+2026-11-26T10:01:49.0406026Z       - type: bind
+2026-11-26T10:01:49.0406164Z         source: /tmp/harbor/common/config/registry
+2026-11-26T10:01:49.0406454Z         target: /etc/registry
+2026-11-26T10:01:49.0406592Z         bind:
+2026-11-26T10:01:49.0406702Z           selinux: z
+2026-11-26T10:01:49.0406829Z       - type: bind
+2026-11-26T10:01:49.0406995Z         source: /tmp/harbor/common/config/registryctl/config.yml
+2026-11-26T10:01:49.0407195Z         target: /etc/registryctl/config.yml
+2026-11-26T10:01:49.0407365Z       - type: bind
+2026-11-26T10:01:49.0407532Z         source: /tmp/harbor/common/config/shared/trust-certificates
+2026-11-26T10:01:49.0407736Z         target: /harbor_cust_cert
+2026-11-26T10:01:49.0407878Z networks:
+2026-11-26T10:01:49.0407986Z   harbor:
+2026-11-26T10:01:49.0408105Z     name: harbor_harbor
+2026-11-26T10:01:49.0408256Z ++ project_post_data
+2026-11-26T10:01:49.0408382Z ++ cat
+2026-11-26T10:01:49.0408830Z ##[endgroup]
+2026-11-26T10:01:49.0409062Z ##[group]Creating project
+2026-11-26T10:01:49.0419147Z + curl --fail -v -k --max-time 10 -u admin:Harbor12345 -X POST -H 'Content-Type: application/json' -d $'{\n  "project_name": "test-docker-action",\n  "public": true\n}' http://localhost:49154/api/v2.0/projects
+2026-11-26T10:01:49.0600946Z Note: Unnecessary use of -X or --request, POST is already inferred.
+2026-11-26T10:01:49.0604483Z * Host localhost:49154 was resolved.
+2026-11-26T10:01:49.0604822Z * IPv6: ::1
+2026-11-26T10:01:49.0605000Z * IPv4: 127.0.0.1
+2026-11-26T10:01:49.0606447Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-11-26T10:01:49.0606885Z                                  Dload  Upload  Total   Spent   Left   Speed
+2026-11-26T10:01:49.0607122Z 
+2026-11-26T10:01:49.0607463Z   0      0   0      0   0      0      0      0                              0*   Trying [::1]:49154...
+2026-11-26T10:01:49.0609379Z * Established connection to localhost (::1 port 49154) from ::1 port 41834 
+2026-11-26T10:01:49.0609732Z * using HTTP/1.x
+2026-11-26T10:01:49.0609958Z * Server auth using Basic with user 'admin'
+2026-11-26T10:01:49.0610352Z > POST /api/v2.0/projects HTTP/1.1
+2026-11-26T10:01:49.0611115Z > Host: localhost:49154
+2026-11-26T10:01:49.0611357Z > Authorization: Basic YWRtaW46SGFyYm9yMTIzNDU=
+2026-11-26T10:01:49.0611641Z > User-Agent: curl/8.18.0
+2026-11-26T10:01:49.0611904Z > Accept: */*
+2026-11-26T10:01:49.0612112Z > Content-Type: application/json
+2026-11-26T10:01:49.0612363Z > Content-Length: 60
+2026-11-26T10:01:49.0612568Z > 
+2026-11-26T10:01:49.0612741Z } [60 bytes data]
+2026-11-26T10:01:49.0612956Z * upload completely sent off: 60 bytes
+2026-11-26T10:01:49.0684381Z < HTTP/1.1 201 Created
+2026-11-26T10:01:49.0691041Z < Server: nginx
+2026-11-26T10:01:49.0691395Z < Date: Thu, 26 Nov 2026 10:01:49 GMT
+2026-11-26T10:01:49.0691859Z < Content-Length: 0
+2026-11-26T10:01:49.0692253Z < Connection: keep-alive
+2026-11-26T10:01:49.0692434Z < Location: /api/v2.0/projects/2
+2026-11-26T10:01:49.0692649Z < Set-Cookie: sid=9164328ed7e2998a5823c1a7e517fb22; Path=/; HttpOnly
+2026-11-26T10:01:49.0692912Z < X-Request-Id: ccb9d28d-2a35-4a44-ac1c-e8ffc7b0c989
+2026-11-26T10:01:49.0693107Z < X-Frame-Options: DENY
+2026-11-26T10:01:49.0693323Z < Content-Security-Policy: frame-ancestors 'none'
+2026-11-26T10:01:49.0693498Z < 
+2026-11-26T10:01:49.0693562Z 
+2026-11-26T10:01:49.0693666Z 100     60   0      0 100     60      0   7169                              0
+2026-11-26T10:01:49.0693882Z 100     60   0      0 100     60      0   7122                              0
+2026-11-26T10:01:49.0694087Z 100     60   0      0 100     60      0   7093                              0
+2026-11-26T10:01:49.0694294Z * Connection #0 to host localhost:49154 left intact
+2026-11-26T10:01:49.0699058Z ##[endgroup]
+2026-11-26T10:01:49.0699292Z ##[group]List projects
+2026-11-26T10:01:49.0704531Z + curl --fail -s -k --max-time 10 -u admin:Harbor12345 -H 'Content-Type: application/json' http://localhost:49154/api/v2.0/projects
+2026-11-26T10:01:49.0705145Z + jq
+2026-11-26T10:01:49.0815115Z [
+2026-11-26T10:01:49.0815310Z   {
+2026-11-26T10:01:49.0815423Z     "chart_count": 0,
+2026-11-26T10:01:49.0815601Z     "creation_time": "2026-11-26T10:01:40.830Z",
+2026-11-26T10:01:49.0816088Z     "current_user_role_id": 1,
+2026-11-26T10:01:49.0816252Z     "current_user_role_ids": [
+2026-11-26T10:01:49.0816385Z       1
+2026-11-26T10:01:49.0816490Z     ],
+2026-11-26T10:01:49.0816612Z     "cve_allowlist": {
+2026-11-26T10:01:49.0816758Z       "creation_time": "0001-01-01T00:00:00.000Z",
+2026-11-26T10:01:49.0816921Z       "id": 1,
+2026-11-26T10:01:49.0817039Z       "items": [],
+2026-11-26T10:01:49.0817160Z       "project_id": 1,
+2026-11-26T10:01:49.0817300Z       "update_time": "0001-01-01T00:00:00.000Z"
+2026-11-26T10:01:49.0817456Z     },
+2026-11-26T10:01:49.0817566Z     "metadata": {
+2026-11-26T10:01:49.0817689Z       "public": "true"
+2026-11-26T10:01:49.0817807Z     },
+2026-11-26T10:01:49.0817915Z     "name": "library",
+2026-11-26T10:01:49.0818036Z     "owner_id": 1,
+2026-11-26T10:01:49.0818161Z     "owner_name": "admin",
+2026-11-26T10:01:49.0818296Z     "project_id": 1,
+2026-11-26T10:01:49.0818426Z     "repo_count": 0,
+2026-11-26T10:01:49.0818631Z     "update_time": "2026-11-26T10:01:40.830Z"
+2026-11-26T10:01:49.0818863Z   },
+2026-11-26T10:01:49.0819014Z   {
+2026-11-26T10:01:49.0819170Z     "chart_count": 0,
+2026-11-26T10:01:49.0819370Z     "creation_time": "2026-11-26T10:01:49.065Z",
+2026-11-26T10:01:49.0819627Z     "current_user_role_id": 1,
+2026-11-26T10:01:49.0819846Z     "current_user_role_ids": [
+2026-11-26T10:01:49.0820057Z       1
+2026-11-26T10:01:49.0820324Z     ],
+2026-11-26T10:01:49.0820498Z     "cve_allowlist": {
+2026-11-26T10:01:49.0820717Z       "creation_time": "0001-01-01T00:00:00.000Z",
+2026-11-26T10:01:49.0820963Z       "id": 2,
+2026-11-26T10:01:49.0821180Z       "items": [],
+2026-11-26T10:01:49.0821361Z       "project_id": 2,
+2026-11-26T10:01:49.0821574Z       "update_time": "0001-01-01T00:00:00.000Z"
+2026-11-26T10:01:49.0821814Z     },
+2026-11-26T10:01:49.0821970Z     "metadata": {
+2026-11-26T10:01:49.0822160Z       "public": "true"
+2026-11-26T10:01:49.0822293Z     },
+2026-11-26T10:01:49.0822413Z     "name": "test-docker-action",
+2026-11-26T10:01:49.0822684Z     "owner_id": 1,
+2026-11-26T10:01:49.0822807Z     "owner_name": "admin",
+2026-11-26T10:01:49.0822939Z     "project_id": 2,
+2026-11-26T10:01:49.0823066Z     "repo_count": 0,
+2026-11-26T10:01:49.0823198Z     "update_time": "2026-11-26T10:01:49.065Z"
+2026-11-26T10:01:49.0823346Z   }
+2026-11-26T10:01:49.0823448Z ]
+2026-11-26T10:01:49.0824071Z ##[endgroup]
+2026-11-26T10:01:49.1045937Z ##[group]Run docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302
+2026-11-26T10:01:49.1046182Z with:
+2026-11-26T10:01:49.1046355Z   images: localhost:8081/test-docker-action/test-docker-action
+2026-11-26T10:01:49.1046660Z   tags: type=ref,event=branch,enable=true
+type=ref,event=tag,enable=true
+type=raw,gh-runid-45797225417
+
+2026-11-26T10:01:49.1046926Z   context: workflow
+2026-11-26T10:01:49.1048536Z   github-token: ***
+2026-11-26T10:01:49.1048657Z env:
+2026-11-26T10:01:49.1048772Z   HARBOR_VERSION: v2.13.2
+2026-11-26T10:01:49.1048907Z   NEXUS_VERSION: 3.47.1
+2026-11-26T10:01:49.1049040Z   DISTRIBUTION_VERSION: 3.0.0
+2026-11-26T10:01:49.1049198Z   REGISTRY_FQDN: localhost:8081
+2026-11-26T10:01:49.1049341Z   REGISTRY_USER: admin
+2026-11-26T10:01:49.1049489Z   REGISTRY_PASSWORD: Harbor12345
+2026-11-26T10:01:49.1049688Z   REGISTRY_SLUG: localhost:8081/test-docker-action/test-docker-action
+2026-11-26T10:01:49.1049891Z   HARBOR_HOST: localhost
+2026-11-26T10:01:49.1050058Z   HARBOR_PORT: 8081
+2026-11-26T10:01:49.1050197Z   HARBOR_PROJECT: test-docker-action
+2026-11-26T10:01:49.1050530Z ##[endgroup]
+2026-11-26T10:01:50.0930102Z ##[group]Context info
+2026-11-26T10:01:50.0930472Z eventName: schedule
+2026-11-26T10:01:50.0930639Z sha: 45f22b1c11cde996551e271bed2de12d5a091009
+2026-11-26T10:01:50.0930838Z ref: refs/heads/master
+2026-11-26T10:01:50.0930990Z workflow: e2e
+2026-11-26T10:01:50.0931110Z action: meta
+2026-11-26T10:01:50.0931229Z actor: crazy-max
+2026-11-26T10:01:50.0931359Z runNumber: 2824
+2026-11-26T10:01:50.0931481Z runId: 45797225417
+2026-11-26T10:01:50.0966974Z commitDate: Wed Nov 25 2026 16:08:12 GMT+0000 (Coordinated Universal Time)
+2026-11-26T10:01:50.0968077Z ##[endgroup]
+2026-11-26T10:01:50.0974752Z ##[group]Processing images input
+2026-11-26T10:01:50.0975160Z name=localhost:8081/test-docker-action/test-docker-action,enable=true
+2026-11-26T10:01:50.0975729Z ##[endgroup]
+2026-11-26T10:01:50.0984603Z ##[group]Processing tags input
+2026-11-26T10:01:50.0984939Z type=ref,event=branch,enable=true,priority=600
+2026-11-26T10:01:50.0985290Z type=ref,event=tag,enable=true,priority=600
+2026-11-26T10:01:50.0985637Z type=raw,value=gh-runid-45797225417,enable=true,priority=200
+2026-11-26T10:01:50.0986154Z ##[endgroup]
+2026-11-26T10:01:50.0986677Z ##[group]Processing flavor input
+2026-11-26T10:01:50.0986934Z latest=auto
+2026-11-26T10:01:50.0987134Z prefix=
+2026-11-26T10:01:50.0987370Z prefixLatest=false
+2026-11-26T10:01:50.0987575Z suffix=
+2026-11-26T10:01:50.0987772Z suffixLatest=false
+2026-11-26T10:01:50.0988112Z ##[endgroup]
+2026-11-26T10:01:50.1011844Z ##[group]Docker image version
+2026-11-26T10:01:50.1012075Z master
+2026-11-26T10:01:50.1012391Z ##[endgroup]
+2026-11-26T10:01:50.1015742Z ##[group]Docker tags
+2026-11-26T10:01:50.1016015Z localhost:8081/test-docker-action/test-docker-action:master
+2026-11-26T10:01:50.1016431Z localhost:8081/test-docker-action/test-docker-action:gh-runid-45797225417
+2026-11-26T10:01:50.1016921Z ##[endgroup]
+2026-11-26T10:01:50.1128724Z ##[group]Docker labels
+2026-11-26T10:01:50.1129038Z org.opencontainers.image.created=2026-11-26T10:01:50.098Z
+2026-11-26T10:01:50.1129568Z org.opencontainers.image.description=GitHub Action to build and push Docker images with Buildx
+2026-11-26T10:01:50.1129954Z org.opencontainers.image.licenses=Apache-2.0
+2026-11-26T10:01:50.1130487Z org.opencontainers.image.revision=45f22b1c11cde996551e271bed2de12d5a091009
+2026-11-26T10:01:50.1131086Z org.opencontainers.image.source=https://github.com/docker/build-push-action
+2026-11-26T10:01:50.1131428Z org.opencontainers.image.title=build-push-action
+2026-11-26T10:01:50.1131721Z org.opencontainers.image.url=https://github.com/docker/build-push-action
+2026-11-26T10:01:50.1132169Z org.opencontainers.image.version=master
+2026-11-26T10:01:50.1132716Z ##[endgroup]
+2026-11-26T10:01:50.1133164Z ##[group]Annotations
+2026-11-26T10:01:50.1138471Z manifest:org.opencontainers.image.created=2026-11-26T10:01:50.098Z
+2026-11-26T10:01:50.1139601Z manifest:org.opencontainers.image.description=GitHub Action to build and push Docker images with Buildx
+2026-11-26T10:01:50.1140163Z manifest:org.opencontainers.image.licenses=Apache-2.0
+2026-11-26T10:01:50.1140654Z manifest:org.opencontainers.image.revision=45f22b1c11cde996551e271bed2de12d5a091009
+2026-11-26T10:01:50.1141051Z manifest:org.opencontainers.image.source=https://github.com/docker/build-push-action
+2026-11-26T10:01:50.1141396Z manifest:org.opencontainers.image.title=build-push-action
+2026-11-26T10:01:50.1141712Z manifest:org.opencontainers.image.url=https://github.com/docker/build-push-action
+2026-11-26T10:01:50.1142038Z manifest:org.opencontainers.image.version=master
+2026-11-26T10:01:50.1142447Z ##[endgroup]
+2026-11-26T10:01:50.1142818Z ##[group]JSON output
+2026-11-26T10:01:50.1143030Z {
+2026-11-26T10:01:50.1143211Z   "tags": [
+2026-11-26T10:01:50.1143519Z     "localhost:8081/test-docker-action/test-docker-action:master",
+2026-11-26T10:01:50.1144044Z     "localhost:8081/test-docker-action/test-docker-action:gh-runid-45797225417"
+2026-11-26T10:01:50.1144454Z   ],
+2026-11-26T10:01:50.1144666Z   "tag-names": [
+2026-11-26T10:01:50.1144877Z     "master",
+2026-11-26T10:01:50.1145103Z     "gh-runid-45797225417"
+2026-11-26T10:01:50.1145294Z   ],
+2026-11-26T10:01:50.1145428Z   "labels": {
+2026-11-26T10:01:50.1145627Z     "org.opencontainers.image.created": "2026-11-26T10:01:50.098Z",
+2026-11-26T10:01:50.1146087Z     "org.opencontainers.image.description": "GitHub Action to build and push Docker images with Buildx",
+2026-11-26T10:01:50.1146570Z     "org.opencontainers.image.licenses": "Apache-2.0",
+2026-11-26T10:01:50.1146882Z     "org.opencontainers.image.revision": "45f22b1c11cde996551e271bed2de12d5a091009",
+2026-11-26T10:01:50.1147707Z     "org.opencontainers.image.source": "https://github.com/docker/build-push-action",
+2026-11-26T10:01:50.1148107Z     "org.opencontainers.image.title": "build-push-action",
+2026-11-26T10:01:50.1148404Z     "org.opencontainers.image.url": "https://github.com/docker/build-push-action",
+2026-11-26T10:01:50.1148843Z     "org.opencontainers.image.version": "master"
+2026-11-26T10:01:50.1149097Z   },
+2026-11-26T10:01:50.1149262Z   "annotations": [
+2026-11-26T10:01:50.1149538Z     "manifest:org.opencontainers.image.created=2026-11-26T10:01:50.098Z",
+2026-11-26T10:01:50.1150141Z     "manifest:org.opencontainers.image.description=GitHub Action to build and push Docker images with Buildx",
+2026-11-26T10:01:50.1150731Z     "manifest:org.opencontainers.image.licenses=Apache-2.0",
+2026-11-26T10:01:50.1151079Z     "manifest:org.opencontainers.image.revision=45f22b1c11cde996551e271bed2de12d5a091009",
+2026-11-26T10:01:50.1151655Z     "manifest:org.opencontainers.image.source=https://github.com/docker/build-push-action",
+2026-11-26T10:01:50.1152036Z     "manifest:org.opencontainers.image.title=build-push-action",
+2026-11-26T10:01:50.1152353Z     "manifest:org.opencontainers.image.url=https://github.com/docker/build-push-action",
+2026-11-26T10:01:50.1152648Z     "manifest:org.opencontainers.image.version=master"
+2026-11-26T10:01:50.1152831Z   ]
+2026-11-26T10:01:50.1152946Z }
+2026-11-26T10:01:50.1153223Z ##[endgroup]
+2026-11-26T10:01:50.1153460Z ##[group]Bake file definition (tags)
+2026-11-26T10:01:50.1153623Z {
+2026-11-26T10:01:50.1153739Z   "target": {
+2026-11-26T10:01:50.1153890Z     "docker-metadata-action": {
+2026-11-26T10:01:50.1154045Z       "tags": [
+2026-11-26T10:01:50.1154235Z         "localhost:8081/test-docker-action/test-docker-action:master",
+2026-11-26T10:01:50.1154539Z         "localhost:8081/test-docker-action/test-docker-action:gh-runid-45797225417"
+2026-11-26T10:01:50.1154757Z       ],
+2026-11-26T10:01:50.1154862Z       "args": {
+2026-11-26T10:01:50.1155058Z         "DOCKER_META_IMAGES": "localhost:8081/test-docker-action/test-docker-action",
+2026-11-26T10:01:50.1155294Z         "DOCKER_META_VERSION": "master"
+2026-11-26T10:01:50.1155459Z       }
+2026-11-26T10:01:50.1155574Z     }
+2026-11-26T10:01:50.1155683Z   }
+2026-11-26T10:01:50.1155783Z }
+2026-11-26T10:01:50.1155968Z ##[endgroup]
+2026-11-26T10:01:50.1156306Z ##[group]Bake file definition (labels)
+2026-11-26T10:01:50.1156458Z {
+2026-11-26T10:01:50.1156563Z   "target": {
+2026-11-26T10:01:50.1156691Z     "docker-metadata-action": {
+2026-11-26T10:01:50.1156833Z       "labels": {
+2026-11-26T10:01:50.1157006Z         "org.opencontainers.image.created": "2026-11-26T10:01:50.098Z",
+2026-11-26T10:01:50.1157332Z         "org.opencontainers.image.description": "GitHub Action to build and push Docker images with Buildx",
+2026-11-26T10:01:50.1157653Z         "org.opencontainers.image.licenses": "Apache-2.0",
+2026-11-26T10:01:50.1157924Z         "org.opencontainers.image.revision": "45f22b1c11cde996551e271bed2de12d5a091009",
+2026-11-26T10:01:50.1158249Z         "org.opencontainers.image.source": "https://github.com/docker/build-push-action",
+2026-11-26T10:01:50.1158533Z         "org.opencontainers.image.title": "build-push-action",
+2026-11-26T10:01:50.1158828Z         "org.opencontainers.image.url": "https://github.com/docker/build-push-action",
+2026-11-26T10:01:50.1159102Z         "org.opencontainers.image.version": "master"
+2026-11-26T10:01:50.1159282Z       }
+2026-11-26T10:01:50.1159393Z     }
+2026-11-26T10:01:50.1159501Z   }
+2026-11-26T10:01:50.1159608Z }
+2026-11-26T10:01:50.1159809Z ##[endgroup]
+2026-11-26T10:01:50.1160085Z ##[group]Bake file definition (annotations)
+2026-11-26T10:01:50.1160567Z {
+2026-11-26T10:01:50.1160707Z   "target": {
+2026-11-26T10:01:50.1160831Z     "docker-metadata-action": {
+2026-11-26T10:01:50.1160984Z       "annotations": [
+2026-11-26T10:01:50.1161211Z         "manifest:org.opencontainers.image.created=2026-11-26T10:01:50.098Z",
+2026-11-26T10:01:50.1161565Z         "manifest:org.opencontainers.image.description=GitHub Action to build and push Docker images with Buildx",
+2026-11-26T10:01:50.1162048Z         "manifest:org.opencontainers.image.licenses=Apache-2.0",
+2026-11-26T10:01:50.1162386Z         "manifest:org.opencontainers.image.revision=45f22b1c11cde996551e271bed2de12d5a091009",
+2026-11-26T10:01:50.1162760Z         "manifest:org.opencontainers.image.source=https://github.com/docker/build-push-action",
+2026-11-26T10:01:50.1163068Z         "manifest:org.opencontainers.image.title=build-push-action",
+2026-11-26T10:01:50.1163368Z         "manifest:org.opencontainers.image.url=https://github.com/docker/build-push-action",
+2026-11-26T10:01:50.1163653Z         "manifest:org.opencontainers.image.version=master"
+2026-11-26T10:01:50.1163833Z       ]
+2026-11-26T10:01:50.1163956Z     }
+2026-11-26T10:01:50.1164063Z   }
+2026-11-26T10:01:50.1164165Z }
+2026-11-26T10:01:50.1164383Z ##[endgroup]
+2026-11-26T10:01:50.1332065Z ##[group]Run docker/setup-qemu-action@1f40c72289eff860ee54a304f1438e3cff362e0a
+2026-11-26T10:01:50.1332341Z with:
+2026-11-26T10:01:50.1332482Z   image: docker.io/tonistiigi/binfmt:latest
+2026-11-26T10:01:50.1332654Z   platforms: all
+2026-11-26T10:01:50.1332777Z   reset: false
+2026-11-26T10:01:50.1332897Z   cache-image: true
+2026-11-26T10:01:50.1333024Z env:
+2026-11-26T10:01:50.1333142Z   HARBOR_VERSION: v2.13.2
+2026-11-26T10:01:50.1333285Z   NEXUS_VERSION: 3.47.1
+2026-11-26T10:01:50.1333423Z   DISTRIBUTION_VERSION: 3.0.0
+2026-11-26T10:01:50.1333573Z   REGISTRY_FQDN: localhost:8081
+2026-11-26T10:01:50.1333721Z   REGISTRY_USER: admin
+2026-11-26T10:01:50.1333863Z   REGISTRY_PASSWORD: Harbor12345
+2026-11-26T10:01:50.1334071Z   REGISTRY_SLUG: localhost:8081/test-docker-action/test-docker-action
+2026-11-26T10:01:50.1334287Z   HARBOR_HOST: localhost
+2026-11-26T10:01:50.1334419Z   HARBOR_PORT: 8081
+2026-11-26T10:01:50.1334556Z   HARBOR_PROJECT: test-docker-action
+2026-11-26T10:01:50.1334744Z   DOCKER_METADATA_OUTPUT_VERSION: master
+2026-11-26T10:01:50.1335160Z   DOCKER_METADATA_OUTPUT_TAGS: localhost:8081/test-docker-action/test-docker-action:master
+localhost:8081/test-docker-action/test-docker-action:gh-runid-45797225417
+2026-11-26T10:01:50.1335619Z   DOCKER_METADATA_OUTPUT_TAG_NAMES: master
+gh-runid-45797225417
+2026-11-26T10:01:50.1336861Z   DOCKER_METADATA_OUTPUT_LABELS: org.opencontainers.image.created=2026-11-26T10:01:50.098Z
+org.opencontainers.image.description=GitHub Action to build and push Docker images with Buildx
+org.opencontainers.image.licenses=Apache-2.0
+org.opencontainers.image.revision=45f22b1c11cde996551e271bed2de12d5a091009
+org.opencontainers.image.source=https://github.com/docker/build-push-action
+org.opencontainers.image.title=build-push-action
+org.opencontainers.image.url=https://github.com/docker/build-push-action
+org.opencontainers.image.version=master
+2026-11-26T10:01:50.1339221Z   DOCKER_METADATA_OUTPUT_ANNOTATIONS: manifest:org.opencontainers.image.created=2026-11-26T10:01:50.098Z
+manifest:org.opencontainers.image.description=GitHub Action to build and push Docker images with Buildx
+manifest:org.opencontainers.image.licenses=Apache-2.0
+manifest:org.opencontainers.image.revision=45f22b1c11cde996551e271bed2de12d5a091009
+manifest:org.opencontainers.image.source=https://github.com/docker/build-push-action
+manifest:org.opencontainers.image.title=build-push-action
+manifest:org.opencontainers.image.url=https://github.com/docker/build-push-action
+manifest:org.opencontainers.image.version=master
+2026-11-26T10:01:50.1343340Z   DOCKER_METADATA_OUTPUT_JSON: {"tags":["localhost:8081/test-docker-action/test-docker-action:master","localhost:8081/test-docker-action/test-docker-action:gh-runid-45797225417"],"tag-names":["master","gh-runid-45797225417"],"labels":{"org.opencontainers.image.created":"2026-11-26T10:01:50.098Z","org.opencontainers.image.description":"GitHub Action to build and push Docker images with Buildx","org.opencontainers.image.licenses":"Apache-2.0","org.opencontainers.image.revision":"45f22b1c11cde996551e271bed2de12d5a091009","org.opencontainers.image.source":"https://github.com/docker/build-push-action","org.opencontainers.image.title":"build-push-action","org.opencontainers.image.url":"https://github.com/docker/build-push-action","org.opencontainers.image.version":"master"},"annotations":["manifest:org.opencontainers.image.created=2026-11-26T10:01:50.098Z","manifest:org.opencontainers.image.description=GitHub Action to build and push Docker images with Buildx","manifest:org.opencontainers.image.licenses=Apache-2.0","manifest:org.opencontainers.image.revision=45f22b1c11cde996551e271bed2de12d5a091009","manifest:org.opencontainers.image.source=https://github.com/docker/build-push-action","manifest:org.opencontainers.image.title=build-push-action","manifest:org.opencontainers.image.url=https://github.com/docker/build-push-action","manifest:org.opencontainers.image.version=master"]}
+2026-11-26T10:01:50.1346734Z   DOCKER_METADATA_OUTPUT_BAKE_FILE_TAGS: /home/runner/work/_temp/docker-actions-toolkit-UwDLj4/docker-metadata-action-bake-tags.json
+2026-11-26T10:01:50.1347288Z   DOCKER_METADATA_OUTPUT_BAKE_FILE_LABELS: /home/runner/work/_temp/docker-actions-toolkit-UwDLj4/docker-metadata-action-bake-labels.json
+2026-11-26T10:01:50.1347885Z   DOCKER_METADATA_OUTPUT_BAKE_FILE_ANNOTATIONS: /home/runner/work/_temp/docker-actions-toolkit-UwDLj4/docker-metadata-action-bake-annotations.json
+2026-11-26T10:01:50.1348464Z   DOCKER_METADATA_OUTPUT_BAKE_FILE: /home/runner/work/_temp/docker-actions-toolkit-UwDLj4/docker-metadata-action-bake.json
+2026-11-26T10:01:50.1348774Z ##[endgroup]
+2026-11-26T10:01:50.2332757Z ##[group]Docker info
+2026-11-26T10:01:50.2356332Z [command]/usr/bin/docker version
+2026-11-26T10:01:50.2535405Z Client: Docker Engine - Community
+2026-11-26T10:01:50.2535670Z  Version:           29.4.2
+2026-11-26T10:01:50.2535835Z  API version:       1.54
+2026-11-26T10:01:50.2535978Z  Go version:        go1.26.2
+2026-11-26T10:01:50.2536120Z  Git commit:        055a478
+2026-11-26T10:01:50.2537214Z  Built:             Fri May  1 10:24:04 2026
+2026-11-26T10:01:50.2537495Z  OS/Arch:           linux/amd64
+2026-11-26T10:01:50.2537666Z  Context:           default
+2026-11-26T10:01:50.2537757Z 
+2026-11-26T10:01:50.2537819Z Server: Docker Engine - Community
+2026-11-26T10:01:50.2537969Z  Engine:
+2026-11-26T10:01:50.2538088Z   Version:          29.4.2
+2026-11-26T10:01:50.2538256Z   API version:      1.54 (minimum version 1.40)
+2026-11-26T10:01:50.2538431Z   Go version:       go1.26.2
+2026-11-26T10:01:50.2538571Z   Git commit:       d329809
+2026-11-26T10:01:50.2538718Z   Built:            Fri May  1 10:24:04 2026
+2026-11-26T10:01:50.2538883Z   OS/Arch:          linux/amd64
+2026-11-26T10:01:50.2539028Z   Experimental:     false
+2026-11-26T10:01:50.2539167Z  containerd:
+2026-11-26T10:01:50.2539289Z   Version:          v2.4.2
+2026-11-26T10:01:50.2539458Z   GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+2026-11-26T10:01:50.2539645Z  runc:
+2026-11-26T10:01:50.2539768Z   Version:          1.5.3
+2026-11-26T10:01:50.2539914Z   GitCommit:        v1.5.3-0-g46365c62
+2026-11-26T10:01:50.2540076Z  docker-init:
+2026-11-26T10:01:50.2540199Z   Version:          0.19.0
+2026-11-26T10:01:50.2540524Z   GitCommit:        de40ad0
+2026-11-26T10:01:50.2573786Z [command]/usr/bin/docker info
+2026-11-26T10:01:52.2957196Z Client: Docker Engine - Community
+2026-11-26T10:01:52.2960814Z  Version:    29.4.2
+2026-11-26T10:01:52.2961063Z  Context:    default
+2026-11-26T10:01:52.2961261Z  Debug Mode: false
+2026-11-26T10:01:52.2961460Z  Plugins:
+2026-11-26T10:01:52.2961654Z   buildx: Docker Buildx (Docker Inc.)
+2026-11-26T10:01:52.2961902Z     Version:  v0.39.0
+2026-11-26T10:01:52.2962168Z     Path:     /usr/libexec/docker/cli-plugins/docker-buildx
+2026-11-26T10:01:52.2962487Z   compose: Docker Compose (Docker Inc.)
+2026-11-26T10:01:52.2962746Z     Version:  v5.1.3
+2026-11-26T10:01:52.2962990Z     Path:     /usr/libexec/docker/cli-plugins/docker-compose
+2026-11-26T10:01:52.2963194Z 
+2026-11-26T10:01:52.2963271Z Server:
+2026-11-26T10:01:52.2963472Z  Containers: 9
+2026-11-26T10:01:52.2963646Z   Running: 9
+2026-11-26T10:01:52.2963822Z   Paused: 0
+2026-11-26T10:01:52.2964288Z   Stopped: 0
+2026-11-26T10:01:52.2964398Z  Images: 21
+2026-11-26T10:01:52.2964515Z  Server Version: 29.4.2
+2026-11-26T10:01:52.2964652Z  Storage Driver: overlayfs
+2026-11-26T10:01:52.2964806Z   driver-type: io.containerd.snapshotter.v1
+2026-11-26T10:01:52.2965003Z  Logging Driver: json-file
+2026-11-26T10:01:52.2965139Z  Cgroup Driver: systemd
+2026-11-26T10:01:52.2965265Z  Cgroup Version: 2
+2026-11-26T10:01:52.2965385Z  Plugins:
+2026-11-26T10:01:52.2965497Z   Volume: local
+2026-11-26T10:01:52.2965639Z   Network: bridge host ipvlan macvlan null overlay
+2026-11-26T10:01:52.2965868Z   Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+2026-11-26T10:01:52.2966083Z  CDI spec directories:
+2026-11-26T10:01:52.2966205Z   /etc/cdi
+2026-11-26T10:01:52.2966335Z   /var/run/cdi
+2026-11-26T10:01:52.2966454Z  Swarm: inactive
+2026-11-26T10:01:52.2966764Z  Runtimes: runc io.containerd.runc.v2
+2026-11-26T10:01:52.2966921Z  Default Runtime: runc
+2026-11-26T10:01:52.2967052Z  Init Binary: docker-init
+2026-11-26T10:01:52.2967232Z  containerd version: b7a25261e029d68978bbf290df0a62fc819b3c51
+2026-11-26T10:01:52.2967437Z  runc version: v1.5.3-0-g46365c62
+2026-11-26T10:01:52.2967584Z  init version: de40ad0
+2026-11-26T10:01:52.2967711Z  Security Options:
+2026-11-26T10:01:52.2967829Z   apparmor
+2026-11-26T10:01:52.2967934Z   seccomp
+2026-11-26T10:01:52.2968045Z    Profile: builtin
+2026-11-26T10:01:52.2968163Z   cgroupns
+2026-11-26T10:01:52.2968285Z  Kernel Version: 7.0.0-1020-azure
+2026-11-26T10:01:52.2968443Z  Operating System: Ubuntu 26.04.1 LTS
+2026-11-26T10:01:52.2968596Z  OSType: linux
+2026-11-26T10:01:52.2968724Z  Architecture: x86_64
+2026-11-26T10:01:52.2968851Z  CPUs: 4
+2026-11-26T10:01:52.2968970Z  Total Memory: 15.61GiB
+2026-11-26T10:01:52.2969099Z  Name: runnervm0hi8g
+2026-11-26T10:01:52.2969247Z  ID: 636b573e-1748-48fb-a027-4a5f710f78e2
+2026-11-26T10:01:52.2969414Z  Docker Root Dir: /var/lib/docker
+2026-11-26T10:01:52.2969557Z  Debug Mode: false
+2026-11-26T10:01:52.2969682Z  Username: githubactions
+2026-11-26T10:01:52.2969818Z  Experimental: false
+2026-11-26T10:01:52.2969952Z  Insecure Registries:
+2026-11-26T10:01:52.2970083Z   localhost:8081
+2026-11-26T10:01:52.2970492Z   ::1/128
+2026-11-26T10:01:52.2970666Z   127.0.0.0/8
+2026-11-26T10:01:52.2970843Z  Live Restore Enabled: false
+2026-11-26T10:01:52.2971060Z  Firewall Backend: iptables
+2026-11-26T10:01:52.2971199Z 
+2026-11-26T10:01:52.2976194Z ##[endgroup]
+2026-11-26T10:01:52.2976597Z ##[group]Pulling binfmt Docker image
+2026-11-26T10:01:52.5175980Z Cache hit for: docker.io--tonistiigi--binfmt-latest-linux-x64
+2026-11-26T10:01:52.7643561Z ##[warning]Failed to restore: 
+2026-11-26T10:01:52.7649668Z [command]/usr/bin/docker pull docker.io/tonistiigi/binfmt:latest
+2026-11-26T10:01:53.4543428Z latest: Pulling from tonistiigi/binfmt
+2026-11-26T10:01:53.6617291Z 0c46aa6e9c41: Pulling fs layer
+2026-11-26T10:01:53.6617688Z 56685a25fbf3: Pulling fs layer
+2026-11-26T10:01:53.8790916Z 0c46aa6e9c41: Download complete
+2026-11-26T10:01:54.0793066Z 56685a25fbf3: Download complete
+2026-11-26T10:01:54.0793918Z 76bf583f0cc9: Download complete
+2026-11-26T10:01:54.0796387Z 44136fa355b3: Already exists
+2026-11-26T10:01:54.1794378Z 44136fa355b3: Already exists
+2026-11-26T10:01:54.2792607Z c9e92217fbff: Download complete
+2026-11-26T10:01:54.2811306Z 56685a25fbf3: Pull complete
+2026-11-26T10:01:54.3090508Z 0c46aa6e9c41: Pull complete
+2026-11-26T10:01:54.3091930Z Digest: sha256:400a4873b838d1b89194d982c45e5fb3cda4593fbfd7e08a02e76b03b21166f0
+2026-11-26T10:01:54.3092388Z Status: Downloaded newer image for tonistiigi/binfmt:latest
+2026-11-26T10:01:54.3095309Z docker.io/tonistiigi/binfmt:latest
+2026-11-26T10:01:54.3144228Z [command]/usr/bin/docker save -o /home/runner/work/_temp/docker-actions-toolkit-rUcTat/749e64100d3fa0c09bdbc8a02e4fb9cb3ee64266f7f661c98371040689abacb3.tar docker.io/tonistiigi/binfmt:latest
+2026-11-26T10:01:54.7669989Z Copying /home/runner/work/_temp/docker-actions-toolkit-rUcTat/749e64100d3fa0c09bdbc8a02e4fb9cb3ee64266f7f661c98371040689abacb3.tar to /home/runner/.docker/.cache/images/docker.io--tonistiigi--binfmt/latest/linux-x64/image.tar
+2026-11-26T10:01:55.0146889Z Image cached to /home/runner/.docker/.cache/images/docker.io--tonistiigi--binfmt/latest/linux-x64/image.tar
+2026-11-26T10:01:55.0147738Z ##[endgroup]
+2026-11-26T10:01:55.0148197Z ##[group]Image info
+2026-11-26T10:01:55.0160618Z [command]/usr/bin/docker image inspect docker.io/tonistiigi/binfmt:latest
+2026-11-26T10:01:55.5117589Z [
+2026-11-26T10:01:55.5117841Z     {
+2026-11-26T10:01:55.5118113Z         "Id": "sha256:400a4873b838d1b89194d982c45e5fb3cda4593fbfd7e08a02e76b03b21166f0",
+2026-11-26T10:01:55.5118369Z         "RepoTags": [
+2026-11-26T10:01:55.5118524Z             "tonistiigi/binfmt:latest"
+2026-11-26T10:01:55.5118680Z         ],
+2026-11-26T10:01:55.5118806Z         "RepoDigests": [
+2026-11-26T10:01:55.5119332Z             "tonistiigi/binfmt@sha256:400a4873b838d1b89194d982c45e5fb3cda4593fbfd7e08a02e76b03b21166f0"
+2026-11-26T10:01:55.5119593Z         ],
+2026-11-26T10:01:55.5119730Z         "Comment": "buildkit.dockerfile.v0",
+2026-11-26T10:01:55.5119929Z         "Created": "2026-06-05T19:12:02.167333037Z",
+2026-11-26T10:01:55.5120099Z         "Config": {
+2026-11-26T10:01:55.5120451Z             "Env": [
+2026-11-26T10:01:55.5120722Z                 "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+2026-11-26T10:01:55.5121060Z                 "QEMU_PRESERVE_ARGV0=1"
+2026-11-26T10:01:55.5121282Z             ],
+2026-11-26T10:01:55.5121463Z             "Entrypoint": [
+2026-11-26T10:01:55.5121670Z                 "/usr/bin/binfmt"
+2026-11-26T10:01:55.5121874Z             ],
+2026-11-26T10:01:55.5122043Z             "Volumes": {
+2026-11-26T10:01:55.5122233Z                 "/tmp": {}
+2026-11-26T10:01:55.5122432Z             },
+2026-11-26T10:01:55.5122645Z             "WorkingDir": "/"
+2026-11-26T10:01:55.5123743Z         },
+2026-11-26T10:01:55.5123954Z         "Architecture": "amd64",
+2026-11-26T10:01:55.5124183Z         "Os": "linux",
+2026-11-26T10:01:55.5124378Z         "Size": 32692820,
+2026-11-26T10:01:55.5124544Z         "RootFS": {
+2026-11-26T10:01:55.5124674Z             "Type": "layers",
+2026-11-26T10:01:55.5124813Z             "Layers": [
+2026-11-26T10:01:55.5125052Z                 "sha256:c747b796d990a647df062f87e24f1ef5e4a90a312cd9c4ae8b7d09667d57befb",
+2026-11-26T10:01:55.5125384Z                 "sha256:6d831b0f477d9df7afe18e5a65c97e8084fef8fe10c2930b65f728ab68d0bb5b"
+2026-11-26T10:01:55.5125629Z             ]
+2026-11-26T10:01:55.5125745Z         },
+2026-11-26T10:01:55.5125907Z         "Metadata": {
+2026-11-26T10:01:55.5127148Z             "LastTagTime": "2026-11-26T10:01:54.298274013Z"
+2026-11-26T10:01:55.5127813Z         },
+2026-11-26T10:01:55.5127975Z         "Descriptor": {
+2026-11-26T10:01:55.5128218Z             "mediaType": "application/vnd.oci.image.index.v1+json",
+2026-11-26T10:01:55.5128520Z             "digest": "sha256:400a4873b838d1b89194d982c45e5fb3cda4593fbfd7e08a02e76b03b21166f0",
+2026-11-26T10:01:55.5128762Z             "size": 6774
+2026-11-26T10:01:55.5128893Z         },
+2026-11-26T10:01:55.5129012Z         "Identity": {
+2026-11-26T10:01:55.5129160Z             "Signature": [
+2026-11-26T10:01:55.5129294Z                 {
+2026-11-26T10:01:55.5129469Z                     "Name": "Docker GitHub Builder (tonistiigi/binfmt@master)",
+2026-11-26T10:01:55.5129684Z                     "Timestamps": [
+2026-11-26T10:01:55.5129833Z                         {
+2026-11-26T10:01:55.5129980Z                             "Type": "Tlog",
+2026-11-26T10:01:55.5130183Z                             "URI": "https://rekor.sigstore.dev",
+2026-11-26T10:01:55.5130576Z                             "Timestamp": "2026-06-08T09:31:17Z"
+2026-11-26T10:01:55.5130746Z                         },
+2026-11-26T10:01:55.5130879Z                         {
+2026-11-26T10:01:55.5131032Z                             "Type": "TimestampAuthority",
+2026-11-26T10:01:55.5131295Z                             "URI": "https://timestamp.sigstore.dev/api/v1/timestamp",
+2026-11-26T10:01:55.5131528Z                             "Timestamp": "2026-06-08T09:31:17Z"
+2026-11-26T10:01:55.5131853Z                         }
+2026-11-26T10:01:55.5131982Z                     ],
+2026-11-26T10:01:55.5132118Z                     "Signer": {
+2026-11-26T10:01:55.5132387Z                         "CertificateIssuer": "CN=sigstore-intermediate,O=sigstore.dev",
+2026-11-26T10:01:55.5132858Z                         "SubjectAlternativeName": "https://github.com/docker/github-builder/.github/workflows/bake.yml@70ac3fc303efa83d2b94905e6ab78bb83cbdc2ae",
+2026-11-26T10:01:55.5133267Z                         "Issuer": "https://token.actions.githubusercontent.com",
+2026-11-26T10:01:55.5133665Z                         "BuildSignerURI": "https://github.com/docker/github-builder/.github/workflows/bake.yml@70ac3fc303efa83d2b94905e6ab78bb83cbdc2ae",
+2026-11-26T10:01:55.5134149Z                         "BuildSignerDigest": "70ac3fc303efa83d2b94905e6ab78bb83cbdc2ae",
+2026-11-26T10:01:55.5134398Z                         "RunnerEnvironment": "github-hosted",
+2026-11-26T10:01:55.5134668Z                         "SourceRepositoryURI": "https://github.com/tonistiigi/binfmt",
+2026-11-26T10:01:55.5134956Z                         "SourceRepositoryDigest": "e29e7d72c9672c8c8bf846655ab149b50e1a62bd",
+2026-11-26T10:01:55.5135287Z                         "SourceRepositoryRef": "refs/heads/master",
+2026-11-26T10:01:55.5135601Z                         "SourceRepositoryIdentifier": "243668393",
+2026-11-26T10:01:55.5135906Z                         "SourceRepositoryOwnerURI": "https://github.com/tonistiigi",
+2026-11-26T10:01:55.5136159Z                         "SourceRepositoryOwnerIdentifier": "585223",
+2026-11-26T10:01:55.5136564Z                         "BuildConfigURI": "https://github.com/tonistiigi/binfmt/.github/workflows/release.yml@refs/heads/master",
+2026-11-26T10:01:55.5136942Z                         "BuildConfigDigest": "e29e7d72c9672c8c8bf846655ab149b50e1a62bd",
+2026-11-26T10:01:55.5137188Z                         "BuildTrigger": "workflow_dispatch",
+2026-11-26T10:01:55.5137500Z                         "RunInvocationURI": "https://github.com/tonistiigi/binfmt/actions/runs/27128419115/attempts/1",
+2026-11-26T10:01:55.5137910Z                         "SourceRepositoryVisibilityAtSigning": "public"
+2026-11-26T10:01:55.5138198Z                     },
+2026-11-26T10:01:55.5138419Z                     "SignatureType": "bundle-v0.3"
+2026-11-26T10:01:55.5138670Z                 }
+2026-11-26T10:01:55.5138847Z             ],
+2026-11-26T10:01:55.5139024Z             "Pull": [
+2026-11-26T10:01:55.5139219Z                 {
+2026-11-26T10:01:55.5139436Z                     "Repository": "docker.io/tonistiigi/binfmt"
+2026-11-26T10:01:55.5139701Z                 }
+2026-11-26T10:01:55.5139879Z             ]
+2026-11-26T10:01:55.5140058Z         }
+2026-11-26T10:01:55.5140352Z     }
+2026-11-26T10:01:55.5140516Z ]
+2026-11-26T10:01:55.5142822Z ##[endgroup]
+2026-11-26T10:01:55.5143186Z ##[group]Binfmt version
+2026-11-26T10:01:55.5154042Z [command]/usr/bin/docker run --rm --privileged docker.io/tonistiigi/binfmt:latest --version
+2026-11-26T10:01:56.0607787Z binfmt/e29e7d7 qemu/v10.2.3 go/1.26.4
+2026-11-26T10:01:56.1491262Z ##[endgroup]
+2026-11-26T10:01:56.1491679Z ##[group]Installing QEMU static binaries
+2026-11-26T10:01:56.1503313Z [command]/usr/bin/docker run --rm --privileged docker.io/tonistiigi/binfmt:latest --install all
+2026-11-26T10:01:56.2725585Z installing: ppc64le OK
+2026-11-26T10:01:56.2726002Z installing: riscv64 OK
+2026-11-26T10:01:56.2726559Z installing: mips64 OK
+2026-11-26T10:01:56.2728214Z installing: loong64 OK
+2026-11-26T10:01:56.2728455Z installing: arm64 OK
+2026-11-26T10:01:56.2728683Z installing: arm OK
+2026-11-26T10:01:56.2728911Z installing: mips64le OK
+2026-11-26T10:01:56.2729134Z installing: s390x OK
+2026-11-26T10:01:56.2890663Z {
+2026-11-26T10:01:56.2890962Z   "supported": [
+2026-11-26T10:01:56.2891211Z     "linux/amd64",
+2026-11-26T10:01:56.2891451Z     "linux/amd64/v2",
+2026-11-26T10:01:56.2891619Z     "linux/amd64/v3",
+2026-11-26T10:01:56.2891746Z     "linux/amd64/v4",
+2026-11-26T10:01:56.2892645Z     "linux/arm64",
+2026-11-26T10:01:56.2892808Z     "linux/riscv64",
+2026-11-26T10:01:56.2893009Z     "linux/ppc64le",
+2026-11-26T10:01:56.2893200Z     "linux/s390x",
+2026-11-26T10:01:56.2893402Z     "linux/386",
+2026-11-26T10:01:56.2893549Z     "linux/mips64le",
+2026-11-26T10:01:56.2893680Z     "linux/mips64",
+2026-11-26T10:01:56.2893801Z     "linux/loong64",
+2026-11-26T10:01:56.2893920Z     "linux/arm/v7",
+2026-11-26T10:01:56.2894042Z     "linux/arm/v6"
+2026-11-26T10:01:56.2894236Z   ],
+2026-11-26T10:01:56.2894351Z   "emulators": [
+2026-11-26T10:01:56.2894490Z     "llvm-20-runtime.binfmt",
+2026-11-26T10:01:56.2894650Z     "llvm-21-runtime.binfmt",
+2026-11-26T10:01:56.2894796Z     "llvm-22-runtime.binfmt",
+2026-11-26T10:01:56.2895002Z     "python3.14",
+2026-11-26T10:01:56.2895139Z     "qemu-aarch64",
+2026-11-26T10:01:56.2895261Z     "qemu-arm",
+2026-11-26T10:01:56.2895538Z     "qemu-loongarch64",
+2026-11-26T10:01:56.2895677Z     "qemu-mips64",
+2026-11-26T10:01:56.2895803Z     "qemu-mips64el",
+2026-11-26T10:01:56.2895938Z     "qemu-ppc64le",
+2026-11-26T10:01:56.2896143Z     "qemu-riscv64",
+2026-11-26T10:01:56.2896322Z     "qemu-s390x"
+2026-11-26T10:01:56.2896478Z   ]
+2026-11-26T10:01:56.2896583Z }
+2026-11-26T10:01:56.3543115Z ##[endgroup]
+2026-11-26T10:01:56.3543407Z ##[group]Extracting available platforms
+2026-11-26T10:01:56.6080569Z linux/amd64,linux/amd64/v2,linux/amd64/v3,linux/amd64/v4,linux/arm64,linux/riscv64,linux/ppc64le,linux/s390x,linux/386,linux/mips64le,linux/mips64,linux/loong64,linux/arm/v7,linux/arm/v6
+2026-11-26T10:01:56.6081668Z ##[endgroup]
+2026-11-26T10:01:56.6227648Z ##[group]Run docker/setup-buildx-action@37fe631027851001ddb9b187196cc803df7f5f0e
+2026-11-26T10:01:56.6227900Z with:
+2026-11-26T10:01:56.6228017Z   version: latest
+2026-11-26T10:01:56.6228156Z   buildkitd-config: /tmp/buildkitd.toml
+2026-11-26T10:01:56.6228474Z   buildkitd-flags: --debug --allow-insecure-entitlement security.insecure --allow-insecure-entitlement network.host
+2026-11-26T10:01:56.6228844Z   driver-opts: image=moby/buildkit:buildx-stable-1
+network=host
+
+2026-11-26T10:01:56.6229049Z   driver: docker-container
+2026-11-26T10:01:56.6229187Z   use: true
+2026-11-26T10:01:56.6229300Z   keep-state: false
+2026-11-26T10:01:56.6229426Z   cache-binary: true
+2026-11-26T10:01:56.6229554Z   cleanup: true
+2026-11-26T10:01:56.6229674Z env:
+2026-11-26T10:01:56.6229786Z   HARBOR_VERSION: v2.13.2
+2026-11-26T10:01:56.6230045Z   NEXUS_VERSION: 3.47.1
+2026-11-26T10:01:56.6230186Z   DISTRIBUTION_VERSION: 3.0.0
+2026-11-26T10:01:56.6230491Z   REGISTRY_FQDN: localhost:8081
+2026-11-26T10:01:56.6230680Z   REGISTRY_USER: admin
+2026-11-26T10:01:56.6230818Z   REGISTRY_PASSWORD: Harbor12345
+2026-11-26T10:01:56.6231023Z   REGISTRY_SLUG: localhost:8081/test-docker-action/test-docker-action
+2026-11-26T10:01:56.6231238Z   HARBOR_HOST: localhost
+2026-11-26T10:01:56.6231372Z   HARBOR_PORT: 8081
+2026-11-26T10:01:56.6231501Z   HARBOR_PROJECT: test-docker-action
+2026-11-26T10:01:56.6231666Z   DOCKER_METADATA_OUTPUT_VERSION: master
+2026-11-26T10:01:56.6232180Z   DOCKER_METADATA_OUTPUT_TAGS: localhost:8081/test-docker-action/test-docker-action:master
+localhost:8081/test-docker-action/test-docker-action:gh-runid-45797225417
+2026-11-26T10:01:56.6232610Z   DOCKER_METADATA_OUTPUT_TAG_NAMES: master
+gh-runid-45797225417
+2026-11-26T10:01:56.6233782Z   DOCKER_METADATA_OUTPUT_LABELS: org.opencontainers.image.created=2026-11-26T10:01:50.098Z
+org.opencontainers.image.description=GitHub Action to build and push Docker images with Buildx
+org.opencontainers.image.licenses=Apache-2.0
+org.opencontainers.image.revision=45f22b1c11cde996551e271bed2de12d5a091009
+org.opencontainers.image.source=https://github.com/docker/build-push-action
+org.opencontainers.image.title=build-push-action
+org.opencontainers.image.url=https://github.com/docker/build-push-action
+org.opencontainers.image.version=master
+2026-11-26T10:01:56.6235934Z   DOCKER_METADATA_OUTPUT_ANNOTATIONS: manifest:org.opencontainers.image.created=2026-11-26T10:01:50.098Z
+manifest:org.opencontainers.image.description=GitHub Action to build and push Docker images with Buildx
+manifest:org.opencontainers.image.licenses=Apache-2.0
+manifest:org.opencontainers.image.revision=45f22b1c11cde996551e271bed2de12d5a091009
+manifest:org.opencontainers.image.source=https://github.com/docker/build-push-action
+manifest:org.opencontainers.image.title=build-push-action
+manifest:org.opencontainers.image.url=https://github.com/docker/build-push-action
+manifest:org.opencontainers.image.version=master
+2026-11-26T10:01:56.6239850Z   DOCKER_METADATA_OUTPUT_JSON: {"tags":["localhost:8081/test-docker-action/test-docker-action:master","localhost:8081/test-docker-action/test-docker-action:gh-runid-45797225417"],"tag-names":["master","gh-runid-45797225417"],"labels":{"org.opencontainers.image.created":"2026-11-26T10:01:50.098Z","org.opencontainers.image.description":"GitHub Action to build and push Docker images with Buildx","org.opencontainers.image.licenses":"Apache-2.0","org.opencontainers.image.revision":"45f22b1c11cde996551e271bed2de12d5a091009","org.opencontainers.image.source":"https://github.com/docker/build-push-action","org.opencontainers.image.title":"build-push-action","org.opencontainers.image.url":"https://github.com/docker/build-push-action","org.opencontainers.image.version":"master"},"annotations":["manifest:org.opencontainers.image.created=2026-11-26T10:01:50.098Z","manifest:org.opencontainers.image.description=GitHub Action to build and push Docker images with Buildx","manifest:org.opencontainers.image.licenses=Apache-2.0","manifest:org.opencontainers.image.revision=45f22b1c11cde996551e271bed2de12d5a091009","manifest:org.opencontainers.image.source=https://github.com/docker/build-push-action","manifest:org.opencontainers.image.title=build-push-action","manifest:org.opencontainers.image.url=https://github.com/docker/build-push-action","manifest:org.opencontainers.image.version=master"]}
+2026-11-26T10:01:56.6242918Z   DOCKER_METADATA_OUTPUT_BAKE_FILE_TAGS: /home/runner/work/_temp/docker-actions-toolkit-UwDLj4/docker-metadata-action-bake-tags.json
+2026-11-26T10:01:56.6243425Z   DOCKER_METADATA_OUTPUT_BAKE_FILE_LABELS: /home/runner/work/_temp/docker-actions-toolkit-UwDLj4/docker-metadata-action-bake-labels.json
+2026-11-26T10:01:56.6243965Z   DOCKER_METADATA_OUTPUT_BAKE_FILE_ANNOTATIONS: /home/runner/work/_temp/docker-actions-toolkit-UwDLj4/docker-metadata-action-bake-annotations.json
+2026-11-26T10:01:56.6244474Z   DOCKER_METADATA_OUTPUT_BAKE_FILE: /home/runner/work/_temp/docker-actions-toolkit-UwDLj4/docker-metadata-action-bake.json
+2026-11-26T10:01:56.6244782Z ##[endgroup]
+2026-11-26T10:01:56.7594950Z ##[group]Docker info
+2026-11-26T10:01:56.7607412Z [command]/usr/bin/docker version
+2026-11-26T10:01:56.7784091Z Client: Docker Engine - Community
+2026-11-26T10:01:56.7784446Z  Version:           29.4.2
+2026-11-26T10:01:56.7784668Z  API version:       1.54
+2026-11-26T10:01:56.7784884Z  Go version:        go1.26.2
+2026-11-26T10:01:56.7785100Z  Git commit:        055a478
+2026-11-26T10:01:56.7785334Z  Built:             Fri May  1 10:24:04 2026
+2026-11-26T10:01:56.7785659Z  OS/Arch:           linux/amd64
+2026-11-26T10:01:56.7786106Z  Context:           default
+2026-11-26T10:01:56.7786282Z 
+2026-11-26T10:01:56.7786519Z Server: Docker Engine - Community
+2026-11-26T10:01:56.7786756Z  Engine:
+2026-11-26T10:01:56.7786947Z   Version:          29.4.2
+2026-11-26T10:01:56.7787201Z   API version:      1.54 (minimum version 1.40)
+2026-11-26T10:01:56.7787473Z   Go version:       go1.26.2
+2026-11-26T10:01:56.7787689Z   Git commit:       d329809
+2026-11-26T10:01:56.7787926Z   Built:            Fri May  1 10:24:04 2026
+2026-11-26T10:01:56.7788194Z   OS/Arch:          linux/amd64
+2026-11-26T10:01:56.7788418Z   Experimental:     false
+2026-11-26T10:01:56.7788626Z  containerd:
+2026-11-26T10:01:56.7788832Z   Version:          v2.4.2
+2026-11-26T10:01:56.7789109Z   GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+2026-11-26T10:01:56.7789412Z  runc:
+2026-11-26T10:01:56.7789599Z   Version:          1.5.3
+2026-11-26T10:01:56.7789837Z   GitCommit:        v1.5.3-0-g46365c62
+2026-11-26T10:01:56.7790616Z  docker-init:
+2026-11-26T10:01:56.7790752Z   Version:          0.19.0
+2026-11-26T10:01:56.7790898Z   GitCommit:        de40ad0
+2026-11-26T10:01:56.7818709Z [command]/usr/bin/docker info
+2026-11-26T10:01:56.8316438Z Client: Docker Engine - Community
+2026-11-26T10:01:56.8337334Z  Version:    29.4.2
+2026-11-26T10:01:56.8337595Z  Context:    default
+2026-11-26T10:01:56.8337811Z  Debug Mode: false
+2026-11-26T10:01:56.8338009Z  Plugins:
+2026-11-26T10:01:56.8338210Z   buildx: Docker Buildx (Docker Inc.)
+2026-11-26T10:01:56.8338505Z     Version:  v0.39.0
+2026-11-26T10:01:56.8338753Z     Path:     /usr/libexec/docker/cli-plugins/docker-buildx
+2026-11-26T10:01:56.8339064Z   compose: Docker Compose (Docker Inc.)
+2026-11-26T10:01:56.8339300Z     Version:  v5.1.3
+2026-11-26T10:01:56.8339566Z     Path:     /usr/libexec/docker/cli-plugins/docker-compose
+2026-11-26T10:01:56.8339773Z 
+2026-11-26T10:01:56.8339856Z Server:
+2026-11-26T10:01:56.8340026Z  Containers: 9
+2026-11-26T10:01:56.8340375Z   Running: 9
+2026-11-26T10:01:56.8340564Z   Paused: 0
+2026-11-26T10:01:56.8340743Z   Stopped: 0
+2026-11-26T10:01:56.8340921Z  Images: 22
+2026-11-26T10:01:56.8341106Z  Server Version: 29.4.2
+2026-11-26T10:01:56.8341314Z  Storage Driver: overlayfs
+2026-11-26T10:01:56.8341806Z   driver-type: io.containerd.snapshotter.v1
+2026-11-26T10:01:56.8342091Z  Logging Driver: json-file
+2026-11-26T10:01:56.8342494Z  Cgroup Driver: systemd
+2026-11-26T10:01:56.8342715Z  Cgroup Version: 2
+2026-11-26T10:01:56.8342954Z  Plugins:
+2026-11-26T10:01:56.8343169Z   Volume: local
+2026-11-26T10:01:56.8343843Z   Network: bridge host ipvlan macvlan null overlay
+2026-11-26T10:01:56.8344225Z   Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+2026-11-26T10:01:56.8344557Z  CDI spec directories:
+2026-11-26T10:01:56.8344750Z   /etc/cdi
+2026-11-26T10:01:56.8344920Z   /var/run/cdi
+2026-11-26T10:01:56.8345115Z  Swarm: inactive
+2026-11-26T10:01:56.8345328Z  Runtimes: io.containerd.runc.v2 runc
+2026-11-26T10:01:56.8345602Z  Default Runtime: runc
+2026-11-26T10:01:56.8345828Z  Init Binary: docker-init
+2026-11-26T10:01:56.8346115Z  containerd version: b7a25261e029d68978bbf290df0a62fc819b3c51
+2026-11-26T10:01:56.8346456Z  runc version: v1.5.3-0-g46365c62
+2026-11-26T10:01:56.8346699Z  init version: de40ad0
+2026-11-26T10:01:56.8346905Z  Security Options:
+2026-11-26T10:01:56.8347102Z   apparmor
+2026-11-26T10:01:56.8347287Z   seccomp
+2026-11-26T10:01:56.8347491Z    Profile: builtin
+2026-11-26T10:01:56.8347661Z   cgroupns
+2026-11-26T10:01:56.8347792Z  Kernel Version: 7.0.0-1020-azure
+2026-11-26T10:01:56.8347969Z  Operating System: Ubuntu 26.04.1 LTS
+2026-11-26T10:01:56.8348128Z  OSType: linux
+2026-11-26T10:01:56.8348255Z  Architecture: x86_64
+2026-11-26T10:01:56.8348383Z  CPUs: 4
+2026-11-26T10:01:56.8348503Z  Total Memory: 15.61GiB
+2026-11-26T10:01:56.8348638Z  Name: runnervm0hi8g
+2026-11-26T10:01:56.8348779Z  ID: 636b573e-1748-48fb-a027-4a5f710f78e2
+2026-11-26T10:01:56.8348955Z  Docker Root Dir: /var/lib/docker
+2026-11-26T10:01:56.8349118Z  Debug Mode: false
+2026-11-26T10:01:56.8349248Z  Username: githubactions
+2026-11-26T10:01:56.8349386Z  Experimental: false
+2026-11-26T10:01:56.8349522Z  Insecure Registries:
+2026-11-26T10:01:56.8349674Z   localhost:8081
+2026-11-26T10:01:56.8349847Z   ::1/128
+2026-11-26T10:01:56.8349970Z   127.0.0.0/8
+2026-11-26T10:01:56.8350100Z  Live Restore Enabled: false
+2026-11-26T10:01:56.8350482Z  Firewall Backend: iptables
+2026-11-26T10:01:56.8350629Z 
+2026-11-26T10:01:56.8350961Z ##[endgroup]
+2026-11-26T10:01:56.9396731Z ##[group]Download buildx from GitHub Releases
+2026-11-26T10:01:56.9724033Z Use 0.39.1 version spec cache key for v0.39.1
+2026-11-26T10:01:57.1863565Z Cache hit for: buildx-dl-bin-0.39.1-linux-x64
+2026-11-26T10:01:58.2292597Z Received 22799886 of 22799886 (100.0%), 27.4 MBs/sec
+2026-11-26T10:01:58.2292962Z Cache Size: ~22 MB (22799886 B)
+2026-11-26T10:01:58.2310115Z [command]/usr/bin/tar -xf /home/runner/work/_temp/22a7e489-8a68-47ab-ac7a-4d2e8fa511cb/cache.tzst -P -C /home/runner/work/build-push-action/build-push-action --use-compress-program unzstd
+2026-11-26T10:01:58.3092297Z Cache restored successfully
+2026-11-26T10:01:58.3109193Z Restored buildx-dl-bin-0.39.1-linux-x64 from GitHub Actions cache
+2026-11-26T10:01:58.6220580Z Cached to hosted tool cache /opt/hostedtoolcache/buildx-dl-bin/0.39.1/linux-x64
+2026-11-26T10:01:58.6221289Z Copying /opt/hostedtoolcache/buildx-dl-bin/0.39.1/linux-x64/docker-buildx to /home/runner/.docker/buildx/.bin/0.39.1/linux-x64/docker-buildx
+2026-11-26T10:01:58.9320764Z Buildx binary found in /home/runner/.docker/buildx/.bin/0.39.1/linux-x64/docker-buildx
+2026-11-26T10:01:58.9321523Z ##[endgroup]
+2026-11-26T10:01:58.9321871Z ##[group]Install buildx
+2026-11-26T10:01:58.9323623Z Docker plugin mode
+2026-11-26T10:01:59.2929050Z Fixing perms
+2026-11-26T10:01:59.2929413Z Plugin path: /home/runner/.docker/cli-plugins/docker-buildx
+2026-11-26T10:01:59.2930017Z ##[endgroup]
+2026-11-26T10:01:59.2930569Z ##[group]Buildx version
+2026-11-26T10:01:59.2944048Z [command]/usr/bin/docker buildx version
+2026-11-26T10:01:59.3373355Z github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25
+2026-11-26T10:01:59.3401164Z ##[endgroup]
+2026-11-26T10:01:59.3558319Z ##[group]Inspecting default docker context
+2026-11-26T10:01:59.3705584Z [
+2026-11-26T10:01:59.3705860Z   {
+2026-11-26T10:01:59.3706047Z     "Name": "default",
+2026-11-26T10:01:59.3706321Z     "Metadata": {},
+2026-11-26T10:01:59.3706536Z     "Endpoints": {
+2026-11-26T10:01:59.3706745Z       "docker": {
+2026-11-26T10:01:59.3706970Z         "Host": "unix:///var/run/docker.sock",
+2026-11-26T10:01:59.3707752Z         "SkipTLSVerify": false
+2026-11-26T10:01:59.3708001Z       }
+2026-11-26T10:01:59.3708174Z     },
+2026-11-26T10:01:59.3708348Z     "TLSMaterial": {},
+2026-11-26T10:01:59.3708549Z     "Storage": {
+2026-11-26T10:01:59.3708776Z       "MetadataPath": "<IN MEMORY>",
+2026-11-26T10:01:59.3709032Z       "TLSPath": "<IN MEMORY>"
+2026-11-26T10:01:59.3709271Z     }
+2026-11-26T10:01:59.3709479Z   }
+2026-11-26T10:01:59.3709667Z ]
+2026-11-26T10:01:59.3711116Z ##[endgroup]
+2026-11-26T10:01:59.3711544Z ##[group]Creating a new builder instance
+2026-11-26T10:01:59.4716515Z [command]/usr/bin/docker buildx create --name builder-52a5de9f-5103-4677-88bd-bd1453cf2a2c --driver docker-container --driver-opt image=moby/buildkit:buildx-stable-1 --driver-opt network=host --buildkitd-flags --debug --allow-insecure-entitlement security.insecure --allow-insecure-entitlement network.host --use --config /home/runner/work/_temp/docker-actions-toolkit-DN5ub2/tmp-4474-H8dQLC6c8m6s
+2026-11-26T10:01:59.5206069Z builder-52a5de9f-5103-4677-88bd-bd1453cf2a2c
+2026-11-26T10:01:59.5237588Z ##[endgroup]
+2026-11-26T10:01:59.5237985Z ##[group]Booting builder
+2026-11-26T10:01:59.5259353Z [command]/usr/bin/docker buildx inspect --bootstrap --builder builder-52a5de9f-5103-4677-88bd-bd1453cf2a2c
+2026-11-26T10:01:59.5754432Z #1 [internal] booting buildkit
+2026-11-26T10:01:59.7262517Z #1 pulling image moby/buildkit:buildx-stable-1
+2026-11-26T10:02:01.9492746Z #1 pulling image moby/buildkit:buildx-stable-1 2.4s done
+2026-11-26T10:02:02.1214628Z #1 creating container buildx_buildkit_builder-52a5de9f-5103-4677-88bd-bd1453cf2a2c0
+2026-11-26T10:02:03.5140521Z #1 creating container buildx_buildkit_builder-52a5de9f-5103-4677-88bd-bd1453cf2a2c0 1.5s done
+2026-11-26T10:02:03.5419827Z #1 DONE 3.9s
+2026-11-26T10:02:03.5676995Z Name:          builder-52a5de9f-5103-4677-88bd-bd1453cf2a2c
+2026-11-26T10:02:03.5681325Z Driver:        docker-container
+2026-11-26T10:02:03.5681629Z Last Activity: 2026-11-26 10:01:59 +0000 UTC
+2026-11-26T10:02:03.5681819Z 
+2026-11-26T10:02:03.5681945Z Nodes:
+2026-11-26T10:02:03.5682188Z Name:                  builder-52a5de9f-5103-4677-88bd-bd1453cf2a2c0
+2026-11-26T10:02:03.5682525Z Endpoint:              unix:///var/run/docker.sock
+2026-11-26T10:02:03.5682884Z Driver Options:        network="host" image="moby/buildkit:buildx-stable-1"
+2026-11-26T10:02:03.5683220Z Status:                running
+2026-11-26T10:02:03.5683835Z BuildKit daemon flags: --debug --allow-insecure-entitlement security.insecure --allow-insecure-entitlement network.host --allow-insecure-entitlement=network.host
+2026-11-26T10:02:03.5684964Z BuildKit version:      v0.35.1
+2026-11-26T10:02:03.5685620Z Platforms:             linux/amd64, linux/amd64/v2, linux/amd64/v3, linux/amd64/v4, linux/arm64, linux/riscv64, linux/ppc64le, linux/s390x, linux/386, linux/mips64le, linux/mips64, linux/loong64, linux/arm/v7, linux/arm/v6
+2026-11-26T10:02:03.5686054Z Labels:
+2026-11-26T10:02:03.5686220Z  org.mobyproject.buildkit.worker.executor:         oci
+2026-11-26T10:02:03.5686475Z  org.mobyproject.buildkit.worker.hostname:         runnervm0hi8g
+2026-11-26T10:02:03.5686724Z  org.mobyproject.buildkit.worker.network:          host
+2026-11-26T10:02:03.5686965Z  org.mobyproject.buildkit.worker.oci.process-mode: sandbox
+2026-11-26T10:02:03.5687207Z  org.mobyproject.buildkit.worker.selinux.enabled:  false
+2026-11-26T10:02:03.5687459Z  org.mobyproject.buildkit.worker.snapshotter:      overlayfs
+2026-11-26T10:02:03.5687670Z GC Policy rule#0:
+2026-11-26T10:02:03.5687806Z  All:            false
+2026-11-26T10:02:03.5688052Z  Filters:        type==source.local type==exec.cachemount type==source.git.checkout
+2026-11-26T10:02:03.5688422Z  Keep Duration:  48h0m0s
+2026-11-26T10:02:03.5688638Z  Max Used Space: 488.3MiB
+2026-11-26T10:02:03.5688855Z GC Policy rule#1:
+2026-11-26T10:02:03.5689044Z  All:            false
+2026-11-26T10:02:03.5689276Z  Keep Duration:  1440h0m0s
+2026-11-26T10:02:03.5689516Z  Reserved Space: 9.313GiB
+2026-11-26T10:02:03.5689738Z  Max Used Space: 93.13GiB
+2026-11-26T10:02:03.5690377Z  Min Free Space: 27.01GiB
+2026-11-26T10:02:03.5690572Z GC Policy rule#2:
+2026-11-26T10:02:03.5690761Z  All:            false
+2026-11-26T10:02:03.5690973Z  Reserved Space: 9.313GiB
+2026-11-26T10:02:03.5691171Z  Max Used Space: 93.13GiB
+2026-11-26T10:02:03.5691411Z  Min Free Space: 27.01GiB
+2026-11-26T10:02:03.5691621Z GC Policy rule#3:
+2026-11-26T10:02:03.5691815Z  All:            true
+2026-11-26T10:02:03.5692024Z  Reserved Space: 9.313GiB
+2026-11-26T10:02:03.5692244Z  Max Used Space: 93.13GiB
+2026-11-26T10:02:03.5692456Z  Min Free Space: 27.01GiB
+2026-11-26T10:02:03.5692681Z File#buildkitd.toml:
+2026-11-26T10:02:03.5692914Z  > [registry]
+2026-11-26T10:02:03.5693125Z  > [registry.'localhost:8081']
+2026-11-26T10:02:03.5693271Z  > http = true
+2026-11-26T10:02:03.5693390Z  > insecure = true
+2026-11-26T10:02:03.5693517Z  > 
+2026-11-26T10:02:03.5693661Z File#provenance.d/github_actions_context.json:
+2026-11-26T10:02:03.5724197Z  > {"github_actor":"crazy-max","github_actor_id":"1951866","github_event_name":"schedule","github_event_payload":{"enterprise":{"avatar_url":"https://avatars.githubusercontent.com/b/19176?v=4","created_at":"2022-12-30T23:53:17Z","description":null,"html_url":"https://github.com/enterprises/docker","id":19176,"name":"Docker","node_id":"E_kgDNSug","slug":"docker","updated_at":"2026-10-08T11:47:44Z","website_url":null},"organization":{"avatar_url":"https://avatars.githubusercontent.com/u/5429470?v=4","description":"Docker helps developers bring their ideas to life by conquering the complexity of app development.","events_url":"https://api.github.com/orgs/docker/events","hooks_url":"https://api.github.com/orgs/docker/hooks","id":5429470,"issues_url":"https://api.github.com/orgs/docker/issues","login":"docker","members_url":"https://api.github.com/orgs/docker/members{/member}","node_id":"MDEyOk9yZ2FuaXphdGlvbjU0Mjk0NzA=","public_members_url":"https://api.github.com/orgs/docker/public_members{/member}","repos_url":"https://api.github.com/orgs/docker/repos","url":"https://api.github.com/orgs/docker"},"repository":{"allow_forking":true,"archive_url":"https://api.github.com/repos/docker/build-push-action/{archive_format}{/ref}","archived":false,"assignees_url":"https://api.github.com/repos/docker/build-push-action/assignees{/user}","blobs_url":"https://api.github.com/repos/docker/build-push-action/git/blobs{/sha}","branches_url":"https://api.github.com/repos/docker/build-push-action/branches{/branch}","clone_url":"https://github.com/docker/build-push-action.git","collaborators_url":"https://api.github.com/repos/docker/build-push-action/collaborators{/collaborator}","comments_url":"https://api.github.com/repos/docker/build-push-action/comments{/number}","commits_url":"https://api.github.com/repos/docker/build-push-action/commits{/sha}","compare_url":"https://api.github.com/repos/docker/build-push-action/compare/{base}...{head}","contents_url":"https://api.github.com/repos/docker/build-push-action/contents/{+path}","contributors_url":"https://api.github.com/repos/docker/build-push-action/contributors","created_at":"2020-02-17T11:35:27Z","custom_properties":{"Tier1":"true"},"default_branch":"master","deployments_url":"https://api.github.com/repos/docker/build-push-action/deployments","description":"GitHub Action to build and push Docker images with Buildx","disabled":false,"downloads_url":"https://api.github.com/repos/docker/build-push-action/downloads","events_url":"https://api.github.com/repos/docker/build-push-action/events","fork":false,"forks":737,"forks_count":737,"forks_url":"https://api.github.com/repos/docker/build-push-action/forks","full_name":"docker/build-push-action","git_commits_url":"https://api.github.com/repos/docker/build-push-action/git/commits{/sha}","git_refs_url":"https://api.github.com/repos/docker/build-push-action/git/refs{/sha}","git_tags_url":"https://api.github.com/repos/docker/build-push-action/git/tags{/sha}","git_url":"git://github.com/docker/build-push-action.git","has_discussions":true,"has_downloads":false,"has_issues":true,"has_pages":false,"has_projects":true,"has_pull_requests":true,"has_wiki":false,"homepage":"https://github.com/marketplace/actions/build-and-push-docker-images","hooks_url":"https://api.github.com/repos/docker/build-push-action/hooks","html_url":"https://github.com/docker/build-push-action","id":241092383,"is_template":false,"issue_comment_url":"https://api.github.com/repos/docker/build-push-action/issues/comments{/number}","issue_events_url":"https://api.github.com/repos/docker/build-push-action/issues/events{/number}","issues_url":"https://api.github.com/repos/docker/build-push-action/issues{/number}","keys_url":"https://api.github.com/repos/docker/build-push-action/keys{/key_id}","labels_url":"https://api.github.com/repos/docker/build-push-action/labels{/name}","language":"TypeScript","languages_url":"https://api.github.com/repos/docker/build-push-action/languages","license":{"key":"apache-2.0","name":"Apache License 2.0","node_id":"MDc6TGljZW5zZTI=","spdx_id":"Apache-2.0","url":"https://api.github.com/licenses/apache-2.0"},"merges_url":"https://api.github.com/repos/docker/build-push-action/merges","milestones_url":"https://api.github.com/repos/docker/build-push-action/milestones{/number}","mirror_url":null,"name":"build-push-action","node_id":"MDEwOlJlcG9zaXRvcnkyNDEwOTIzODM=","notifications_url":"https://api.github.com/repos/docker/build-push-action/notifications{?since,all,participating}","open_issues":37,"open_issues_count":37,"owner":{"avatar_url":"https://avatars.githubusercontent.com/u/5429470?v=4","events_url":"https://api.github.com/users/docker/events{/privacy}","followers_url":"https://api.github.com/users/docker/followers","following_url":"https://api.github.com/users/docker/following{/other_user}","gists_url":"https://api.github.com/users/docker/gists{/gist_id}","gravatar_id":"","html_url":"https://github.com/docker","id":5429470,"login":"docker","node_id":"MDEyOk9yZ2FuaXphdGlvbjU0Mjk0NzA=","organizations_url":"https://api.github.com/users/docker/orgs","received_events_url":"https://api.github.com/users/docker/received_events","repos_url":"https://api.github.com/users/docker/repos","site_admin":false,"starred_url":"https://api.github.com/users/docker/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/docker/subscriptions","type":"Organization","url":"https://api.github.com/users/docker","user_view_type":"public"},"private":false,"pull_request_creation_policy":"all","pulls_url":"https://api.github.com/repos/docker/build-push-action/pulls{/number}","pushed_at":"2026-11-25T17:07:36Z","releases_url":"https://api.github.com/repos/docker/build-push-action/releases{/id}","size":81683,"ssh_url":"git@github.com:docker/build-push-action.git","stargazers_count":5445,"stargazers_url":"https://api.github.com/repos/docker/build-push-action/stargazers","statuses_url":"https://api.github.com/repos/docker/build-push-action/statuses/{sha}","subscribers_url":"https://api.github.com/repos/docker/build-push-action/subscribers","subscription_url":"https://api.github.com/repos/docker/build-push-action/subscription","svn_url":"https://github.com/docker/build-push-action","tags_url":"https://api.github.com/repos/docker/build-push-action/tags","teams_url":"https://api.github.com/repos/docker/build-push-action/teams","topics":["buildx","docker","dockerhub","github-actions","github-actions-docker"],"trees_url":"https://api.github.com/repos/docker/build-push-action/git/trees{/sha}","updated_at":"2026-11-25T23:19:14Z","url":"https://api.github.com/repos/docker/build-push-action","visibility":"public","watchers":5445,"watchers_count":5445,"web_commit_signoff_required":true},"schedule":"0 10 * * *","workflow":".github/workflows/e2e.yml"},"github_job":"run","github_ref":"refs/heads/master","github_ref_name":"master","github_ref_protected":"true","github_ref_type":"branch","github_repository":"docker/build-push-action","github_repository_id":"241092383","github_repository_owner":"docker","github_repository_owner_id":"5429470","github_run_attempt":"1","github_run_id":"45797225417","github_run_number":"2824","github_runner_arch":"X64","github_runner_environment":"github-hosted","github_runner_image_os":"ubuntu26","github_runner_image_version":"20261116.202.1","github_runner_name":"GitHub Actions 1036185862","github_runner_os":"Linux","github_runner_tracking_id":"github_5d9035a5-e346-40c6-8676-dedf99c2e601","github_server_url":"https://github.com","github_triggering_actor":"crazy-max","github_workflow":"e2e","github_workflow_ref":"docker/build-push-action/.github/workflows/e2e.yml@refs/heads/master","github_workflow_sha":"45f22b1c11cde996551e271bed2de12d5a091009"}
+2026-11-26T10:02:03.5745412Z ##[endgroup]
+2026-11-26T10:02:03.6513438Z ##[group]Inspect builder
+2026-11-26T10:02:03.6515148Z {
+2026-11-26T10:02:03.6515486Z   "nodes": [
+2026-11-26T10:02:03.6515731Z     {
+2026-11-26T10:02:03.6515990Z       "name": "builder-52a5de9f-5103-4677-88bd-bd1453cf2a2c0",
+2026-11-26T10:02:03.6516354Z       "endpoint": "unix:///var/run/docker.sock",
+2026-11-26T10:02:03.6516642Z       "driver-opts": [
+2026-11-26T10:02:03.6516886Z         "image=moby/buildkit:buildx-stable-1",
+2026-11-26T10:02:03.6517212Z         "network=host"
+2026-11-26T10:02:03.6517419Z       ],
+2026-11-26T10:02:03.6517606Z       "status": "running",
+2026-11-26T10:02:03.6518268Z       "buildkitd-flags": "--debug --allow-insecure-entitlement security.insecure --allow-insecure-entitlement network.host --allow-insecure-entitlement=network.host",
+2026-11-26T10:02:03.6518935Z       "buildkit": "v0.35.1",
+2026-11-26T10:02:03.6519647Z       "platforms": "linux/amd64,linux/amd64/v2,linux/amd64/v3,linux/amd64/v4,linux/arm64,linux/riscv64,linux/ppc64le,linux/s390x,linux/386,linux/mips64le,linux/mips64,linux/loong64,linux/arm/v7,linux/arm/v6",
+2026-11-26T10:02:03.6520542Z       "features": {
+2026-11-26T10:02:03.6520842Z         "Automatically load images to the Docker Engine image store": true,
+2026-11-26T10:02:03.6521202Z         "Cache export": true,
+2026-11-26T10:02:03.6521439Z         "Direct push": true,
+2026-11-26T10:02:03.6521676Z         "Docker exporter": true,
+2026-11-26T10:02:03.6521934Z         "Multi-platform build": true,
+2026-11-26T10:02:03.6522187Z         "OCI exporter": true
+2026-11-26T10:02:03.6522410Z       },
+2026-11-26T10:02:03.6522590Z       "labels": {
+2026-11-26T10:02:03.6522856Z         "org.mobyproject.buildkit.worker.executor": "oci",
+2026-11-26T10:02:03.6523279Z         "org.mobyproject.buildkit.worker.hostname": "runnervm0hi8g",
+2026-11-26T10:02:03.6523673Z         "org.mobyproject.buildkit.worker.network": "host",
+2026-11-26T10:02:03.6524351Z         "org.mobyproject.buildkit.worker.oci.process-mode": "sandbox",
+2026-11-26T10:02:03.6524785Z         "org.mobyproject.buildkit.worker.selinux.enabled": "false",
+2026-11-26T10:02:03.6525185Z         "org.mobyproject.buildkit.worker.snapshotter": "overlayfs"
+2026-11-26T10:02:03.6525508Z       },
+2026-11-26T10:02:03.6525685Z       "gcPolicy": [
+2026-11-26T10:02:03.6525881Z         {
+2026-11-26T10:02:03.6526055Z           "all": false,
+2026-11-26T10:02:03.6526252Z           "filter": [
+2026-11-26T10:02:03.6526580Z             "type==source.local type==exec.cachemount type==source.git.checkout"
+2026-11-26T10:02:03.6527309Z           ],
+2026-11-26T10:02:03.6527493Z           "keepDuration": "48h0m0s",
+2026-11-26T10:02:03.6527744Z           "maxUsedSpace": "488.3MiB"
+2026-11-26T10:02:03.6527992Z         },
+2026-11-26T10:02:03.6528163Z         {
+2026-11-26T10:02:03.6528341Z           "all": false,
+2026-11-26T10:02:03.6528558Z           "keepDuration": "1440h0m0s",
+2026-11-26T10:02:03.6528812Z           "reservedSpace": "9.313GiB",
+2026-11-26T10:02:03.6529079Z           "maxUsedSpace": "93.13GiB",
+2026-11-26T10:02:03.6529331Z           "minFreeSpace": "27.01GiB"
+2026-11-26T10:02:03.6529562Z         },
+2026-11-26T10:02:03.6529739Z         {
+2026-11-26T10:02:03.6529914Z           "all": false,
+2026-11-26T10:02:03.6530140Z           "reservedSpace": "9.313GiB",
+2026-11-26T10:02:03.6530495Z           "maxUsedSpace": "93.13GiB",
+2026-11-26T10:02:03.6530740Z           "minFreeSpace": "27.01GiB"
+2026-11-26T10:02:03.6530977Z         },
+2026-11-26T10:02:03.6531153Z         {
+2026-11-26T10:02:03.6531504Z           "all": true,
+2026-11-26T10:02:03.6531731Z           "reservedSpace": "9.313GiB",
+2026-11-26T10:02:03.6531979Z           "maxUsedSpace": "93.13GiB",
+2026-11-26T10:02:03.6532214Z           "minFreeSpace": "27.01GiB"
+2026-11-26T10:02:03.6532436Z         }
+2026-11-26T10:02:03.6532597Z       ],
+2026-11-26T10:02:03.6532767Z       "files": {
+2026-11-26T10:02:03.6533097Z         "buildkitd.toml": "[registry]\n[registry.'localhost:8081']\nhttp = true\ninsecure = true\n"
+2026-11-26T10:02:03.6533483Z       }
+2026-11-26T10:02:03.6533657Z     }
+2026-11-26T10:02:03.6533821Z   ],
+2026-11-26T10:02:03.6534057Z   "name": "builder-52a5de9f-5103-4677-88bd-bd1453cf2a2c",
+2026-11-26T10:02:03.6534378Z   "driver": "docker-container",
+2026-11-26T10:02:03.6534631Z   "lastActivity": "2026-11-26T10:01:59.000Z"
+2026-11-26T10:02:03.6534920Z }
+2026-11-26T10:02:03.6535363Z ##[endgroup]
+2026-11-26T10:02:03.6535705Z ##[group]BuildKit version
+2026-11-26T10:02:03.6535989Z builder-52a5de9f-5103-4677-88bd-bd1453cf2a2c0: v0.35.1
+2026-11-26T10:02:03.6536404Z ##[endgroup]
+2026-11-26T10:02:03.6760889Z ##[group]Run docker/login-action@dbcb813823bdd20940b903addbd779551569679f
+2026-11-26T10:02:03.6761145Z with:
+2026-11-26T10:02:03.6761282Z   registry: localhost:8081
+2026-11-26T10:02:03.6761433Z   username: admin
+2026-11-26T10:02:03.6761567Z   password: Harbor12345
+2026-11-26T10:02:03.6761708Z   logout: true
+2026-11-26T10:02:03.6761836Z env:
+2026-11-26T10:02:03.6761968Z   HARBOR_VERSION: v2.13.2
+2026-11-26T10:02:03.6762120Z   NEXUS_VERSION: 3.47.1
+2026-11-26T10:02:03.6762263Z   DISTRIBUTION_VERSION: 3.0.0
+2026-11-26T10:02:03.6762418Z   REGISTRY_FQDN: localhost:8081
+2026-11-26T10:02:03.6762575Z   REGISTRY_USER: admin
+2026-11-26T10:02:03.6762715Z   REGISTRY_PASSWORD: Harbor12345
+2026-11-26T10:02:03.6762927Z   REGISTRY_SLUG: localhost:8081/test-docker-action/test-docker-action
+2026-11-26T10:02:03.6763155Z   HARBOR_HOST: localhost
+2026-11-26T10:02:03.6763328Z   HARBOR_PORT: 8081
+2026-11-26T10:02:03.6763473Z   HARBOR_PROJECT: test-docker-action
+2026-11-26T10:02:03.6763680Z   DOCKER_METADATA_OUTPUT_VERSION: master
+2026-11-26T10:02:03.6764084Z   DOCKER_METADATA_OUTPUT_TAGS: localhost:8081/test-docker-action/test-docker-action:master
+localhost:8081/test-docker-action/test-docker-action:gh-runid-45797225417
+2026-11-26T10:02:03.6764530Z   DOCKER_METADATA_OUTPUT_TAG_NAMES: master
+gh-runid-45797225417
+2026-11-26T10:02:03.6765726Z   DOCKER_METADATA_OUTPUT_LABELS: org.opencontainers.image.created=2026-11-26T10:01:50.098Z
+org.opencontainers.image.description=GitHub Action to build and push Docker images with Buildx
+org.opencontainers.image.licenses=Apache-2.0
+org.opencontainers.image.revision=45f22b1c11cde996551e271bed2de12d5a091009
+org.opencontainers.image.source=https://github.com/docker/build-push-action
+org.opencontainers.image.title=build-push-action
+org.opencontainers.image.url=https://github.com/docker/build-push-action
+org.opencontainers.image.version=master
+2026-11-26T10:02:03.6768083Z   DOCKER_METADATA_OUTPUT_ANNOTATIONS: manifest:org.opencontainers.image.created=2026-11-26T10:01:50.098Z
+manifest:org.opencontainers.image.description=GitHub Action to build and push Docker images with Buildx
+manifest:org.opencontainers.image.licenses=Apache-2.0
+manifest:org.opencontainers.image.revision=45f22b1c11cde996551e271bed2de12d5a091009
+manifest:org.opencontainers.image.source=https://github.com/docker/build-push-action
+manifest:org.opencontainers.image.title=build-push-action
+manifest:org.opencontainers.image.url=https://github.com/docker/build-push-action
+manifest:org.opencontainers.image.version=master
+2026-11-26T10:02:03.6772229Z   DOCKER_METADATA_OUTPUT_JSON: {"tags":["localhost:8081/test-docker-action/test-docker-action:master","localhost:8081/test-docker-action/test-docker-action:gh-runid-45797225417"],"tag-names":["master","gh-runid-45797225417"],"labels":{"org.opencontainers.image.created":"2026-11-26T10:01:50.098Z","org.opencontainers.image.description":"GitHub Action to build and push Docker images with Buildx","org.opencontainers.image.licenses":"Apache-2.0","org.opencontainers.image.revision":"45f22b1c11cde996551e271bed2de12d5a091009","org.opencontainers.image.source":"https://github.com/docker/build-push-action","org.opencontainers.image.title":"build-push-action","org.opencontainers.image.url":"https://github.com/docker/build-push-action","org.opencontainers.image.version":"master"},"annotations":["manifest:org.opencontainers.image.created=2026-11-26T10:01:50.098Z","manifest:org.opencontainers.image.description=GitHub Action to build and push Docker images with Buildx","manifest:org.opencontainers.image.licenses=Apache-2.0","manifest:org.opencontainers.image.revision=45f22b1c11cde996551e271bed2de12d5a091009","manifest:org.opencontainers.image.source=https://github.com/docker/build-push-action","manifest:org.opencontainers.image.title=build-push-action","manifest:org.opencontainers.image.url=https://github.com/docker/build-push-action","manifest:org.opencontainers.image.version=master"]}
+2026-11-26T10:02:03.6775289Z   DOCKER_METADATA_OUTPUT_BAKE_FILE_TAGS: /home/runner/work/_temp/docker-actions-toolkit-UwDLj4/docker-metadata-action-bake-tags.json
+2026-11-26T10:02:03.6775873Z   DOCKER_METADATA_OUTPUT_BAKE_FILE_LABELS: /home/runner/work/_temp/docker-actions-toolkit-UwDLj4/docker-metadata-action-bake-labels.json
+2026-11-26T10:02:03.6776417Z   DOCKER_METADATA_OUTPUT_BAKE_FILE_ANNOTATIONS: /home/runner/work/_temp/docker-actions-toolkit-UwDLj4/docker-metadata-action-bake-annotations.json
+2026-11-26T10:02:03.6776940Z   DOCKER_METADATA_OUTPUT_BAKE_FILE: /home/runner/work/_temp/docker-actions-toolkit-UwDLj4/docker-metadata-action-bake.json
+2026-11-26T10:02:03.6777266Z   DOCKERHUB_OIDC_CONNECTIONID: 
+2026-11-26T10:02:03.6777427Z ##[endgroup]
+2026-11-26T10:02:03.8286691Z Logging into localhost:8081...
+2026-11-26T10:02:03.8488617Z ##[error]Error response from daemon: Get "http://localhost:8081/v2/": dial tcp [::1]:8081: connect: connection refused
+2026-11-26T10:02:03.8629397Z Post job cleanup.
+2026-11-26T10:02:04.0209093Z ##[group]Logout from localhost:8081
+2026-11-26T10:02:04.0236258Z [command]/usr/bin/docker logout localhost:8081
+2026-11-26T10:02:04.0528512Z Removing login credentials for localhost:8081
+2026-11-26T10:02:04.0593853Z ##[endgroup]
+2026-11-26T10:02:04.0595372Z ##[group]Post cache
+2026-11-26T10:02:04.0595578Z State not set
+2026-11-26T10:02:04.0597376Z ##[endgroup]
+2026-11-26T10:02:04.0850813Z Post job cleanup.
+2026-11-26T10:02:04.2171361Z ##[group]BuildKit container logs
+2026-11-26T10:02:04.2196583Z [command]/usr/bin/docker logs buildx_buildkit_builder-52a5de9f-5103-4677-88bd-bd1453cf2a2c0
+2026-11-26T10:02:04.2346581Z time="2026-11-26T10:02:03Z" level=info msg="auto snapshotter: using overlayfs"
+2026-11-26T10:02:04.2347110Z time="2026-11-26T10:02:03Z" level=warning msg="using host network as the default"
+2026-11-26T10:02:04.2347894Z time="2026-11-26T10:02:03Z" level=debug msg="could not read \"/var/lib/buildkit/net/proxy\" for cleanup: open /var/lib/buildkit/net/proxy: no such file or directory"
+2026-11-26T10:02:04.2348596Z time="2026-11-26T10:02:03Z" level=warning msg="failed check for fsverity support" error="enable fsverity failed: operation not supported" path=/var/lib/buildkit/runc-overlayfs/content
+2026-11-26T10:02:04.2350152Z time="2026-11-26T10:02:03Z" level=info msg="found worker \"9nr16l3z6pt4fzzhaflgj5ylk\", labels=map[org.mobyproject.buildkit.worker.executor:oci org.mobyproject.buildkit.worker.hostname:runnervm0hi8g org.mobyproject.buildkit.worker.network:host org.mobyproject.buildkit.worker.oci.process-mode:sandbox org.mobyproject.buildkit.worker.selinux.enabled:false org.mobyproject.buildkit.worker.snapshotter:overlayfs], platforms=[linux/amd64 linux/amd64/v2 linux/amd64/v3 linux/amd64/v4 linux/arm64 linux/riscv64 linux/ppc64le linux/s390x linux/386 linux/mips64le linux/mips64 linux/loong64 linux/arm/v7 linux/arm/v6]"
+2026-11-26T10:02:04.2352144Z time="2026-11-26T10:02:03Z" level=warning msg="skipping containerd worker, as \"/run/containerd/containerd.sock\" does not exist"
+2026-11-26T10:02:04.2352557Z time="2026-11-26T10:02:03Z" level=info msg="found 1 workers, default=\"9nr16l3z6pt4fzzhaflgj5ylk\""
+2026-11-26T10:02:04.2352897Z time="2026-11-26T10:02:03Z" level=warning msg="currently, only the default worker can be used."
+2026-11-26T10:02:04.2353235Z time="2026-11-26T10:02:03Z" level=info msg="running server on /run/buildkit/buildkitd.sock"
+2026-11-26T10:02:04.2369049Z ##[endgroup]
+2026-11-26T10:02:04.2369521Z ##[group]Removing builder
+2026-11-26T10:02:04.3191578Z [command]/usr/bin/docker buildx rm builder-52a5de9f-5103-4677-88bd-bd1453cf2a2c
+2026-11-26T10:02:04.4074285Z builder-52a5de9f-5103-4677-88bd-bd1453cf2a2c removed
+2026-11-26T10:02:04.4104296Z ##[endgroup]
+2026-11-26T10:02:04.4104555Z ##[group]Cleaning up certificates
+2026-11-26T10:02:04.4105932Z ##[endgroup]
+2026-11-26T10:02:04.4106148Z ##[group]Post cache
+2026-11-26T10:02:04.4107408Z State not set
+2026-11-26T10:02:04.4107617Z ##[endgroup]
+2026-11-26T10:02:04.4234789Z Post job cleanup.
+2026-11-26T10:02:04.5216295Z ##[group]Post cache
+2026-11-26T10:02:04.5217087Z Caching docker.io--tonistiigi--binfmt-latest-linux-x64 to GitHub Actions cache
+2026-11-26T10:02:04.5340643Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/build-push-action/build-push-action --files-from manifest.txt --use-compress-program zstdmt
+2026-11-26T10:02:04.8093832Z Failed to save: Unable to reserve cache with key docker.io--tonistiigi--binfmt-latest-linux-x64, another job may be creating this cache.
+2026-11-26T10:02:04.8120952Z ##[endgroup]
+2026-11-26T10:02:04.8242317Z Post job cleanup.
+2026-11-26T10:02:04.8837056Z [command]/usr/bin/git version
+2026-11-26T10:02:04.8870591Z git version 2.56.1
+2026-11-26T10:02:04.8894156Z Temporarily overriding HOME='/home/runner/work/_temp/534a067a-2dc3-48ba-bbcd-6c6e5517ea95' before making global git config changes
+2026-11-26T10:02:04.8895445Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-26T10:02:04.8897917Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/build-push-action/build-push-action
+2026-11-26T10:02:04.8928955Z Removing SSH command configuration
+2026-11-26T10:02:04.8933138Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-26T10:02:04.8963525Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-26T10:02:04.9191860Z Removing HTTP extra header
+2026-11-26T10:02:04.9196485Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-26T10:02:04.9227524Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-26T10:02:04.9460946Z Removing includeIf entries pointing to credentials config files
+2026-11-26T10:02:04.9468890Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-26T10:02:04.9499969Z includeif.gitdir:/home/runner/work/build-push-action/build-push-action/.git.path
+2026-11-26T10:02:04.9500832Z includeif.gitdir:/home/runner/work/build-push-action/build-push-action/.git/worktrees/*.path
+2026-11-26T10:02:04.9501458Z includeif.gitdir:/github/workspace/.git.path
+2026-11-26T10:02:04.9501685Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-26T10:02:04.9510133Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/build-push-action/build-push-action/.git.path
+2026-11-26T10:02:04.9535098Z /home/runner/work/_temp/git-credentials-09daba89-ac10-481c-91e3-42ba942b614b.config
+2026-11-26T10:02:04.9543438Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/build-push-action/build-push-action/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-09daba89\-ac10\-481c\-91e3\-42ba942b614b\.config
+2026-11-26T10:02:04.9614988Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/build-push-action/build-push-action/.git/worktrees/*.path
+2026-11-26T10:02:04.9636725Z /home/runner/work/_temp/git-credentials-09daba89-ac10-481c-91e3-42ba942b614b.config
+2026-11-26T10:02:04.9643842Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/build-push-action/build-push-action/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-09daba89\-ac10\-481c\-91e3\-42ba942b614b\.config
+2026-11-26T10:02:04.9673937Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-26T10:02:04.9693898Z /github/runner_temp/git-credentials-09daba89-ac10-481c-91e3-42ba942b614b.config
+2026-11-26T10:02:04.9700090Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-09daba89\-ac10\-481c\-91e3\-42ba942b614b\.config
+2026-11-26T10:02:04.9728617Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-26T10:02:04.9748067Z /github/runner_temp/git-credentials-09daba89-ac10-481c-91e3-42ba942b614b.config
+2026-11-26T10:02:04.9753895Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-09daba89\-ac10\-481c\-91e3\-42ba942b614b\.config
+2026-11-26T10:02:04.9784677Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-26T10:02:05.0011997Z Removing credentials config '/home/runner/work/_temp/git-credentials-09daba89-ac10-481c-91e3-42ba942b614b.config'
+2026-11-26T10:02:05.0138601Z Cleaning up orphan processes

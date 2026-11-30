@@ -1,0 +1,112 @@
+2026-11-30T16:14:44.1949624Z Current runner version: '2.338.2'
+2026-11-30T16:14:44.1974701Z ##[group]Runner Image Provisioner
+2026-11-30T16:14:44.1975755Z Hosted Compute Agent
+2026-11-30T16:14:44.1976411Z Version: 20261111.635
+2026-11-30T16:14:44.1977090Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T16:14:44.1977839Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T16:14:44.1978512Z Worker ID: {e687b3b5-d83e-4bf3-adba-223986b67baf}
+2026-11-30T16:14:44.1979417Z Region: eastus
+2026-11-30T16:14:44.1979973Z Cloud: Azure
+2026-11-30T16:14:44.1980496Z ##[endgroup]
+2026-11-30T16:14:44.1982091Z ##[group]Operating System
+2026-11-30T16:14:44.1982722Z Ubuntu
+2026-11-30T16:14:44.1983352Z 26.04.1
+2026-11-30T16:14:44.1984077Z LTS
+2026-11-30T16:14:44.1984732Z ##[endgroup]
+2026-11-30T16:14:44.1985367Z ##[group]Runner Image
+2026-11-30T16:14:44.1985961Z Image: ubuntu-26.04
+2026-11-30T16:14:44.1986587Z Version: 20261122.9.1
+2026-11-30T16:14:44.1987870Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-30T16:14:44.1989446Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-30T16:14:44.1990382Z ##[endgroup]
+2026-11-30T16:14:44.1991614Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T16:14:44.1993708Z Issues: read
+2026-11-30T16:14:44.1994981Z Metadata: read
+2026-11-30T16:14:44.1995998Z ##[endgroup]
+2026-11-30T16:14:44.1999263Z Secret source: None
+2026-11-30T16:14:44.2000221Z Cache mode: write
+2026-11-30T16:14:44.2000905Z Prepare workflow directory
+2026-11-30T16:14:44.2335199Z Prepare all required actions
+2026-11-30T16:14:44.2382440Z Getting action download info
+2026-11-30T16:14:44.4099189Z Download action repository 'actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3' (SHA:3a2844b7e9c422d3c10d287c895573f7108da1b3)
+2026-11-30T16:14:44.7419190Z Complete job name: validate-milestone
+2026-11-30T16:14:44.8291324Z ##[group]Run actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+2026-11-30T16:14:44.8292423Z with:
+2026-11-30T16:14:44.8303185Z   script: const issueNumber = Number(process.env.BRANCH_STATUS_ISSUE);
+const source = `issue #${issueNumber}`;
+const baseBranch = context.payload.pull_request.base.ref;
+core.info(`Base branch: ${baseBranch}`);
+
+const {data: issue} = await github.rest.issues.get({
+  owner: context.repo.owner,
+  repo: context.repo.repo,
+  issue_number: issueNumber,
+});
+const lines = (issue.body ?? '').split('\n').map(line => line.trimEnd());
+const start = lines.indexOf('```json docker-versions') + 1;
+const end = lines.indexOf('```', start);
+if (start === 0 || end === -1) {
+  core.setFailed(`Could not find a 'json docker-versions' block in ${source}`);
+  return;
+}
+
+// For example: {"master": {"next": "29.10.0", "last": "29.9.1"}}
+let versions;
+try {
+  versions = JSON.parse(lines.slice(start, end).join('\n'));
+} catch (err) {
+  core.setFailed(`Invalid 'json docker-versions' block in ${source}: ${err.message}`);
+  return;
+}
+core.info(`Versions: ${JSON.stringify(versions)}`);
+
+const expected = versions?.[baseBranch]?.next;
+if (!expected) {
+  core.setFailed(`Could not find the next version for branch '${baseBranch}' in ${source}`);
+  return;
+}
+const milestone = process.env.MILESTONE;
+
+if (!milestone) {
+  core.setFailed(`PR must have a milestone set (expected: ${expected})`);
+  return;
+}
+if (milestone !== expected) {
+  const guidance =
+    'This check prevents the PR from being merged accidentally before it is appropriate ' +
+    'for its milestone. If the milestone is intentional, no action is needed.';
+  await core.summary
+    .addHeading('This PR is intentionally blocked from merging for now')
+    .addTable([
+      [
+        {data: 'Milestone', header: true},
+        {data: 'Expected next version', header: true},
+      ],
+      [milestone, expected],
+    ])
+    .addRaw(`The expected version for the '${baseBranch}' branch comes from ${source}.`)
+    .addEOL()
+    .addRaw(guidance)
+    .write();
+  core.setFailed(
+    `This PR cannot be merged yet because milestone '${milestone}' does not match ` +
+    `the next version '${expected}'. ${guidance}`
+  );
+  return;
+}
+core.info(`Milestone: ${milestone} ✓`);
+
+2026-11-30T16:14:44.8317628Z   github-token: ***
+2026-11-30T16:14:44.8318093Z   debug: false
+2026-11-30T16:14:44.8318580Z   user-agent: actions/github-script
+2026-11-30T16:14:44.8319131Z   result-encoding: json
+2026-11-30T16:14:44.8319600Z   retries: 0
+2026-11-30T16:14:44.8320086Z   retry-exempt-status-codes: 400,401,403,404,422
+2026-11-30T16:14:44.8321014Z env:
+2026-11-30T16:14:44.8321435Z   MILESTONE: 
+2026-11-30T16:14:44.8321890Z   BRANCH_STATUS_ISSUE: 50221
+2026-11-30T16:14:44.8322386Z ##[endgroup]
+2026-11-30T16:14:45.0949008Z Base branch: master
+2026-11-30T16:14:45.3553677Z Versions: {"master":{"next":"29.11.0","last":"29.10.0"},"docker-29.x":{"next":"29.10.1","last":"29.10.0"}}
+2026-11-30T16:14:45.3587529Z ##[error]PR must have a milestone set (expected: 29.11.0)
+2026-11-30T16:14:45.4250350Z Cleaning up orphan processes

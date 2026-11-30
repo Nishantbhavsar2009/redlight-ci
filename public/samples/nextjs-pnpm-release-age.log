@@ -1,0 +1,1197 @@
+2026-11-30T17:17:32.4249133Z Current runner version: '2.338.2'
+2026-11-30T17:17:32.4260439Z Runner name: 'ubuntu-latest-16-core-arm-oss-1057649440'
+2026-11-30T17:17:32.4262345Z Runner group name: 'open source'
+2026-11-30T17:17:32.4290207Z ##[group]Runner Image Provisioner
+2026-11-30T17:17:32.4291316Z Hosted Compute Agent
+2026-11-30T17:17:32.4292221Z Version: 20261102.627
+2026-11-30T17:17:32.4293342Z Commit: fa819bd499ef48099f3136a4ab249149dfb250ca
+2026-11-30T17:17:32.4294735Z Build Date: 2026-11-02T16:42:06Z
+2026-11-30T17:17:32.4295808Z ##[endgroup]
+2026-11-30T17:17:32.4298096Z ##[group]Operating System
+2026-11-30T17:17:32.4299199Z Ubuntu
+2026-11-30T17:17:32.4300110Z 26.04.1
+2026-11-30T17:17:32.4300966Z LTS
+2026-11-30T17:17:32.4301821Z ##[endgroup]
+2026-11-30T17:17:32.4302691Z ##[group]Runner Image
+2026-11-30T17:17:32.4304070Z Image: ubuntu-26.04-arm
+2026-11-30T17:17:32.4305160Z Version: 20261122.195.1
+2026-11-30T17:17:32.4307140Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26-arm64/20261122.195/images/ubuntu/Ubuntu2604-Arm64-Readme.md
+2026-11-30T17:17:32.4309678Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26-arm64%2F20261122.195
+2026-11-30T17:17:32.4311192Z ##[endgroup]
+2026-11-30T17:17:32.4312965Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T17:17:32.4316379Z Contents: read
+2026-11-30T17:17:32.4317397Z Metadata: read
+2026-11-30T17:17:32.4318236Z ##[endgroup]
+2026-11-30T17:17:32.4321669Z Secret source: None
+2026-11-30T17:17:32.4323360Z Cache mode: write
+2026-11-30T17:17:32.4324920Z Prepare workflow directory
+2026-11-30T17:17:32.5100472Z Prepare all required actions
+2026-11-30T17:17:32.5168940Z Getting action download info
+2026-11-30T17:17:32.7597488Z Download action repository 'actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd' (SHA:de0fac2e4500dabe0009e67214ff5f5447ce83dd)
+2026-11-30T17:17:32.8658651Z Download action repository 'vercel/setup-turborepo-remote-cache-action@135046f5efcadb17337d9b29b8d5b4035ae64b10' (SHA:135046f5efcadb17337d9b29b8d5b4035ae64b10)
+2026-11-30T17:17:32.9916389Z Download action repository 'actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e' (SHA:b7ad1dad31e06c5925ef5d2fc7ad053ef454303e)
+2026-11-30T17:17:33.1869800Z Download action repository 'actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c' (SHA:3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c)
+2026-11-30T17:17:33.3764566Z Download action repository 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a' (SHA:043fb46d1a93c77aae656e7c1c64a875d1fc6a0a)
+2026-11-30T17:17:33.4391064Z Download action repository 'actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae' (SHA:27d5ce7f107fe9357f9df03efb73ab90386fccae)
+2026-11-30T17:17:33.5209661Z Download action repository 'actions/github-script@d746ffe35508b1917358783b479e04febd2b8f71' (SHA:d746ffe35508b1917358783b479e04febd2b8f71)
+2026-11-30T17:17:33.9432864Z Uses: vercel/next.js/.github/workflows/build_reusable.yml@refs/pull/102598/merge (f24182167e521121837d9d4f2a8d35f33abfd4fc)
+2026-11-30T17:17:33.9439628Z ##[group] Inputs
+2026-11-30T17:17:33.9440472Z   afterBuild: 
+2026-11-30T17:17:33.9441189Z   skipInstallBuild: 
+2026-11-30T17:17:33.9441927Z   skipBuild: 
+2026-11-30T17:17:33.9442627Z   skipNativeBuild: yes
+2026-11-30T17:17:33.9443392Z   skipNativeInstall: yes
+2026-11-30T17:17:33.9444370Z   uploadAnalyzerArtifacts: 
+2026-11-30T17:17:33.9445166Z   nodeVersion: 
+2026-11-30T17:17:33.9445872Z   needsRust: 
+2026-11-30T17:17:33.9446606Z   needsNextest: 
+2026-11-30T17:17:33.9447306Z   needsGo: 
+2026-11-30T17:17:33.9448010Z   needsRustJsInstall: 
+2026-11-30T17:17:33.9448836Z   rustBuildProfile: release-with-assertions
+2026-11-30T17:17:33.9449773Z   uploadSwcArtifact: 
+2026-11-30T17:17:33.9450558Z   rustCacheKey: 
+2026-11-30T17:17:33.9451284Z   stepName: build-next
+2026-11-30T17:17:33.9453034Z   timeout_minutes: 30
+2026-11-30T17:17:33.9454128Z   runs_on_labels: ["ubuntu-latest-16-core-arm-oss"]
+2026-11-30T17:17:33.9455138Z   stagingProxyRegion: none
+2026-11-30T17:17:33.9455958Z   testTimingsArtifact: 
+2026-11-30T17:17:33.9457306Z   testReportsArtifactPrefix: 
+2026-11-30T17:17:33.9459098Z   uploadNativeArtifact: false
+2026-11-30T17:17:33.9459972Z   browser: chromium
+2026-11-30T17:17:33.9460703Z   needsPlaywright: no
+2026-11-30T17:17:33.9461470Z ##[endgroup]
+2026-11-30T17:17:33.9462234Z Complete job name: build-next / build
+2026-11-30T17:17:34.1129062Z ##[group]Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+2026-11-30T17:17:34.1131317Z with:
+2026-11-30T17:17:34.1132016Z   fetch-depth: 25
+2026-11-30T17:17:34.1132762Z   persist-credentials: false
+2026-11-30T17:17:34.1133594Z   repository: vercel/next.js
+2026-11-30T17:17:34.1139412Z   token: ***
+2026-11-30T17:17:34.1140276Z   ssh-strict: true
+2026-11-30T17:17:34.1140985Z   ssh-user: git
+2026-11-30T17:17:34.1141664Z   clean: true
+2026-11-30T17:17:34.1142370Z   sparse-checkout-cone-mode: true
+2026-11-30T17:17:34.1143207Z   fetch-tags: false
+2026-11-30T17:17:34.1144065Z   show-progress: true
+2026-11-30T17:17:34.1144797Z   lfs: false
+2026-11-30T17:17:34.1145474Z   submodules: false
+2026-11-30T17:17:34.1146257Z   set-safe-directory: true
+2026-11-30T17:17:34.1147988Z env:
+2026-11-30T17:17:34.1148692Z   CARGO_BUILD_WARNINGS: deny
+2026-11-30T17:17:34.1149528Z   NAPI_CLI_VERSION: 3.4.1
+2026-11-30T17:17:34.1150296Z   TURBO_VERSION: 2.11.10
+2026-11-30T17:17:34.1151456Z   TURBO_ARGS: -v --env-mode loose --remote-cache-timeout 300 --log-order stream
+2026-11-30T17:17:34.1152630Z   NODE_LTS_VERSION: 20.9.0
+2026-11-30T17:17:34.1153396Z   TEST_CONCURRENCY: 8
+2026-11-30T17:17:34.1154370Z   TURBO_TASKS_AVAILABLE_PARALLELISM: 4
+2026-11-30T17:17:34.1155236Z   RUST_BACKTRACE: 0
+2026-11-30T17:17:34.1155946Z   TURBO_TEAM: 
+2026-11-30T17:17:34.1156666Z   TURBO_CACHE: local:rw,remote:rw
+2026-11-30T17:17:34.1157503Z   NEXT_TELEMETRY_DISABLED: 1
+2026-11-30T17:17:34.1158334Z   NEXT_SKIP_NATIVE_POSTINSTALL: 1
+2026-11-30T17:17:34.1159181Z   DATADOG_API_KEY: 
+2026-11-30T17:17:34.1160073Z   NEXT_JUNIT_TEST_REPORT: true
+2026-11-30T17:17:34.1160856Z   DD_ENV: ci
+2026-11-30T17:17:34.1161553Z   KV_REST_API_URL: 
+2026-11-30T17:17:34.1162305Z   KV_REST_API_TOKEN: 
+2026-11-30T17:17:34.1163026Z   NEXT_TEST_JOB: 1
+2026-11-30T17:17:34.1163969Z   NEXT_TEST_PASSED_FILE: .next-test-passed.txt
+2026-11-30T17:17:34.1164910Z   VERCEL_TEST_TOKEN: 
+2026-11-30T17:17:34.1165682Z   VERCEL_TEST_TEAM: vtest314-next-e2e-tests
+2026-11-30T17:17:34.1166588Z   VERCEL_ADAPTER_TEST_TOKEN: 
+2026-11-30T17:17:34.1167543Z   VERCEL_ADAPTER_TEST_TEAM: vtest314-next-adapter-e2e-tests
+2026-11-30T17:17:34.1168574Z   VERCEL_TURBOPACK_TEST_TOKEN: 
+2026-11-30T17:17:34.1169546Z   VERCEL_TURBOPACK_TEST_TEAM: vtest314-next-turbo-e2e-tests
+2026-11-30T17:17:34.1170578Z   PREVIEW_BUILDS_ACCESS: 
+2026-11-30T17:17:34.1171398Z   NEXT_TEST_PREVIEW_BUILDS_BASE_URL: 
+2026-11-30T17:17:34.1172266Z   NEXT_TEST_PREFER_OFFLINE: 1
+2026-11-30T17:17:34.1173161Z   NEXT_CI_RUNNER: ["ubuntu-latest-16-core-arm-oss"]
+2026-11-30T17:17:34.1174289Z   NEXT_TEST_STAGING_PROXY_REGION: 
+2026-11-30T17:17:34.1175175Z   NEXT_TURBOPACK_IO_CONCURRENCY: 64
+2026-11-30T17:17:34.1176110Z   BASELINE_BROWSER_MAPPING_IGNORE_OLD_DATA: 1
+2026-11-30T17:17:34.1177101Z ##[endgroup]
+2026-11-30T17:17:34.2332745Z Syncing repository: vercel/next.js
+2026-11-30T17:17:34.2335679Z ##[group]Getting Git version info
+2026-11-30T17:17:34.2336828Z Working directory is '/home/runner/work/next.js/next.js'
+2026-11-30T17:17:34.2338637Z [command]/usr/bin/git version
+2026-11-30T17:17:34.2339491Z git version 2.56.1
+2026-11-30T17:17:34.2342252Z ##[endgroup]
+2026-11-30T17:17:34.2349151Z Temporarily overriding HOME='/home/runner/work/_temp/08d3154c-0f5d-4f45-a4c9-4c43cb282785' before making global git config changes
+2026-11-30T17:17:34.2351202Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T17:17:34.2352950Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/next.js/next.js
+2026-11-30T17:17:34.2392446Z Deleting the contents of '/home/runner/work/next.js/next.js'
+2026-11-30T17:17:34.2396406Z ##[group]Initializing the repository
+2026-11-30T17:17:34.2401838Z [command]/usr/bin/git init /home/runner/work/next.js/next.js
+2026-11-30T17:17:34.2494002Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T17:17:34.2495556Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T17:17:34.2497606Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T17:17:34.2498884Z hint: call:
+2026-11-30T17:17:34.2499558Z hint:
+2026-11-30T17:17:34.2500425Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T17:17:34.2501380Z hint:
+2026-11-30T17:17:34.2502341Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T17:17:34.2503965Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T17:17:34.2505148Z hint:
+2026-11-30T17:17:34.2505856Z hint: 	git branch -m <name>
+2026-11-30T17:17:34.2506626Z hint:
+2026-11-30T17:17:34.2507618Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T17:17:34.2509257Z Initialized empty Git repository in /home/runner/work/next.js/next.js/.git/
+2026-11-30T17:17:34.2512675Z [command]/usr/bin/git remote add origin https://github.com/vercel/next.js
+2026-11-30T17:17:34.2551268Z ##[endgroup]
+2026-11-30T17:17:34.2552581Z ##[group]Disabling automatic garbage collection
+2026-11-30T17:17:34.2555594Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T17:17:34.2586963Z ##[endgroup]
+2026-11-30T17:17:34.2588145Z ##[group]Setting up auth
+2026-11-30T17:17:34.2589011Z Removing SSH command configuration
+2026-11-30T17:17:34.2595754Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T17:17:34.2628963Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T17:17:34.3021441Z Removing HTTP extra header
+2026-11-30T17:17:34.3028524Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T17:17:34.3064940Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T17:17:34.3356145Z Removing includeIf entries pointing to credentials config files
+2026-11-30T17:17:34.3363909Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T17:17:34.3400136Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T17:17:34.3696652Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-074a5bcf-061c-4d20-91ee-1b0ec8944101.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T17:17:34.3739009Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/next.js/next.js/.git.path /home/runner/work/_temp/git-credentials-074a5bcf-061c-4d20-91ee-1b0ec8944101.config
+2026-11-30T17:17:34.3773384Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/next.js/next.js/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-074a5bcf-061c-4d20-91ee-1b0ec8944101.config
+2026-11-30T17:17:34.3815969Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-074a5bcf-061c-4d20-91ee-1b0ec8944101.config
+2026-11-30T17:17:34.3849700Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-074a5bcf-061c-4d20-91ee-1b0ec8944101.config
+2026-11-30T17:17:34.3881986Z ##[endgroup]
+2026-11-30T17:17:34.3883239Z ##[group]Fetching the repository
+2026-11-30T17:17:34.3891737Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=25 origin +f24182167e521121837d9d4f2a8d35f33abfd4fc:refs/remotes/pull/102598/merge
+2026-11-30T17:17:39.4815744Z From https://github.com/vercel/next.js
+2026-11-30T17:17:39.4818794Z  * [new ref]           f24182167e521121837d9d4f2a8d35f33abfd4fc -> pull/102598/merge
+2026-11-30T17:17:39.4823438Z ##[endgroup]
+2026-11-30T17:17:39.4825373Z ##[group]Determining the checkout info
+2026-11-30T17:17:39.4827799Z ##[endgroup]
+2026-11-30T17:17:39.4829681Z [command]/usr/bin/git sparse-checkout disable
+2026-11-30T17:17:39.4886205Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-30T17:17:39.4918542Z ##[group]Checking out the ref
+2026-11-30T17:17:39.4922606Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/102598/merge
+2026-11-30T17:17:40.5494041Z Updating files:  51% (18405/35545)
+2026-11-30T17:17:40.5638292Z Updating files:  52% (18484/35545)
+2026-11-30T17:17:40.5771496Z Updating files:  53% (18839/35545)
+2026-11-30T17:17:40.5932848Z Updating files:  54% (19195/35545)
+2026-11-30T17:17:40.6096850Z Updating files:  55% (19550/35545)
+2026-11-30T17:17:40.6579943Z Updating files:  56% (19906/35545)
+2026-11-30T17:17:40.6755719Z Updating files:  57% (20261/35545)
+2026-11-30T17:17:40.6912856Z Updating files:  58% (20617/35545)
+2026-11-30T17:17:40.7060364Z Updating files:  59% (20972/35545)
+2026-11-30T17:17:40.7239364Z Updating files:  60% (21327/35545)
+2026-11-30T17:17:40.7422671Z Updating files:  61% (21683/35545)
+2026-11-30T17:17:40.7572677Z Updating files:  62% (22038/35545)
+2026-11-30T17:17:40.7729704Z Updating files:  63% (22394/35545)
+2026-11-30T17:17:40.7879329Z Updating files:  64% (22749/35545)
+2026-11-30T17:17:40.8028006Z Updating files:  65% (23105/35545)
+2026-11-30T17:17:40.8190382Z Updating files:  66% (23460/35545)
+2026-11-30T17:17:40.8393896Z Updating files:  67% (23816/35545)
+2026-11-30T17:17:40.8555206Z Updating files:  68% (24171/35545)
+2026-11-30T17:17:40.8715083Z Updating files:  69% (24527/35545)
+2026-11-30T17:17:40.8874152Z Updating files:  70% (24882/35545)
+2026-11-30T17:17:40.9037960Z Updating files:  71% (25237/35545)
+2026-11-30T17:17:40.9193956Z Updating files:  72% (25593/35545)
+2026-11-30T17:17:40.9360644Z Updating files:  73% (25948/35545)
+2026-11-30T17:17:40.9526933Z Updating files:  74% (26304/35545)
+2026-11-30T17:17:41.0440294Z Updating files:  75% (26659/35545)
+2026-11-30T17:17:41.0596355Z Updating files:  76% (27015/35545)
+2026-11-30T17:17:41.0761822Z Updating files:  77% (27370/35545)
+2026-11-30T17:17:41.0918989Z Updating files:  78% (27726/35545)
+2026-11-30T17:17:41.1063270Z Updating files:  79% (28081/35545)
+2026-11-30T17:17:41.1219373Z Updating files:  80% (28436/35545)
+2026-11-30T17:17:41.1368680Z Updating files:  81% (28792/35545)
+2026-11-30T17:17:41.1520908Z Updating files:  82% (29147/35545)
+2026-11-30T17:17:41.1749880Z Updating files:  83% (29503/35545)
+2026-11-30T17:17:41.2000226Z Updating files:  84% (29858/35545)
+2026-11-30T17:17:41.2213158Z Updating files:  85% (30214/35545)
+2026-11-30T17:17:41.2471529Z Updating files:  86% (30569/35545)
+2026-11-30T17:17:41.2703017Z Updating files:  87% (30925/35545)
+2026-11-30T17:17:41.2880904Z Updating files:  88% (31280/35545)
+2026-11-30T17:17:41.3069387Z Updating files:  89% (31636/35545)
+2026-11-30T17:17:41.3209890Z Updating files:  90% (31991/35545)
+2026-11-30T17:17:41.3354863Z Updating files:  91% (32346/35545)
+2026-11-30T17:17:41.3495849Z Updating files:  92% (32702/35545)
+2026-11-30T17:17:41.3636374Z Updating files:  93% (33057/35545)
+2026-11-30T17:17:41.3758368Z Updating files:  94% (33413/35545)
+2026-11-30T17:17:41.3881015Z Updating files:  95% (33768/35545)
+2026-11-30T17:17:41.4082180Z Updating files:  96% (34124/35545)
+2026-11-30T17:17:41.4220281Z Updating files:  97% (34479/35545)
+2026-11-30T17:17:41.4342964Z Updating files:  98% (34835/35545)
+2026-11-30T17:17:41.4484470Z Updating files:  99% (35190/35545)
+2026-11-30T17:17:41.4484901Z Updating files: 100% (35545/35545)
+2026-11-30T17:17:41.4485299Z Updating files: 100% (35545/35545), done.
+2026-11-30T17:17:41.5200145Z Note: switching to 'refs/remotes/pull/102598/merge'.
+2026-11-30T17:17:41.5200515Z 
+2026-11-30T17:17:41.5200806Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-30T17:17:41.5202194Z changes and commit them, and you can discard any commits you make in this
+2026-11-30T17:17:41.5202877Z state without impacting any branches by switching back to a branch.
+2026-11-30T17:17:41.5203284Z 
+2026-11-30T17:17:41.5204051Z If you want to create a new branch to retain commits you create, you may
+2026-11-30T17:17:41.5204770Z do so (now or later) by using -c with the switch command. Example:
+2026-11-30T17:17:41.5205193Z 
+2026-11-30T17:17:41.5205346Z   git switch -c <new-branch-name>
+2026-11-30T17:17:41.5205597Z 
+2026-11-30T17:17:41.5205740Z Or undo this operation with:
+2026-11-30T17:17:41.5205967Z 
+2026-11-30T17:17:41.5206096Z   git switch -
+2026-11-30T17:17:41.5206270Z 
+2026-11-30T17:17:41.5206573Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-30T17:17:41.5207137Z 
+2026-11-30T17:17:41.5207676Z HEAD is now at f2418216 Merge 20512461888ffaf48522b7f41c1759cf308cc9d9 into 805b7535093276f4cad41cc7fceddf3d08d45821
+2026-11-30T17:17:41.5221461Z ##[endgroup]
+2026-11-30T17:17:41.5273095Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T17:17:41.5302502Z f24182167e521121837d9d4f2a8d35f33abfd4fc
+2026-11-30T17:17:41.5313884Z ##[group]Removing auth
+2026-11-30T17:17:41.5314283Z Removing SSH command configuration
+2026-11-30T17:17:41.5320911Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T17:17:41.5360037Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T17:17:41.5712832Z Removing HTTP extra header
+2026-11-30T17:17:41.5717952Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T17:17:41.5755548Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T17:17:41.6097629Z Removing includeIf entries pointing to credentials config files
+2026-11-30T17:17:41.6102614Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T17:17:41.6129918Z includeif.gitdir:/home/runner/work/next.js/next.js/.git.path
+2026-11-30T17:17:41.6130586Z includeif.gitdir:/home/runner/work/next.js/next.js/.git/worktrees/*.path
+2026-11-30T17:17:41.6131179Z includeif.gitdir:/github/workspace/.git.path
+2026-11-30T17:17:41.6131686Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-30T17:17:41.6141978Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/next.js/next.js/.git.path
+2026-11-30T17:17:41.6169196Z /home/runner/work/_temp/git-credentials-074a5bcf-061c-4d20-91ee-1b0ec8944101.config
+2026-11-30T17:17:41.6181663Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/next.js/next.js/.git.path /home/runner/work/_temp/git-credentials-074a5bcf-061c-4d20-91ee-1b0ec8944101.config
+2026-11-30T17:17:41.6223837Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/next.js/next.js/.git/worktrees/*.path
+2026-11-30T17:17:41.6250974Z /home/runner/work/_temp/git-credentials-074a5bcf-061c-4d20-91ee-1b0ec8944101.config
+2026-11-30T17:17:41.6263061Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/next.js/next.js/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-074a5bcf-061c-4d20-91ee-1b0ec8944101.config
+2026-11-30T17:17:41.6311077Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-30T17:17:41.6337538Z /github/runner_temp/git-credentials-074a5bcf-061c-4d20-91ee-1b0ec8944101.config
+2026-11-30T17:17:41.6346977Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-074a5bcf-061c-4d20-91ee-1b0ec8944101.config
+2026-11-30T17:17:41.6386702Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-30T17:17:41.6412063Z /github/runner_temp/git-credentials-074a5bcf-061c-4d20-91ee-1b0ec8944101.config
+2026-11-30T17:17:41.6422261Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-074a5bcf-061c-4d20-91ee-1b0ec8944101.config
+2026-11-30T17:17:41.6462324Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T17:17:41.6802687Z Removing credentials config '/home/runner/work/_temp/git-credentials-074a5bcf-061c-4d20-91ee-1b0ec8944101.config'
+2026-11-30T17:17:41.6814814Z ##[endgroup]
+2026-11-30T17:17:41.7137218Z ##[group]Run FNM_VERSION=v1.39.0
+2026-11-30T17:17:41.7137762Z ^[[36;1mFNM_VERSION=v1.39.0^[[0m
+2026-11-30T17:17:41.7138264Z ^[[36;1mFNM_BIN_DIR="$HOME/.local/share/fnm/bin"^[[0m
+2026-11-30T17:17:41.7138693Z ^[[36;1m^[[0m
+2026-11-30T17:17:41.7138972Z ^[[36;1mcase "$RUNNER_OS" in^[[0m
+2026-11-30T17:17:41.7139334Z ^[[36;1m  Linux)^[[0m
+2026-11-30T17:17:41.7139799Z ^[[36;1m    # The asset names and sha256 are available on the GH releases page^[[0m
+2026-11-30T17:17:41.7140474Z ^[[36;1m    # https://github.com/Schniz/fnm/releases^[[0m
+2026-11-30T17:17:41.7140929Z ^[[36;1m    ARCH="$(uname -m)"^[[0m
+2026-11-30T17:17:41.7141289Z ^[[36;1m    case "$ARCH" in^[[0m
+2026-11-30T17:17:41.7141628Z ^[[36;1m      aarch64)^[[0m
+2026-11-30T17:17:41.7141972Z ^[[36;1m        FNM_ASSET=fnm-arm64.zip^[[0m
+2026-11-30T17:17:41.7142596Z ^[[36;1m        FNM_SHA256=4eaff58b2c5bf30d0934027572dd0b5bbb60d2a1af309230b53662d4b1d45599^[[0m
+2026-11-30T17:17:41.7143223Z ^[[36;1m        ;;^[[0m
+2026-11-30T17:17:41.7143584Z ^[[36;1m      x86_64)^[[0m
+2026-11-30T17:17:41.7144110Z ^[[36;1m        FNM_ASSET=fnm-linux.zip^[[0m
+2026-11-30T17:17:41.7144729Z ^[[36;1m        FNM_SHA256=7807664f39d39fc518da1c35ba0181e4b3267603c4b1dedeb4b5fc6ae440a224^[[0m
+2026-11-30T17:17:41.7145342Z ^[[36;1m        ;;^[[0m
+2026-11-30T17:17:41.7145630Z ^[[36;1m      *)^[[0m
+2026-11-30T17:17:41.7146012Z ^[[36;1m        echo "::error::Unsupported architecture: $ARCH"^[[0m
+2026-11-30T17:17:41.7146479Z ^[[36;1m        exit 1^[[0m
+2026-11-30T17:17:41.7146790Z ^[[36;1m        ;;^[[0m
+2026-11-30T17:17:41.7147080Z ^[[36;1m    esac^[[0m
+2026-11-30T17:17:41.7147369Z ^[[36;1m    FNM_EXE=fnm^[[0m
+2026-11-30T17:17:41.7147677Z ^[[36;1m    ;;^[[0m
+2026-11-30T17:17:41.7147954Z ^[[36;1m  Windows)^[[0m
+2026-11-30T17:17:41.7148277Z ^[[36;1m    FNM_ASSET=fnm-windows.zip^[[0m
+2026-11-30T17:17:41.7148903Z ^[[36;1m    FNM_SHA256=8183bed4348cb78fdfd8abb3d1247fbeab7b2082f941363929c61e747c001e10^[[0m
+2026-11-30T17:17:41.7149532Z ^[[36;1m    FNM_EXE=fnm.exe^[[0m
+2026-11-30T17:17:41.7149862Z ^[[36;1m    ;;^[[0m
+2026-11-30T17:17:41.7150150Z ^[[36;1m  *)^[[0m
+2026-11-30T17:17:41.7150527Z ^[[36;1m    echo "::error::Unsupported RUNNER_OS: $RUNNER_OS"^[[0m
+2026-11-30T17:17:41.7150992Z ^[[36;1m    exit 1^[[0m
+2026-11-30T17:17:41.7151289Z ^[[36;1m    ;;^[[0m
+2026-11-30T17:17:41.7151570Z ^[[36;1mesac^[[0m
+2026-11-30T17:17:41.7151886Z ^[[36;1mFNM_BIN="$FNM_BIN_DIR/$FNM_EXE"^[[0m
+2026-11-30T17:17:41.7152286Z ^[[36;1m^[[0m
+2026-11-30T17:17:41.7152586Z ^[[36;1mmkdir -p "$FNM_BIN_DIR"^[[0m
+2026-11-30T17:17:41.7153018Z ^[[36;1mcurl -L --fail --retry 3 -o /tmp/fnm.zip \^[[0m
+2026-11-30T17:17:41.7153914Z ^[[36;1m  "https://github.com/Schniz/fnm/releases/download/$FNM_VERSION/$FNM_ASSET"^[[0m
+2026-11-30T17:17:41.7154661Z ^[[36;1mecho "$FNM_SHA256  /tmp/fnm.zip" | sha256sum --check --status^[[0m
+2026-11-30T17:17:41.7155273Z ^[[36;1munzip /tmp/fnm.zip "$FNM_EXE" -d "$FNM_BIN_DIR"^[[0m
+2026-11-30T17:17:41.7155732Z ^[[36;1mrm /tmp/fnm.zip^[[0m
+2026-11-30T17:17:41.7156185Z ^[[36;1mchmod +x "$FNM_BIN"^[[0m
+2026-11-30T17:17:41.7156516Z ^[[36;1m^[[0m
+2026-11-30T17:17:41.7156835Z ^[[36;1mecho "$FNM_BIN_DIR" >> $GITHUB_PATH^[[0m
+2026-11-30T17:17:41.7157306Z ^[[36;1m"$FNM_BIN" env --corepack-enabled --json | \^[[0m
+2026-11-30T17:17:41.7157891Z ^[[36;1m  jq -r 'to_entries|map("\(.key)=\(.value|tostring|@sh)")|.[]' | \^[[0m
+2026-11-30T17:17:41.7158457Z ^[[36;1m  xargs -I {} echo "{}" >> $GITHUB_ENV^[[0m
+2026-11-30T17:17:41.7217864Z shell: /usr/bin/bash -leuo pipefail {0}
+2026-11-30T17:17:41.7218283Z env:
+2026-11-30T17:17:41.7218568Z   CARGO_BUILD_WARNINGS: deny
+2026-11-30T17:17:41.7218915Z   NAPI_CLI_VERSION: 3.4.1
+2026-11-30T17:17:41.7219334Z   TURBO_VERSION: 2.11.10
+2026-11-30T17:17:41.7219899Z   TURBO_ARGS: -v --env-mode loose --remote-cache-timeout 300 --log-order stream
+2026-11-30T17:17:41.7220486Z   NODE_LTS_VERSION: 20.9.0
+2026-11-30T17:17:41.7220818Z   TEST_CONCURRENCY: 8
+2026-11-30T17:17:41.7221152Z   TURBO_TASKS_AVAILABLE_PARALLELISM: 4
+2026-11-30T17:17:41.7221531Z   RUST_BACKTRACE: 0
+2026-11-30T17:17:41.7221819Z   TURBO_TEAM: 
+2026-11-30T17:17:41.7222120Z   TURBO_CACHE: local:rw,remote:rw
+2026-11-30T17:17:41.7222890Z   NEXT_TELEMETRY_DISABLED: 1
+2026-11-30T17:17:41.7223432Z   NEXT_SKIP_NATIVE_POSTINSTALL: 1
+2026-11-30T17:17:41.7224070Z   DATADOG_API_KEY: 
+2026-11-30T17:17:41.7224392Z   NEXT_JUNIT_TEST_REPORT: true
+2026-11-30T17:17:41.7224740Z   DD_ENV: ci
+2026-11-30T17:17:41.7225037Z   KV_REST_API_URL: 
+2026-11-30T17:17:41.7225364Z   KV_REST_API_TOKEN: 
+2026-11-30T17:17:41.7225679Z   NEXT_TEST_JOB: 1
+2026-11-30T17:17:41.7226037Z   NEXT_TEST_PASSED_FILE: .next-test-passed.txt
+2026-11-30T17:17:41.7226493Z   VERCEL_TEST_TOKEN: 
+2026-11-30T17:17:41.7226844Z   VERCEL_TEST_TEAM: vtest314-next-e2e-tests
+2026-11-30T17:17:41.7227287Z   VERCEL_ADAPTER_TEST_TOKEN: 
+2026-11-30T17:17:41.7227764Z   VERCEL_ADAPTER_TEST_TEAM: vtest314-next-adapter-e2e-tests
+2026-11-30T17:17:41.7228295Z   VERCEL_TURBOPACK_TEST_TOKEN: 
+2026-11-30T17:17:41.7228773Z   VERCEL_TURBOPACK_TEST_TEAM: vtest314-next-turbo-e2e-tests
+2026-11-30T17:17:41.7229298Z   PREVIEW_BUILDS_ACCESS: 
+2026-11-30T17:17:41.7229690Z   NEXT_TEST_PREVIEW_BUILDS_BASE_URL: 
+2026-11-30T17:17:41.7230118Z   NEXT_TEST_PREFER_OFFLINE: 1
+2026-11-30T17:17:41.7230559Z   NEXT_CI_RUNNER: ["ubuntu-latest-16-core-arm-oss"]
+2026-11-30T17:17:41.7231051Z   NEXT_TEST_STAGING_PROXY_REGION: 
+2026-11-30T17:17:41.7231460Z   NEXT_TURBOPACK_IO_CONCURRENCY: 64
+2026-11-30T17:17:41.7231909Z   BASELINE_BROWSER_MAPPING_IGNORE_OLD_DATA: 1
+2026-11-30T17:17:41.7232515Z ##[endgroup]
+2026-11-30T17:17:41.7430352Z /etc/profile.d/apps-bin-path.sh: line 10: XDG_DATA_DIRS: unbound variable
+2026-11-30T17:17:41.7547079Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-11-30T17:17:41.7547986Z                                  Dload  Upload  Total   Spent   Left   Speed
+2026-11-30T17:17:41.7548349Z 
+2026-11-30T17:17:41.7805613Z   0      0   0      0   0      0      0      0                              0
+2026-11-30T17:17:41.7806666Z   0      0   0      0   0      0      0      0                              0
+2026-11-30T17:17:41.7807349Z   0      0   0      0   0      0      0      0                              0
+2026-11-30T17:17:41.7807697Z 
+2026-11-30T17:17:41.8633514Z   0      0   0      0   0      0      0      0                              0
+2026-11-30T17:17:41.8634784Z 100  3.51M 100  3.51M   0      0 32.30M      0                              0
+2026-11-30T17:17:41.8635968Z 100  3.51M 100  3.51M   0      0 32.29M      0                              0
+2026-11-30T17:17:41.8636568Z 100  3.51M 100  3.51M   0      0 32.28M      0                              0
+2026-11-30T17:17:41.8751904Z Archive:  /tmp/fnm.zip
+2026-11-30T17:17:41.9385501Z   inflating: /home/runner/.local/share/fnm/bin/fnm  
+2026-11-30T17:17:41.9790985Z ##[group]Run fnm use --install-if-missing "$NODE_VERSION"
+2026-11-30T17:17:41.9823520Z ^[[36;1mfnm use --install-if-missing "$NODE_VERSION"^[[0m
+2026-11-30T17:17:41.9824115Z ^[[36;1mfnm default "$NODE_VERSION"^[[0m
+2026-11-30T17:17:41.9824492Z ^[[36;1meval "$(fnm env)"^[[0m
+2026-11-30T17:17:41.9824905Z ^[[36;1mecho "$(dirname "$(which node)")" >> "$GITHUB_PATH"^[[0m
+2026-11-30T17:17:41.9873828Z shell: /usr/bin/bash -leuo pipefail {0}
+2026-11-30T17:17:41.9874253Z env:
+2026-11-30T17:17:41.9874523Z   CARGO_BUILD_WARNINGS: deny
+2026-11-30T17:17:41.9874868Z   NAPI_CLI_VERSION: 3.4.1
+2026-11-30T17:17:41.9875196Z   TURBO_VERSION: 2.11.10
+2026-11-30T17:17:41.9876040Z   TURBO_ARGS: -v --env-mode loose --remote-cache-timeout 300 --log-order stream
+2026-11-30T17:17:41.9876612Z   NODE_LTS_VERSION: 20.9.0
+2026-11-30T17:17:41.9876933Z   TEST_CONCURRENCY: 8
+2026-11-30T17:17:41.9877260Z   TURBO_TASKS_AVAILABLE_PARALLELISM: 4
+2026-11-30T17:17:41.9877633Z   RUST_BACKTRACE: 0
+2026-11-30T17:17:41.9877964Z   TURBO_TEAM: 
+2026-11-30T17:17:41.9878262Z   TURBO_CACHE: local:rw,remote:rw
+2026-11-30T17:17:41.9878630Z   NEXT_TELEMETRY_DISABLED: 1
+2026-11-30T17:17:41.9878983Z   NEXT_SKIP_NATIVE_POSTINSTALL: 1
+2026-11-30T17:17:41.9879341Z   DATADOG_API_KEY: 
+2026-11-30T17:17:41.9879653Z   NEXT_JUNIT_TEST_REPORT: true
+2026-11-30T17:17:41.9879986Z   DD_ENV: ci
+2026-11-30T17:17:41.9880255Z   KV_REST_API_URL: 
+2026-11-30T17:17:41.9880549Z   KV_REST_API_TOKEN: 
+2026-11-30T17:17:41.9880858Z   NEXT_TEST_JOB: 1
+2026-11-30T17:17:41.9881203Z   NEXT_TEST_PASSED_FILE: .next-test-passed.txt
+2026-11-30T17:17:41.9881614Z   VERCEL_TEST_TOKEN: 
+2026-11-30T17:17:41.9881945Z   VERCEL_TEST_TEAM: vtest314-next-e2e-tests
+2026-11-30T17:17:41.9882354Z   VERCEL_ADAPTER_TEST_TOKEN: 
+2026-11-30T17:17:41.9882791Z   VERCEL_ADAPTER_TEST_TEAM: vtest314-next-adapter-e2e-tests
+2026-11-30T17:17:41.9883273Z   VERCEL_TURBOPACK_TEST_TOKEN: 
+2026-11-30T17:17:41.9883824Z   VERCEL_TURBOPACK_TEST_TEAM: vtest314-next-turbo-e2e-tests
+2026-11-30T17:17:41.9884315Z   PREVIEW_BUILDS_ACCESS: 
+2026-11-30T17:17:41.9884662Z   NEXT_TEST_PREVIEW_BUILDS_BASE_URL: 
+2026-11-30T17:17:41.9885045Z   NEXT_TEST_PREFER_OFFLINE: 1
+2026-11-30T17:17:41.9885449Z   NEXT_CI_RUNNER: ["ubuntu-latest-16-core-arm-oss"]
+2026-11-30T17:17:41.9885896Z   NEXT_TEST_STAGING_PROXY_REGION: 
+2026-11-30T17:17:41.9886279Z   NEXT_TURBOPACK_IO_CONCURRENCY: 64
+2026-11-30T17:17:41.9886690Z   BASELINE_BROWSER_MAPPING_IGNORE_OLD_DATA: 1
+2026-11-30T17:17:41.9887103Z   FNM_RESOLVE_ENGINES: true
+2026-11-30T17:17:41.9887572Z   FNM_MULTISHELL_PATH: /run/user/1001/fnm_multishells/2800_1796059061945
+2026-11-30T17:17:41.9888089Z   FNM_ARCH: arm64
+2026-11-30T17:17:41.9888401Z   FNM_DIR: /home/runner/.local/share/fnm
+2026-11-30T17:17:41.9888801Z   FNM_LOGLEVEL: info
+2026-11-30T17:17:41.9889118Z   FNM_COREPACK_ENABLED: true
+2026-11-30T17:17:41.9889532Z   FNM_NODE_DIST_MIRROR: https://nodejs.org/dist
+2026-11-30T17:17:41.9889974Z   FNM_VERSION_FILE_STRATEGY: local
+2026-11-30T17:17:41.9890335Z   NODE_VERSION: 20.9.0
+2026-11-30T17:17:41.9890646Z ##[endgroup]
+2026-11-30T17:17:42.0012641Z /etc/profile.d/apps-bin-path.sh: line 10: XDG_DATA_DIRS: unbound variable
+2026-11-30T17:17:42.0024639Z warning: The current Node.js path is not on your PATH environment variable.
+2026-11-30T17:17:42.0025622Z You should setup your shell profile to evaluate `fnm env`, see https://github.com/Schniz/fnm#shell-setup on how to do this
+2026-11-30T17:17:42.0026589Z Check out our documentation for more information: https://fnm.vercel.app
+2026-11-30T17:17:42.0027193Z Installing Node v20.9.0 (arm64)
+2026-11-30T17:17:44.1343361Z 
+2026-11-30T17:17:44.1389036Z Enabling corepack for Node v20.9.0
+2026-11-30T17:17:44.2654700Z ##[group]Run npm i -g corepack@0.34.7
+2026-11-30T17:17:44.2655256Z ^[[36;1mnpm i -g corepack@0.34.7^[[0m
+2026-11-30T17:17:44.2655808Z ^[[36;1m# fnm's bundled Corepack can precede npm's global prefix on Windows.^[[0m
+2026-11-30T17:17:44.2656537Z ^[[36;1m# Use the installed CLI to replace the shims beside the active Node.js.^[[0m
+2026-11-30T17:17:44.2657215Z ^[[36;1mcorepack_cli="$(npm root -g)/corepack/dist/corepack.js"^[[0m
+2026-11-30T17:17:44.2657917Z ^[[36;1mnode "$corepack_cli" enable --install-directory "$(dirname "$(which node)")"^[[0m
+2026-11-30T17:17:44.2658557Z ^[[36;1mif [[ "$RUNNER_OS" == "Windows" ]]; then^[[0m
+2026-11-30T17:17:44.2659028Z ^[[36;1m  echo "$(npm prefix -g)" >> "$GITHUB_PATH"^[[0m
+2026-11-30T17:17:44.2659446Z ^[[36;1mfi^[[0m
+2026-11-30T17:17:44.2688366Z shell: /usr/bin/bash -leuo pipefail {0}
+2026-11-30T17:17:44.2688767Z env:
+2026-11-30T17:17:44.2689042Z   CARGO_BUILD_WARNINGS: deny
+2026-11-30T17:17:44.2689387Z   NAPI_CLI_VERSION: 3.4.1
+2026-11-30T17:17:44.2689757Z   TURBO_VERSION: 2.11.10
+2026-11-30T17:17:44.2690555Z   TURBO_ARGS: -v --env-mode loose --remote-cache-timeout 300 --log-order stream
+2026-11-30T17:17:44.2691124Z   NODE_LTS_VERSION: 20.9.0
+2026-11-30T17:17:44.2691453Z   TEST_CONCURRENCY: 8
+2026-11-30T17:17:44.2691787Z   TURBO_TASKS_AVAILABLE_PARALLELISM: 4
+2026-11-30T17:17:44.2692166Z   RUST_BACKTRACE: 0
+2026-11-30T17:17:44.2692452Z   TURBO_TEAM: 
+2026-11-30T17:17:44.2692749Z   TURBO_CACHE: local:rw,remote:rw
+2026-11-30T17:17:44.2693120Z   NEXT_TELEMETRY_DISABLED: 1
+2026-11-30T17:17:44.2693488Z   NEXT_SKIP_NATIVE_POSTINSTALL: 1
+2026-11-30T17:17:44.2694045Z   DATADOG_API_KEY: 
+2026-11-30T17:17:44.2694356Z   NEXT_JUNIT_TEST_REPORT: true
+2026-11-30T17:17:44.2694690Z   DD_ENV: ci
+2026-11-30T17:17:44.2694989Z   KV_REST_API_URL: 
+2026-11-30T17:17:44.2695286Z   KV_REST_API_TOKEN: 
+2026-11-30T17:17:44.2695588Z   NEXT_TEST_JOB: 1
+2026-11-30T17:17:44.2695929Z   NEXT_TEST_PASSED_FILE: .next-test-passed.txt
+2026-11-30T17:17:44.2696345Z   VERCEL_TEST_TOKEN: 
+2026-11-30T17:17:44.2696690Z   VERCEL_TEST_TEAM: vtest314-next-e2e-tests
+2026-11-30T17:17:44.2697111Z   VERCEL_ADAPTER_TEST_TOKEN: 
+2026-11-30T17:17:44.2697550Z   VERCEL_ADAPTER_TEST_TEAM: vtest314-next-adapter-e2e-tests
+2026-11-30T17:17:44.2698036Z   VERCEL_TURBOPACK_TEST_TOKEN: 
+2026-11-30T17:17:44.2698479Z   VERCEL_TURBOPACK_TEST_TEAM: vtest314-next-turbo-e2e-tests
+2026-11-30T17:17:44.2698957Z   PREVIEW_BUILDS_ACCESS: 
+2026-11-30T17:17:44.2699306Z   NEXT_TEST_PREVIEW_BUILDS_BASE_URL: 
+2026-11-30T17:17:44.2699689Z   NEXT_TEST_PREFER_OFFLINE: 1
+2026-11-30T17:17:44.2700095Z   NEXT_CI_RUNNER: ["ubuntu-latest-16-core-arm-oss"]
+2026-11-30T17:17:44.2700545Z   NEXT_TEST_STAGING_PROXY_REGION: 
+2026-11-30T17:17:44.2700926Z   NEXT_TURBOPACK_IO_CONCURRENCY: 64
+2026-11-30T17:17:44.2701344Z   BASELINE_BROWSER_MAPPING_IGNORE_OLD_DATA: 1
+2026-11-30T17:17:44.2701760Z   FNM_RESOLVE_ENGINES: true
+2026-11-30T17:17:44.2702228Z   FNM_MULTISHELL_PATH: /run/user/1001/fnm_multishells/2800_1796059061945
+2026-11-30T17:17:44.2702756Z   FNM_ARCH: arm64
+2026-11-30T17:17:44.2703076Z   FNM_DIR: /home/runner/.local/share/fnm
+2026-11-30T17:17:44.2703468Z   FNM_LOGLEVEL: info
+2026-11-30T17:17:44.2703888Z   FNM_COREPACK_ENABLED: true
+2026-11-30T17:17:44.2704289Z   FNM_NODE_DIST_MIRROR: https://nodejs.org/dist
+2026-11-30T17:17:44.2704730Z   FNM_VERSION_FILE_STRATEGY: local
+2026-11-30T17:17:44.2705098Z ##[endgroup]
+2026-11-30T17:17:44.2806998Z /etc/profile.d/apps-bin-path.sh: line 10: XDG_DATA_DIRS: unbound variable
+2026-11-30T17:17:44.8650272Z npm WARN EBADENGINE Unsupported engine {
+2026-11-30T17:17:44.8650808Z npm WARN EBADENGINE   package: 'corepack@0.34.7',
+2026-11-30T17:17:44.8652751Z npm WARN EBADENGINE   required: { node: '^20.10.0 || ^22.11.0 || >=24.0.0' },
+2026-11-30T17:17:44.8655490Z npm WARN EBADENGINE   current: { node: 'v20.9.0', npm: '10.1.0' }
+2026-11-30T17:17:44.8656004Z npm WARN EBADENGINE }
+2026-11-30T17:17:44.9496600Z 
+2026-11-30T17:17:44.9497209Z changed 1 package in 434ms
+2026-11-30T17:17:45.3436122Z ##[group]Run which node
+2026-11-30T17:17:45.3436548Z ^[[36;1mwhich node^[[0m
+2026-11-30T17:17:45.3436886Z ^[[36;1mnode --version^[[0m
+2026-11-30T17:17:45.3437216Z ^[[36;1mwhich corepack^[[0m
+2026-11-30T17:17:45.3437546Z ^[[36;1mcorepack --version^[[0m
+2026-11-30T17:17:45.3437883Z ^[[36;1mwhich pnpm^[[0m
+2026-11-30T17:17:45.3438192Z ^[[36;1mpnpm --version^[[0m
+2026-11-30T17:17:45.3468308Z shell: /usr/bin/bash -leuo pipefail {0}
+2026-11-30T17:17:45.3468716Z env:
+2026-11-30T17:17:45.3468997Z   CARGO_BUILD_WARNINGS: deny
+2026-11-30T17:17:45.3469344Z   NAPI_CLI_VERSION: 3.4.1
+2026-11-30T17:17:45.3469674Z   TURBO_VERSION: 2.11.10
+2026-11-30T17:17:45.3470188Z   TURBO_ARGS: -v --env-mode loose --remote-cache-timeout 300 --log-order stream
+2026-11-30T17:17:45.3470766Z   NODE_LTS_VERSION: 20.9.0
+2026-11-30T17:17:45.3471097Z   TEST_CONCURRENCY: 8
+2026-11-30T17:17:45.3471429Z   TURBO_TASKS_AVAILABLE_PARALLELISM: 4
+2026-11-30T17:17:45.3471808Z   RUST_BACKTRACE: 0
+2026-11-30T17:17:45.3472148Z   TURBO_TEAM: 
+2026-11-30T17:17:45.3472454Z   TURBO_CACHE: local:rw,remote:rw
+2026-11-30T17:17:45.3472825Z   NEXT_TELEMETRY_DISABLED: 1
+2026-11-30T17:17:45.3473517Z   NEXT_SKIP_NATIVE_POSTINSTALL: 1
+2026-11-30T17:17:45.3474016Z   DATADOG_API_KEY: 
+2026-11-30T17:17:45.3474332Z   NEXT_JUNIT_TEST_REPORT: true
+2026-11-30T17:17:45.3474673Z   DD_ENV: ci
+2026-11-30T17:17:45.3474945Z   KV_REST_API_URL: 
+2026-11-30T17:17:45.3475239Z   KV_REST_API_TOKEN: 
+2026-11-30T17:17:45.3475544Z   NEXT_TEST_JOB: 1
+2026-11-30T17:17:45.3475899Z   NEXT_TEST_PASSED_FILE: .next-test-passed.txt
+2026-11-30T17:17:45.3476316Z   VERCEL_TEST_TOKEN: 
+2026-11-30T17:17:45.3476662Z   VERCEL_TEST_TEAM: vtest314-next-e2e-tests
+2026-11-30T17:17:45.3477070Z   VERCEL_ADAPTER_TEST_TOKEN: 
+2026-11-30T17:17:45.3477512Z   VERCEL_ADAPTER_TEST_TEAM: vtest314-next-adapter-e2e-tests
+2026-11-30T17:17:45.3477998Z   VERCEL_TURBOPACK_TEST_TOKEN: 
+2026-11-30T17:17:45.3478444Z   VERCEL_TURBOPACK_TEST_TEAM: vtest314-next-turbo-e2e-tests
+2026-11-30T17:17:45.3478934Z   PREVIEW_BUILDS_ACCESS: 
+2026-11-30T17:17:45.3479287Z   NEXT_TEST_PREVIEW_BUILDS_BASE_URL: 
+2026-11-30T17:17:45.3479685Z   NEXT_TEST_PREFER_OFFLINE: 1
+2026-11-30T17:17:45.3480091Z   NEXT_CI_RUNNER: ["ubuntu-latest-16-core-arm-oss"]
+2026-11-30T17:17:45.3480547Z   NEXT_TEST_STAGING_PROXY_REGION: 
+2026-11-30T17:17:45.3480930Z   NEXT_TURBOPACK_IO_CONCURRENCY: 64
+2026-11-30T17:17:45.3481385Z   BASELINE_BROWSER_MAPPING_IGNORE_OLD_DATA: 1
+2026-11-30T17:17:45.3481802Z   FNM_RESOLVE_ENGINES: true
+2026-11-30T17:17:45.3482276Z   FNM_MULTISHELL_PATH: /run/user/1001/fnm_multishells/2800_1796059061945
+2026-11-30T17:17:45.3482794Z   FNM_ARCH: arm64
+2026-11-30T17:17:45.3483111Z   FNM_DIR: /home/runner/.local/share/fnm
+2026-11-30T17:17:45.3483492Z   FNM_LOGLEVEL: info
+2026-11-30T17:17:45.3484010Z   FNM_COREPACK_ENABLED: true
+2026-11-30T17:17:45.3484416Z   FNM_NODE_DIST_MIRROR: https://nodejs.org/dist
+2026-11-30T17:17:45.3484853Z   FNM_VERSION_FILE_STRATEGY: local
+2026-11-30T17:17:45.3485206Z ##[endgroup]
+2026-11-30T17:17:45.3588072Z /etc/profile.d/apps-bin-path.sh: line 10: XDG_DATA_DIRS: unbound variable
+2026-11-30T17:17:45.3598394Z /run/user/1001/fnm_multishells/2832_1796059064235/bin/node
+2026-11-30T17:17:45.3631629Z v20.9.0
+2026-11-30T17:17:45.3649383Z /run/user/1001/fnm_multishells/2832_1796059064235/bin/corepack
+2026-11-30T17:17:45.4385089Z 0.34.7
+2026-11-30T17:17:45.4450996Z /run/user/1001/fnm_multishells/2832_1796059064235/bin/pnpm
+2026-11-30T17:17:45.5189875Z ! Corepack is about to download https://registry.npmjs.org/pnpm/-/pnpm-12.9.1.tgz
+2026-11-30T17:17:45.9811587Z Downloading the pnpm 12.9.1 binary for linux-arm64...
+2026-11-30T17:17:46.6093591Z 12.9.1
+2026-11-30T17:17:46.6259818Z ##[group]Run corepack prepare --activate yarn@1.22.19 && npm i -g "@napi-rs/cli@${NAPI_CLI_VERSION}"
+2026-11-30T17:17:46.6260837Z ^[[36;1mcorepack prepare --activate yarn@1.22.19 && npm i -g "@napi-rs/cli@${NAPI_CLI_VERSION}"^[[0m
+2026-11-30T17:17:46.6290833Z shell: /usr/bin/bash -leuo pipefail {0}
+2026-11-30T17:17:46.6291239Z env:
+2026-11-30T17:17:46.6291523Z   CARGO_BUILD_WARNINGS: deny
+2026-11-30T17:17:46.6291869Z   NAPI_CLI_VERSION: 3.4.1
+2026-11-30T17:17:46.6292226Z   TURBO_VERSION: 2.11.10
+2026-11-30T17:17:46.6292733Z   TURBO_ARGS: -v --env-mode loose --remote-cache-timeout 300 --log-order stream
+2026-11-30T17:17:46.6293309Z   NODE_LTS_VERSION: 20.9.0
+2026-11-30T17:17:46.6293767Z   TEST_CONCURRENCY: 8
+2026-11-30T17:17:46.6294120Z   TURBO_TASKS_AVAILABLE_PARALLELISM: 4
+2026-11-30T17:17:46.6294505Z   RUST_BACKTRACE: 0
+2026-11-30T17:17:46.6294795Z   TURBO_TEAM: 
+2026-11-30T17:17:46.6295096Z   TURBO_CACHE: local:rw,remote:rw
+2026-11-30T17:17:46.6295549Z   NEXT_TELEMETRY_DISABLED: 1
+2026-11-30T17:17:46.6295917Z   NEXT_SKIP_NATIVE_POSTINSTALL: 1
+2026-11-30T17:17:46.6296279Z   DATADOG_API_KEY: 
+2026-11-30T17:17:46.6296584Z   NEXT_JUNIT_TEST_REPORT: true
+2026-11-30T17:17:46.6296923Z   DD_ENV: ci
+2026-11-30T17:17:46.6297197Z   KV_REST_API_URL: 
+2026-11-30T17:17:46.6297490Z   KV_REST_API_TOKEN: 
+2026-11-30T17:17:46.6297791Z   NEXT_TEST_JOB: 1
+2026-11-30T17:17:46.6298135Z   NEXT_TEST_PASSED_FILE: .next-test-passed.txt
+2026-11-30T17:17:46.6298553Z   VERCEL_TEST_TOKEN: 
+2026-11-30T17:17:46.6299304Z   VERCEL_TEST_TEAM: vtest314-next-e2e-tests
+2026-11-30T17:17:46.6299717Z   VERCEL_ADAPTER_TEST_TOKEN: 
+2026-11-30T17:17:46.6300157Z   VERCEL_ADAPTER_TEST_TEAM: vtest314-next-adapter-e2e-tests
+2026-11-30T17:17:46.6300655Z   VERCEL_TURBOPACK_TEST_TOKEN: 
+2026-11-30T17:17:46.6301103Z   VERCEL_TURBOPACK_TEST_TEAM: vtest314-next-turbo-e2e-tests
+2026-11-30T17:17:46.6301582Z   PREVIEW_BUILDS_ACCESS: 
+2026-11-30T17:17:46.6301933Z   NEXT_TEST_PREVIEW_BUILDS_BASE_URL: 
+2026-11-30T17:17:46.6302323Z   NEXT_TEST_PREFER_OFFLINE: 1
+2026-11-30T17:17:46.6302724Z   NEXT_CI_RUNNER: ["ubuntu-latest-16-core-arm-oss"]
+2026-11-30T17:17:46.6303201Z   NEXT_TEST_STAGING_PROXY_REGION: 
+2026-11-30T17:17:46.6303583Z   NEXT_TURBOPACK_IO_CONCURRENCY: 64
+2026-11-30T17:17:46.6304093Z   BASELINE_BROWSER_MAPPING_IGNORE_OLD_DATA: 1
+2026-11-30T17:17:46.6304513Z   FNM_RESOLVE_ENGINES: true
+2026-11-30T17:17:46.6304982Z   FNM_MULTISHELL_PATH: /run/user/1001/fnm_multishells/2800_1796059061945
+2026-11-30T17:17:46.6305516Z   FNM_ARCH: arm64
+2026-11-30T17:17:46.6305832Z   FNM_DIR: /home/runner/.local/share/fnm
+2026-11-30T17:17:46.6306219Z   FNM_LOGLEVEL: info
+2026-11-30T17:17:46.6306539Z   FNM_COREPACK_ENABLED: true
+2026-11-30T17:17:46.6306953Z   FNM_NODE_DIST_MIRROR: https://nodejs.org/dist
+2026-11-30T17:17:46.6307395Z   FNM_VERSION_FILE_STRATEGY: local
+2026-11-30T17:17:46.6307754Z ##[endgroup]
+2026-11-30T17:17:46.6418050Z /etc/profile.d/apps-bin-path.sh: line 10: XDG_DATA_DIRS: unbound variable
+2026-11-30T17:17:46.7161157Z Preparing yarn@1.22.19 for immediate activation...
+2026-11-30T17:17:52.5322435Z npm WARN EBADENGINE Unsupported engine {
+2026-11-30T17:17:52.5323176Z npm WARN EBADENGINE   package: '@napi-rs/lzma@1.5.3',
+2026-11-30T17:17:52.5324533Z npm WARN EBADENGINE   required: { node: '^22.20 || ^24.12 || >=25' },
+2026-11-30T17:17:52.5325300Z npm WARN EBADENGINE   current: { node: 'v20.9.0', npm: '10.1.0' }
+2026-11-30T17:17:52.5325802Z npm WARN EBADENGINE }
+2026-11-30T17:17:52.5329482Z npm WARN EBADENGINE Unsupported engine {
+2026-11-30T17:17:52.5330000Z npm WARN EBADENGINE   package: 'content-type@3.1.1',
+2026-11-30T17:17:52.5330505Z npm WARN EBADENGINE   required: { node: '>=22' },
+2026-11-30T17:17:52.5331042Z npm WARN EBADENGINE   current: { node: 'v20.9.0', npm: '10.1.0' }
+2026-11-30T17:17:52.5332603Z npm WARN EBADENGINE }
+2026-11-30T17:17:53.7267164Z 
+2026-11-30T17:17:53.7267924Z added 75 packages in 7s
+2026-11-30T17:17:53.7268191Z 
+2026-11-30T17:17:53.7268353Z 8 packages are looking for funding
+2026-11-30T17:17:53.7269165Z   run `npm fund` for details
+2026-11-30T17:17:53.7460520Z ##[group]Run git clean -xdf && rm -rf /tmp/next-repo-*; rm -rf /tmp/next-install-* /tmp/yarn-* /tmp/ncc-cache target
+2026-11-30T17:17:53.7461667Z ^[[36;1mgit clean -xdf && rm -rf /tmp/next-repo-*; rm -rf /tmp/next-install-* /tmp/yarn-* /tmp/ncc-cache target^[[0m
+2026-11-30T17:17:53.7492179Z shell: /usr/bin/bash -leuo pipefail {0}
+2026-11-30T17:17:53.7492586Z env:
+2026-11-30T17:17:53.7492859Z   CARGO_BUILD_WARNINGS: deny
+2026-11-30T17:17:53.7493224Z   NAPI_CLI_VERSION: 3.4.1
+2026-11-30T17:17:53.7493551Z   TURBO_VERSION: 2.11.10
+2026-11-30T17:17:53.7494176Z   TURBO_ARGS: -v --env-mode loose --remote-cache-timeout 300 --log-order stream
+2026-11-30T17:17:53.7494753Z   NODE_LTS_VERSION: 20.9.0
+2026-11-30T17:17:53.7495084Z   TEST_CONCURRENCY: 8
+2026-11-30T17:17:53.7495416Z   TURBO_TASKS_AVAILABLE_PARALLELISM: 4
+2026-11-30T17:17:53.7495799Z   RUST_BACKTRACE: 0
+2026-11-30T17:17:53.7496091Z   TURBO_TEAM: 
+2026-11-30T17:17:53.7496386Z   TURBO_CACHE: local:rw,remote:rw
+2026-11-30T17:17:53.7496802Z   NEXT_TELEMETRY_DISABLED: 1
+2026-11-30T17:17:53.7497168Z   NEXT_SKIP_NATIVE_POSTINSTALL: 1
+2026-11-30T17:17:53.7497531Z   DATADOG_API_KEY: 
+2026-11-30T17:17:53.7497842Z   NEXT_JUNIT_TEST_REPORT: true
+2026-11-30T17:17:53.7498176Z   DD_ENV: ci
+2026-11-30T17:17:53.7498448Z   KV_REST_API_URL: 
+2026-11-30T17:17:53.7498744Z   KV_REST_API_TOKEN: 
+2026-11-30T17:17:53.7499043Z   NEXT_TEST_JOB: 1
+2026-11-30T17:17:53.7499386Z   NEXT_TEST_PASSED_FILE: .next-test-passed.txt
+2026-11-30T17:17:53.7500220Z   VERCEL_TEST_TOKEN: 
+2026-11-30T17:17:53.7500572Z   VERCEL_TEST_TEAM: vtest314-next-e2e-tests
+2026-11-30T17:17:53.7500983Z   VERCEL_ADAPTER_TEST_TOKEN: 
+2026-11-30T17:17:53.7501432Z   VERCEL_ADAPTER_TEST_TEAM: vtest314-next-adapter-e2e-tests
+2026-11-30T17:17:53.7501923Z   VERCEL_TURBOPACK_TEST_TOKEN: 
+2026-11-30T17:17:53.7502372Z   VERCEL_TURBOPACK_TEST_TEAM: vtest314-next-turbo-e2e-tests
+2026-11-30T17:17:53.7502852Z   PREVIEW_BUILDS_ACCESS: 
+2026-11-30T17:17:53.7503200Z   NEXT_TEST_PREVIEW_BUILDS_BASE_URL: 
+2026-11-30T17:17:53.7503593Z   NEXT_TEST_PREFER_OFFLINE: 1
+2026-11-30T17:17:53.7504118Z   NEXT_CI_RUNNER: ["ubuntu-latest-16-core-arm-oss"]
+2026-11-30T17:17:53.7504578Z   NEXT_TEST_STAGING_PROXY_REGION: 
+2026-11-30T17:17:53.7504958Z   NEXT_TURBOPACK_IO_CONCURRENCY: 64
+2026-11-30T17:17:53.7505370Z   BASELINE_BROWSER_MAPPING_IGNORE_OLD_DATA: 1
+2026-11-30T17:17:53.7505788Z   FNM_RESOLVE_ENGINES: true
+2026-11-30T17:17:53.7506258Z   FNM_MULTISHELL_PATH: /run/user/1001/fnm_multishells/2800_1796059061945
+2026-11-30T17:17:53.7506784Z   FNM_ARCH: arm64
+2026-11-30T17:17:53.7507099Z   FNM_DIR: /home/runner/.local/share/fnm
+2026-11-30T17:17:53.7507478Z   FNM_LOGLEVEL: info
+2026-11-30T17:17:53.7507791Z   FNM_COREPACK_ENABLED: true
+2026-11-30T17:17:53.7508192Z   FNM_NODE_DIST_MIRROR: https://nodejs.org/dist
+2026-11-30T17:17:53.7508641Z   FNM_VERSION_FILE_STRATEGY: local
+2026-11-30T17:17:53.7508997Z ##[endgroup]
+2026-11-30T17:17:53.7629426Z /etc/profile.d/apps-bin-path.sh: line 10: XDG_DATA_DIRS: unbound variable
+2026-11-30T17:17:53.9688109Z ##[group]Run git config --global user.name "vercel-ci-bot"
+2026-11-30T17:17:53.9688749Z ^[[36;1mgit config --global user.name "vercel-ci-bot"^[[0m
+2026-11-30T17:17:53.9689301Z ^[[36;1mgit config --global user.email "infra+ci@vercel.com"^[[0m
+2026-11-30T17:17:53.9718589Z shell: /usr/bin/bash -leuo pipefail {0}
+2026-11-30T17:17:53.9718987Z env:
+2026-11-30T17:17:53.9719263Z   CARGO_BUILD_WARNINGS: deny
+2026-11-30T17:17:53.9719608Z   NAPI_CLI_VERSION: 3.4.1
+2026-11-30T17:17:53.9719953Z   TURBO_VERSION: 2.11.10
+2026-11-30T17:17:53.9720448Z   TURBO_ARGS: -v --env-mode loose --remote-cache-timeout 300 --log-order stream
+2026-11-30T17:17:53.9721020Z   NODE_LTS_VERSION: 20.9.0
+2026-11-30T17:17:53.9721346Z   TEST_CONCURRENCY: 8
+2026-11-30T17:17:53.9721675Z   TURBO_TASKS_AVAILABLE_PARALLELISM: 4
+2026-11-30T17:17:53.9722057Z   RUST_BACKTRACE: 0
+2026-11-30T17:17:53.9722343Z   TURBO_TEAM: 
+2026-11-30T17:17:53.9722659Z   TURBO_CACHE: local:rw,remote:rw
+2026-11-30T17:17:53.9723109Z   NEXT_TELEMETRY_DISABLED: 1
+2026-11-30T17:17:53.9723471Z   NEXT_SKIP_NATIVE_POSTINSTALL: 1
+2026-11-30T17:17:53.9723970Z   DATADOG_API_KEY: 
+2026-11-30T17:17:53.9724286Z   NEXT_JUNIT_TEST_REPORT: true
+2026-11-30T17:17:53.9724629Z   DD_ENV: ci
+2026-11-30T17:17:53.9724903Z   KV_REST_API_URL: 
+2026-11-30T17:17:53.9725202Z   KV_REST_API_TOKEN: 
+2026-11-30T17:17:53.9725505Z   NEXT_TEST_JOB: 1
+2026-11-30T17:17:53.9725849Z   NEXT_TEST_PASSED_FILE: .next-test-passed.txt
+2026-11-30T17:17:53.9726271Z   VERCEL_TEST_TOKEN: 
+2026-11-30T17:17:53.9726625Z   VERCEL_TEST_TEAM: vtest314-next-e2e-tests
+2026-11-30T17:17:53.9727032Z   VERCEL_ADAPTER_TEST_TOKEN: 
+2026-11-30T17:17:53.9727469Z   VERCEL_ADAPTER_TEST_TEAM: vtest314-next-adapter-e2e-tests
+2026-11-30T17:17:53.9727955Z   VERCEL_TURBOPACK_TEST_TOKEN: 
+2026-11-30T17:17:53.9728399Z   VERCEL_TURBOPACK_TEST_TEAM: vtest314-next-turbo-e2e-tests
+2026-11-30T17:17:53.9728875Z   PREVIEW_BUILDS_ACCESS: 
+2026-11-30T17:17:53.9729223Z   NEXT_TEST_PREVIEW_BUILDS_BASE_URL: 
+2026-11-30T17:17:53.9729616Z   NEXT_TEST_PREFER_OFFLINE: 1
+2026-11-30T17:17:53.9730034Z   NEXT_CI_RUNNER: ["ubuntu-latest-16-core-arm-oss"]
+2026-11-30T17:17:53.9730489Z   NEXT_TEST_STAGING_PROXY_REGION: 
+2026-11-30T17:17:53.9730870Z   NEXT_TURBOPACK_IO_CONCURRENCY: 64
+2026-11-30T17:17:53.9731279Z   BASELINE_BROWSER_MAPPING_IGNORE_OLD_DATA: 1
+2026-11-30T17:17:53.9731695Z   FNM_RESOLVE_ENGINES: true
+2026-11-30T17:17:53.9732166Z   FNM_MULTISHELL_PATH: /run/user/1001/fnm_multishells/2800_1796059061945
+2026-11-30T17:17:53.9733059Z   FNM_ARCH: arm64
+2026-11-30T17:17:53.9733374Z   FNM_DIR: /home/runner/.local/share/fnm
+2026-11-30T17:17:53.9733861Z   FNM_LOGLEVEL: info
+2026-11-30T17:17:53.9734180Z   FNM_COREPACK_ENABLED: true
+2026-11-30T17:17:53.9734578Z   FNM_NODE_DIST_MIRROR: https://nodejs.org/dist
+2026-11-30T17:17:53.9735018Z   FNM_VERSION_FILE_STRATEGY: local
+2026-11-30T17:17:53.9735374Z ##[endgroup]
+2026-11-30T17:17:53.9838561Z /etc/profile.d/apps-bin-path.sh: line 10: XDG_DATA_DIRS: unbound variable
+2026-11-30T17:17:53.9914732Z ##[group]Run node scripts/normalize-version-bump.js
+2026-11-30T17:17:53.9915354Z ^[[36;1mnode scripts/normalize-version-bump.js^[[0m
+2026-11-30T17:17:53.9945116Z shell: /usr/bin/bash -leuo pipefail {0}
+2026-11-30T17:17:53.9945518Z env:
+2026-11-30T17:17:53.9945795Z   CARGO_BUILD_WARNINGS: deny
+2026-11-30T17:17:53.9946144Z   NAPI_CLI_VERSION: 3.4.1
+2026-11-30T17:17:53.9946484Z   TURBO_VERSION: 2.11.10
+2026-11-30T17:17:53.9946985Z   TURBO_ARGS: -v --env-mode loose --remote-cache-timeout 300 --log-order stream
+2026-11-30T17:17:53.9947576Z   NODE_LTS_VERSION: 20.9.0
+2026-11-30T17:17:53.9947903Z   TEST_CONCURRENCY: 8
+2026-11-30T17:17:53.9948240Z   TURBO_TASKS_AVAILABLE_PARALLELISM: 4
+2026-11-30T17:17:53.9948620Z   RUST_BACKTRACE: 0
+2026-11-30T17:17:53.9948934Z   TURBO_TEAM: 
+2026-11-30T17:17:53.9949236Z   TURBO_CACHE: local:rw,remote:rw
+2026-11-30T17:17:53.9949608Z   NEXT_TELEMETRY_DISABLED: 1
+2026-11-30T17:17:53.9949984Z   NEXT_SKIP_NATIVE_POSTINSTALL: 1
+2026-11-30T17:17:53.9950413Z   DATADOG_API_KEY: 
+2026-11-30T17:17:53.9950739Z   NEXT_JUNIT_TEST_REPORT: true
+2026-11-30T17:17:53.9951086Z   DD_ENV: ci
+2026-11-30T17:17:53.9951410Z   KV_REST_API_URL: 
+2026-11-30T17:17:53.9951720Z   KV_REST_API_TOKEN: 
+2026-11-30T17:17:53.9952024Z   NEXT_TEST_JOB: 1
+2026-11-30T17:17:53.9952376Z   NEXT_TEST_PASSED_FILE: .next-test-passed.txt
+2026-11-30T17:17:53.9952798Z   VERCEL_TEST_TOKEN: 
+2026-11-30T17:17:53.9953143Z   VERCEL_TEST_TEAM: vtest314-next-e2e-tests
+2026-11-30T17:17:53.9953563Z   VERCEL_ADAPTER_TEST_TOKEN: 
+2026-11-30T17:17:53.9954187Z   VERCEL_ADAPTER_TEST_TEAM: vtest314-next-adapter-e2e-tests
+2026-11-30T17:17:53.9954685Z   VERCEL_TURBOPACK_TEST_TOKEN: 
+2026-11-30T17:17:53.9955130Z   VERCEL_TURBOPACK_TEST_TEAM: vtest314-next-turbo-e2e-tests
+2026-11-30T17:17:53.9955610Z   PREVIEW_BUILDS_ACCESS: 
+2026-11-30T17:17:53.9955960Z   NEXT_TEST_PREVIEW_BUILDS_BASE_URL: 
+2026-11-30T17:17:53.9956343Z   NEXT_TEST_PREFER_OFFLINE: 1
+2026-11-30T17:17:53.9956752Z   NEXT_CI_RUNNER: ["ubuntu-latest-16-core-arm-oss"]
+2026-11-30T17:17:53.9957207Z   NEXT_TEST_STAGING_PROXY_REGION: 
+2026-11-30T17:17:53.9957597Z   NEXT_TURBOPACK_IO_CONCURRENCY: 64
+2026-11-30T17:17:53.9958007Z   BASELINE_BROWSER_MAPPING_IGNORE_OLD_DATA: 1
+2026-11-30T17:17:53.9958423Z   FNM_RESOLVE_ENGINES: true
+2026-11-30T17:17:53.9958890Z   FNM_MULTISHELL_PATH: /run/user/1001/fnm_multishells/2800_1796059061945
+2026-11-30T17:17:53.9959411Z   FNM_ARCH: arm64
+2026-11-30T17:17:53.9959730Z   FNM_DIR: /home/runner/.local/share/fnm
+2026-11-30T17:17:53.9960111Z   FNM_LOGLEVEL: info
+2026-11-30T17:17:53.9960433Z   FNM_COREPACK_ENABLED: true
+2026-11-30T17:17:53.9960838Z   FNM_NODE_DIST_MIRROR: https://nodejs.org/dist
+2026-11-30T17:17:53.9961277Z   FNM_VERSION_FILE_STRATEGY: local
+2026-11-30T17:17:53.9961644Z ##[endgroup]
+2026-11-30T17:17:54.0067165Z /etc/profile.d/apps-bin-path.sh: line 10: XDG_DATA_DIRS: unbound variable
+2026-11-30T17:17:54.0471458Z Waiting for background step(s) to complete: install-rust
+2026-11-30T17:17:54.0489528Z Finished waiting for background step(s).
+2026-11-30T17:17:54.0563341Z ##[group]Run case "$RUNNER_OS-$RUNNER_ARCH" in
+2026-11-30T17:17:54.0564013Z ^[[36;1mcase "$RUNNER_OS-$RUNNER_ARCH" in^[[0m
+2026-11-30T17:17:54.0564492Z ^[[36;1m  Linux-X64) target=x86_64-unknown-linux-gnu ;;^[[0m
+2026-11-30T17:17:54.0565034Z ^[[36;1m  Linux-ARM64) target=aarch64-unknown-linux-gnu ;;^[[0m
+2026-11-30T17:17:54.0565577Z ^[[36;1m  Windows-X64) target=x86_64-pc-windows-msvc ;;^[[0m
+2026-11-30T17:17:54.0566099Z ^[[36;1m  macOS-ARM64) target=aarch64-apple-darwin ;;^[[0m
+2026-11-30T17:17:54.0566936Z ^[[36;1m  macOS-X64) target=x86_64-apple-darwin ;;^[[0m
+2026-11-30T17:17:54.0567528Z ^[[36;1m  *) echo "Unsupported runner: $RUNNER_OS-$RUNNER_ARCH" >&2; exit 1 ;;^[[0m
+2026-11-30T17:17:54.0568082Z ^[[36;1mesac^[[0m
+2026-11-30T17:17:54.0568418Z ^[[36;1mecho "target=$target" >> "$GITHUB_OUTPUT"^[[0m
+2026-11-30T17:17:54.0598306Z shell: /usr/bin/bash -leuo pipefail {0}
+2026-11-30T17:17:54.0598708Z env:
+2026-11-30T17:17:54.0598983Z   CARGO_BUILD_WARNINGS: deny
+2026-11-30T17:17:54.0599384Z   NAPI_CLI_VERSION: 3.4.1
+2026-11-30T17:17:54.0599716Z   TURBO_VERSION: 2.11.10
+2026-11-30T17:17:54.0600214Z   TURBO_ARGS: -v --env-mode loose --remote-cache-timeout 300 --log-order stream
+2026-11-30T17:17:54.0600786Z   NODE_LTS_VERSION: 20.9.0
+2026-11-30T17:17:54.0601111Z   TEST_CONCURRENCY: 8
+2026-11-30T17:17:54.0601444Z   TURBO_TASKS_AVAILABLE_PARALLELISM: 4
+2026-11-30T17:17:54.0601821Z   RUST_BACKTRACE: 0
+2026-11-30T17:17:54.0602110Z   TURBO_TEAM: 
+2026-11-30T17:17:54.0602412Z   TURBO_CACHE: local:rw,remote:rw
+2026-11-30T17:17:54.0602791Z   NEXT_TELEMETRY_DISABLED: 1
+2026-11-30T17:17:54.0603152Z   NEXT_SKIP_NATIVE_POSTINSTALL: 1
+2026-11-30T17:17:54.0603515Z   DATADOG_API_KEY: 
+2026-11-30T17:17:54.0603945Z   NEXT_JUNIT_TEST_REPORT: true
+2026-11-30T17:17:54.0604281Z   DD_ENV: ci
+2026-11-30T17:17:54.0604555Z   KV_REST_API_URL: 
+2026-11-30T17:17:54.0604846Z   KV_REST_API_TOKEN: 
+2026-11-30T17:17:54.0605150Z   NEXT_TEST_JOB: 1
+2026-11-30T17:17:54.0605491Z   NEXT_TEST_PASSED_FILE: .next-test-passed.txt
+2026-11-30T17:17:54.0605917Z   VERCEL_TEST_TOKEN: 
+2026-11-30T17:17:54.0606266Z   VERCEL_TEST_TEAM: vtest314-next-e2e-tests
+2026-11-30T17:17:54.0606673Z   VERCEL_ADAPTER_TEST_TOKEN: 
+2026-11-30T17:17:54.0607149Z   VERCEL_ADAPTER_TEST_TEAM: vtest314-next-adapter-e2e-tests
+2026-11-30T17:17:54.0607643Z   VERCEL_TURBOPACK_TEST_TOKEN: 
+2026-11-30T17:17:54.0608097Z   VERCEL_TURBOPACK_TEST_TEAM: vtest314-next-turbo-e2e-tests
+2026-11-30T17:17:54.0608576Z   PREVIEW_BUILDS_ACCESS: 
+2026-11-30T17:17:54.0608928Z   NEXT_TEST_PREVIEW_BUILDS_BASE_URL: 
+2026-11-30T17:17:54.0609323Z   NEXT_TEST_PREFER_OFFLINE: 1
+2026-11-30T17:17:54.0609726Z   NEXT_CI_RUNNER: ["ubuntu-latest-16-core-arm-oss"]
+2026-11-30T17:17:54.0610181Z   NEXT_TEST_STAGING_PROXY_REGION: 
+2026-11-30T17:17:54.0610564Z   NEXT_TURBOPACK_IO_CONCURRENCY: 64
+2026-11-30T17:17:54.0610974Z   BASELINE_BROWSER_MAPPING_IGNORE_OLD_DATA: 1
+2026-11-30T17:17:54.0611391Z   FNM_RESOLVE_ENGINES: true
+2026-11-30T17:17:54.0611870Z   FNM_MULTISHELL_PATH: /run/user/1001/fnm_multishells/2800_1796059061945
+2026-11-30T17:17:54.0612393Z   FNM_ARCH: arm64
+2026-11-30T17:17:54.0612705Z   FNM_DIR: /home/runner/.local/share/fnm
+2026-11-30T17:17:54.0613086Z   FNM_LOGLEVEL: info
+2026-11-30T17:17:54.0613400Z   FNM_COREPACK_ENABLED: true
+2026-11-30T17:17:54.0613911Z   FNM_NODE_DIST_MIRROR: https://nodejs.org/dist
+2026-11-30T17:17:54.0614356Z   FNM_VERSION_FILE_STRATEGY: local
+2026-11-30T17:17:54.0614718Z ##[endgroup]
+2026-11-30T17:17:54.0720690Z /etc/profile.d/apps-bin-path.sh: line 10: XDG_DATA_DIRS: unbound variable
+2026-11-30T17:17:54.0818465Z ##[group]Run git checkout .
+2026-11-30T17:17:54.0818891Z ^[[36;1mgit checkout .^[[0m
+2026-11-30T17:17:54.0848149Z shell: /usr/bin/bash -leuo pipefail {0}
+2026-11-30T17:17:54.0848564Z env:
+2026-11-30T17:17:54.0848846Z   CARGO_BUILD_WARNINGS: deny
+2026-11-30T17:17:54.0849198Z   NAPI_CLI_VERSION: 3.4.1
+2026-11-30T17:17:54.0849530Z   TURBO_VERSION: 2.11.10
+2026-11-30T17:17:54.0850035Z   TURBO_ARGS: -v --env-mode loose --remote-cache-timeout 300 --log-order stream
+2026-11-30T17:17:54.0850608Z   NODE_LTS_VERSION: 20.9.0
+2026-11-30T17:17:54.0850948Z   TEST_CONCURRENCY: 8
+2026-11-30T17:17:54.0851285Z   TURBO_TASKS_AVAILABLE_PARALLELISM: 4
+2026-11-30T17:17:54.0851665Z   RUST_BACKTRACE: 0
+2026-11-30T17:17:54.0851957Z   TURBO_TEAM: 
+2026-11-30T17:17:54.0852263Z   TURBO_CACHE: local:rw,remote:rw
+2026-11-30T17:17:54.0852631Z   NEXT_TELEMETRY_DISABLED: 1
+2026-11-30T17:17:54.0852991Z   NEXT_SKIP_NATIVE_POSTINSTALL: 1
+2026-11-30T17:17:54.0853352Z   DATADOG_API_KEY: 
+2026-11-30T17:17:54.0853911Z   NEXT_JUNIT_TEST_REPORT: true
+2026-11-30T17:17:54.0854664Z   DD_ENV: ci
+2026-11-30T17:17:54.0854937Z   KV_REST_API_URL: 
+2026-11-30T17:17:54.0855233Z   KV_REST_API_TOKEN: 
+2026-11-30T17:17:54.0855535Z   NEXT_TEST_JOB: 1
+2026-11-30T17:17:54.0855885Z   NEXT_TEST_PASSED_FILE: .next-test-passed.txt
+2026-11-30T17:17:54.0856301Z   VERCEL_TEST_TOKEN: 
+2026-11-30T17:17:54.0856644Z   VERCEL_TEST_TEAM: vtest314-next-e2e-tests
+2026-11-30T17:17:54.0857055Z   VERCEL_ADAPTER_TEST_TOKEN: 
+2026-11-30T17:17:54.0857514Z   VERCEL_ADAPTER_TEST_TEAM: vtest314-next-adapter-e2e-tests
+2026-11-30T17:17:54.0858008Z   VERCEL_TURBOPACK_TEST_TOKEN: 
+2026-11-30T17:17:54.0858458Z   VERCEL_TURBOPACK_TEST_TEAM: vtest314-next-turbo-e2e-tests
+2026-11-30T17:17:54.0858944Z   PREVIEW_BUILDS_ACCESS: 
+2026-11-30T17:17:54.0859305Z   NEXT_TEST_PREVIEW_BUILDS_BASE_URL: 
+2026-11-30T17:17:54.0859695Z   NEXT_TEST_PREFER_OFFLINE: 1
+2026-11-30T17:17:54.0860106Z   NEXT_CI_RUNNER: ["ubuntu-latest-16-core-arm-oss"]
+2026-11-30T17:17:54.0860570Z   NEXT_TEST_STAGING_PROXY_REGION: 
+2026-11-30T17:17:54.0860966Z   NEXT_TURBOPACK_IO_CONCURRENCY: 64
+2026-11-30T17:17:54.0861388Z   BASELINE_BROWSER_MAPPING_IGNORE_OLD_DATA: 1
+2026-11-30T17:17:54.0861813Z   FNM_RESOLVE_ENGINES: true
+2026-11-30T17:17:54.0862292Z   FNM_MULTISHELL_PATH: /run/user/1001/fnm_multishells/2800_1796059061945
+2026-11-30T17:17:54.0862810Z   FNM_ARCH: arm64
+2026-11-30T17:17:54.0863126Z   FNM_DIR: /home/runner/.local/share/fnm
+2026-11-30T17:17:54.0863505Z   FNM_LOGLEVEL: info
+2026-11-30T17:17:54.0863943Z   FNM_COREPACK_ENABLED: true
+2026-11-30T17:17:54.0864354Z   FNM_NODE_DIST_MIRROR: https://nodejs.org/dist
+2026-11-30T17:17:54.0864792Z   FNM_VERSION_FILE_STRATEGY: local
+2026-11-30T17:17:54.0865147Z ##[endgroup]
+2026-11-30T17:17:54.0973395Z /etc/profile.d/apps-bin-path.sh: line 10: XDG_DATA_DIRS: unbound variable
+2026-11-30T17:17:54.5779867Z Updated 24 paths from the index
+2026-11-30T17:17:54.9614565Z ##[group]Run echo STORE_PATH=$(pnpm store path) >> $GITHUB_OUTPUT
+2026-11-30T17:17:54.9615276Z ^[[36;1mecho STORE_PATH=$(pnpm store path) >> $GITHUB_OUTPUT^[[0m
+2026-11-30T17:17:54.9646290Z shell: /usr/bin/bash -leuo pipefail {0}
+2026-11-30T17:17:54.9646697Z env:
+2026-11-30T17:17:54.9646971Z   CARGO_BUILD_WARNINGS: deny
+2026-11-30T17:17:54.9647319Z   NAPI_CLI_VERSION: 3.4.1
+2026-11-30T17:17:54.9647653Z   TURBO_VERSION: 2.11.10
+2026-11-30T17:17:54.9648155Z   TURBO_ARGS: -v --env-mode loose --remote-cache-timeout 300 --log-order stream
+2026-11-30T17:17:54.9648731Z   NODE_LTS_VERSION: 20.9.0
+2026-11-30T17:17:54.9649070Z   TEST_CONCURRENCY: 8
+2026-11-30T17:17:54.9649405Z   TURBO_TASKS_AVAILABLE_PARALLELISM: 4
+2026-11-30T17:17:54.9649788Z   RUST_BACKTRACE: 0
+2026-11-30T17:17:54.9650080Z   TURBO_TEAM: 
+2026-11-30T17:17:54.9650378Z   TURBO_CACHE: local:rw,remote:rw
+2026-11-30T17:17:54.9650743Z   NEXT_TELEMETRY_DISABLED: 1
+2026-11-30T17:17:54.9651105Z   NEXT_SKIP_NATIVE_POSTINSTALL: 1
+2026-11-30T17:17:54.9651540Z   DATADOG_API_KEY: 
+2026-11-30T17:17:54.9651855Z   NEXT_JUNIT_TEST_REPORT: true
+2026-11-30T17:17:54.9652189Z   DD_ENV: ci
+2026-11-30T17:17:54.9652474Z   KV_REST_API_URL: 
+2026-11-30T17:17:54.9652767Z   KV_REST_API_TOKEN: 
+2026-11-30T17:17:54.9653069Z   NEXT_TEST_JOB: 1
+2026-11-30T17:17:54.9653413Z   NEXT_TEST_PASSED_FILE: .next-test-passed.txt
+2026-11-30T17:17:54.9653961Z   VERCEL_TEST_TOKEN: 
+2026-11-30T17:17:54.9654310Z   VERCEL_TEST_TEAM: vtest314-next-e2e-tests
+2026-11-30T17:17:54.9654719Z   VERCEL_ADAPTER_TEST_TOKEN: 
+2026-11-30T17:17:54.9655164Z   VERCEL_ADAPTER_TEST_TEAM: vtest314-next-adapter-e2e-tests
+2026-11-30T17:17:54.9655649Z   VERCEL_TURBOPACK_TEST_TOKEN: 
+2026-11-30T17:17:54.9656093Z   VERCEL_TURBOPACK_TEST_TEAM: vtest314-next-turbo-e2e-tests
+2026-11-30T17:17:54.9656570Z   PREVIEW_BUILDS_ACCESS: 
+2026-11-30T17:17:54.9656926Z   NEXT_TEST_PREVIEW_BUILDS_BASE_URL: 
+2026-11-30T17:17:54.9657306Z   NEXT_TEST_PREFER_OFFLINE: 1
+2026-11-30T17:17:54.9657717Z   NEXT_CI_RUNNER: ["ubuntu-latest-16-core-arm-oss"]
+2026-11-30T17:17:54.9658178Z   NEXT_TEST_STAGING_PROXY_REGION: 
+2026-11-30T17:17:54.9658567Z   NEXT_TURBOPACK_IO_CONCURRENCY: 64
+2026-11-30T17:17:54.9659355Z   BASELINE_BROWSER_MAPPING_IGNORE_OLD_DATA: 1
+2026-11-30T17:17:54.9659780Z   FNM_RESOLVE_ENGINES: true
+2026-11-30T17:17:54.9660248Z   FNM_MULTISHELL_PATH: /run/user/1001/fnm_multishells/2800_1796059061945
+2026-11-30T17:17:54.9660774Z   FNM_ARCH: arm64
+2026-11-30T17:17:54.9661096Z   FNM_DIR: /home/runner/.local/share/fnm
+2026-11-30T17:17:54.9661479Z   FNM_LOGLEVEL: info
+2026-11-30T17:17:54.9661802Z   FNM_COREPACK_ENABLED: true
+2026-11-30T17:17:54.9662204Z   FNM_NODE_DIST_MIRROR: https://nodejs.org/dist
+2026-11-30T17:17:54.9662686Z   FNM_VERSION_FILE_STRATEGY: local
+2026-11-30T17:17:54.9663068Z ##[endgroup]
+2026-11-30T17:17:54.9772728Z /etc/profile.d/apps-bin-path.sh: line 10: XDG_DATA_DIRS: unbound variable
+2026-11-30T17:17:55.1609958Z ##[group]Run actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae
+2026-11-30T17:17:55.1610779Z with:
+2026-11-30T17:17:55.1611251Z   path: /home/runner/.local/share/pnpm/store/v11
+2026-11-30T17:17:55.1612188Z   key: pnpm-store-root-v1-Linux-ARM64-78d0f2b4f5e68349e8d29f227bb5519fb2f830da833e5e3ceeb3e2bacdd0124a
+2026-11-30T17:17:55.1613173Z   enableCrossOsArchive: false
+2026-11-30T17:17:55.1613741Z   fail-on-cache-miss: false
+2026-11-30T17:17:55.1614254Z   lookup-only: false
+2026-11-30T17:17:55.1614672Z   save-always: false
+2026-11-30T17:17:55.1615106Z env:
+2026-11-30T17:17:55.1615558Z   CARGO_BUILD_WARNINGS: deny
+2026-11-30T17:17:55.1616005Z   NAPI_CLI_VERSION: 3.4.1
+2026-11-30T17:17:55.1616516Z   TURBO_VERSION: 2.11.10
+2026-11-30T17:17:55.1617145Z   TURBO_ARGS: -v --env-mode loose --remote-cache-timeout 300 --log-order stream
+2026-11-30T17:17:55.1617908Z   NODE_LTS_VERSION: 20.9.0
+2026-11-30T17:17:55.1618389Z   TEST_CONCURRENCY: 8
+2026-11-30T17:17:55.1618989Z   TURBO_TASKS_AVAILABLE_PARALLELISM: 4
+2026-11-30T17:17:55.1619603Z   RUST_BACKTRACE: 0
+2026-11-30T17:17:55.1620000Z   TURBO_TEAM: 
+2026-11-30T17:17:55.1620624Z   TURBO_CACHE: local:rw,remote:rw
+2026-11-30T17:17:55.1621088Z   NEXT_TELEMETRY_DISABLED: 1
+2026-11-30T17:17:55.1621735Z   NEXT_SKIP_NATIVE_POSTINSTALL: 1
+2026-11-30T17:17:55.1622229Z   DATADOG_API_KEY: 
+2026-11-30T17:17:55.1622714Z   NEXT_JUNIT_TEST_REPORT: true
+2026-11-30T17:17:55.1623288Z   DD_ENV: ci
+2026-11-30T17:17:55.1623854Z   KV_REST_API_URL: 
+2026-11-30T17:17:55.1624283Z   KV_REST_API_TOKEN: 
+2026-11-30T17:17:55.1624671Z   NEXT_TEST_JOB: 1
+2026-11-30T17:17:55.1625250Z   NEXT_TEST_PASSED_FILE: .next-test-passed.txt
+2026-11-30T17:17:55.1625779Z   VERCEL_TEST_TOKEN: 
+2026-11-30T17:17:55.1626262Z   VERCEL_TEST_TEAM: vtest314-next-e2e-tests
+2026-11-30T17:17:55.1626778Z   VERCEL_ADAPTER_TEST_TOKEN: 
+2026-11-30T17:17:55.1627322Z   VERCEL_ADAPTER_TEST_TEAM: vtest314-next-adapter-e2e-tests
+2026-11-30T17:17:55.1627994Z   VERCEL_TURBOPACK_TEST_TOKEN: 
+2026-11-30T17:17:55.1628634Z   VERCEL_TURBOPACK_TEST_TEAM: vtest314-next-turbo-e2e-tests
+2026-11-30T17:17:55.1629172Z   PREVIEW_BUILDS_ACCESS: 
+2026-11-30T17:17:55.1629534Z   NEXT_TEST_PREVIEW_BUILDS_BASE_URL: 
+2026-11-30T17:17:55.1629935Z   NEXT_TEST_PREFER_OFFLINE: 1
+2026-11-30T17:17:55.1630375Z   NEXT_CI_RUNNER: ["ubuntu-latest-16-core-arm-oss"]
+2026-11-30T17:17:55.1630865Z   NEXT_TEST_STAGING_PROXY_REGION: 
+2026-11-30T17:17:55.1631262Z   NEXT_TURBOPACK_IO_CONCURRENCY: 64
+2026-11-30T17:17:55.1631678Z   BASELINE_BROWSER_MAPPING_IGNORE_OLD_DATA: 1
+2026-11-30T17:17:55.1632101Z   FNM_RESOLVE_ENGINES: true
+2026-11-30T17:17:55.1632580Z   FNM_MULTISHELL_PATH: /run/user/1001/fnm_multishells/2800_1796059061945
+2026-11-30T17:17:55.1633110Z   FNM_ARCH: arm64
+2026-11-30T17:17:55.1633441Z   FNM_DIR: /home/runner/.local/share/fnm
+2026-11-30T17:17:55.1633930Z   FNM_LOGLEVEL: info
+2026-11-30T17:17:55.1634247Z   FNM_COREPACK_ENABLED: true
+2026-11-30T17:17:55.1634662Z   FNM_NODE_DIST_MIRROR: https://nodejs.org/dist
+2026-11-30T17:17:55.1635110Z   FNM_VERSION_FILE_STRATEGY: local
+2026-11-30T17:17:55.1635468Z ##[endgroup]
+2026-11-30T17:17:55.3881828Z Cache not found for input keys: pnpm-store-root-v1-Linux-ARM64-78d0f2b4f5e68349e8d29f227bb5519fb2f830da833e5e3ceeb3e2bacdd0124a
+2026-11-30T17:17:55.3974184Z ##[group]Run pnpm install
+2026-11-30T17:17:55.3974885Z ^[[36;1mpnpm install^[[0m
+2026-11-30T17:17:55.4003605Z shell: /usr/bin/bash -leuo pipefail {0}
+2026-11-30T17:17:55.4004110Z env:
+2026-11-30T17:17:55.4004388Z   CARGO_BUILD_WARNINGS: deny
+2026-11-30T17:17:55.4004734Z   NAPI_CLI_VERSION: 3.4.1
+2026-11-30T17:17:55.4005060Z   TURBO_VERSION: 2.11.10
+2026-11-30T17:17:55.4005555Z   TURBO_ARGS: -v --env-mode loose --remote-cache-timeout 300 --log-order stream
+2026-11-30T17:17:55.4006126Z   NODE_LTS_VERSION: 20.9.0
+2026-11-30T17:17:55.4006450Z   TEST_CONCURRENCY: 8
+2026-11-30T17:17:55.4006787Z   TURBO_TASKS_AVAILABLE_PARALLELISM: 4
+2026-11-30T17:17:55.4007163Z   RUST_BACKTRACE: 0
+2026-11-30T17:17:55.4007486Z   TURBO_TEAM: 
+2026-11-30T17:17:55.4007794Z   TURBO_CACHE: local:rw,remote:rw
+2026-11-30T17:17:55.4008165Z   NEXT_TELEMETRY_DISABLED: 1
+2026-11-30T17:17:55.4008530Z   NEXT_SKIP_NATIVE_POSTINSTALL: 1
+2026-11-30T17:17:55.4008892Z   DATADOG_API_KEY: 
+2026-11-30T17:17:55.4009244Z   NEXT_JUNIT_TEST_REPORT: true
+2026-11-30T17:17:55.4009594Z   DD_ENV: ci
+2026-11-30T17:17:55.4009872Z   KV_REST_API_URL: 
+2026-11-30T17:17:55.4010178Z   KV_REST_API_TOKEN: 
+2026-11-30T17:17:55.4010479Z   NEXT_TEST_JOB: 1
+2026-11-30T17:17:55.4010822Z   NEXT_TEST_PASSED_FILE: .next-test-passed.txt
+2026-11-30T17:17:55.4011242Z   VERCEL_TEST_TOKEN: 
+2026-11-30T17:17:55.4011583Z   VERCEL_TEST_TEAM: vtest314-next-e2e-tests
+2026-11-30T17:17:55.4011990Z   VERCEL_ADAPTER_TEST_TOKEN: 
+2026-11-30T17:17:55.4012440Z   VERCEL_ADAPTER_TEST_TEAM: vtest314-next-adapter-e2e-tests
+2026-11-30T17:17:55.4012932Z   VERCEL_TURBOPACK_TEST_TOKEN: 
+2026-11-30T17:17:55.4013377Z   VERCEL_TURBOPACK_TEST_TEAM: vtest314-next-turbo-e2e-tests
+2026-11-30T17:17:55.4013938Z   PREVIEW_BUILDS_ACCESS: 
+2026-11-30T17:17:55.4014288Z   NEXT_TEST_PREVIEW_BUILDS_BASE_URL: 
+2026-11-30T17:17:55.4014672Z   NEXT_TEST_PREFER_OFFLINE: 1
+2026-11-30T17:17:55.4015078Z   NEXT_CI_RUNNER: ["ubuntu-latest-16-core-arm-oss"]
+2026-11-30T17:17:55.4015533Z   NEXT_TEST_STAGING_PROXY_REGION: 
+2026-11-30T17:17:55.4015928Z   NEXT_TURBOPACK_IO_CONCURRENCY: 64
+2026-11-30T17:17:55.4016343Z   BASELINE_BROWSER_MAPPING_IGNORE_OLD_DATA: 1
+2026-11-30T17:17:55.4016761Z   FNM_RESOLVE_ENGINES: true
+2026-11-30T17:17:55.4017228Z   FNM_MULTISHELL_PATH: /run/user/1001/fnm_multishells/2800_1796059061945
+2026-11-30T17:17:55.4017745Z   FNM_ARCH: arm64
+2026-11-30T17:17:55.4018056Z   FNM_DIR: /home/runner/.local/share/fnm
+2026-11-30T17:17:55.4018437Z   FNM_LOGLEVEL: info
+2026-11-30T17:17:55.4018751Z   FNM_COREPACK_ENABLED: true
+2026-11-30T17:17:55.4019154Z   FNM_NODE_DIST_MIRROR: https://nodejs.org/dist
+2026-11-30T17:17:55.4019592Z   FNM_VERSION_FILE_STRATEGY: local
+2026-11-30T17:17:55.4019949Z ##[endgroup]
+2026-11-30T17:17:55.4119212Z /etc/profile.d/apps-bin-path.sh: line 10: XDG_DATA_DIRS: unbound variable
+2026-11-30T17:17:55.5400475Z Scope: all 41 workspace projects
+2026-11-30T17:17:55.6435247Z . pnpm:devPreinstall$ node scripts/create-next-bin-placeholder.mjs
+2026-11-30T17:17:55.6810700Z . pnpm:devPreinstall: Done
+2026-11-30T17:17:55.8499407Z ? Verifying lockfile against supply-chain policies (3812 entries)...
+2026-11-30T17:17:56.0438935Z Packages are hard linked from the content-addressable store to the virtual store.
+2026-11-30T17:17:56.0439755Z   Content-addressable store is at: /home/runner/.local/share/pnpm/store/v11
+2026-11-30T17:17:56.0440395Z   Virtual store is at:             node_modules/.pnpm
+2026-11-30T17:17:56.0690779Z Downloading @img/sharp-libvips-linux-arm64@1.3.5: 0.00 B/8.60 MB
+2026-11-30T17:17:56.1388108Z Downloading @turbo/linux-arm64@2.11.10: 0.00 B/19.67 MB
+2026-11-30T17:17:56.5436575Z Downloading @swc/core-linux-arm64-gnu@1.11.24: 0.00 B/16.56 MB
+2026-11-30T17:17:56.6552732Z Downloading @ast-grep/cli-linux-arm64-gnu@0.42.0: 0.00 B/7.23 MB
+2026-11-30T17:17:57.6577157Z Progress: resolved 3568, reused 0, downloaded 805, added 832
+2026-11-30T17:17:57.9486263Z Downloading @next/rspack-binding-linux-arm64-gnu@1.0.3: 0.00 B/19.42 MB
+2026-11-30T17:17:59.4651669Z Downloading @next/rspack-binding-linux-arm64-gnu@1.0.3: 4.81 MB/19.42 MB
+2026-11-30T17:17:59.4665311Z Downloading @datadog/native-iast-taint-tracking@1.5.0: 0.00 B/5.48 MB
+2026-11-30T17:18:00.4044332Z Downloading @rspack/binding-linux-arm64-gnu@1.6.7: 0.00 B/17.20 MB
+2026-11-30T17:18:00.4062634Z Downloading firebase@7.14.5: 0.00 B/5.89 MB
+2026-11-30T17:18:00.6202203Z Downloading @img/sharp-libvips-linux-arm64@1.3.3: 0.00 B/8.45 MB
+2026-11-30T17:18:00.6940792Z Downloading typescript@4.9.5: 0.00 B/11.62 MB
+2026-11-30T17:18:00.7606279Z Downloading next@16.4.0-canary.31: 0.00 B/42.53 MB
+2026-11-30T17:18:00.7720923Z Downloading @img/sharp-libvips-linux-arm64@1.3.4: 0.00 B/8.48 MB
+2026-11-30T17:18:01.7798482Z Progress: resolved 3568, reused 0, downloaded 2403, added 2464
+2026-11-30T17:18:01.8639944Z Downloading @next/swc-linux-arm64-gnu@16.4.0-canary.31: 0.00 B/32.43 MB
+2026-11-30T17:18:01.8891260Z Downloading @rspack/binding-linux-arm64-gnu@2.0.4: 0.00 B/17.46 MB
+2026-11-30T17:18:02.8911831Z Progress: resolved 3568, reused 0, downloaded 2891, added 2947
+2026-11-30T17:18:03.8913142Z Progress: resolved 3568, reused 0, downloaded 3255, added 3328
+2026-11-30T17:18:04.2985257Z ✗ Lockfile failed supply-chain policy check (3812 entries in 8.4s)
+2026-11-30T17:18:04.2985918Z Lockfile is up to date, resolution step is skipped
+2026-11-30T17:18:05.4321863Z Error: ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION
+2026-11-30T17:18:05.4322221Z 
+2026-11-30T17:18:05.4322563Z   × installing dependencies
+2026-11-30T17:18:05.4323104Z   ╰─▶ 17 lockfile entries failed verification:
+2026-11-30T17:18:05.4324042Z         @img/sharp-darwin-arm64@0.35.6 was published at 2026-11-
+2026-11-30T17:18:05.4324678Z       28T19:00:14.000Z, within the minimumReleaseAge cutoff (2026-11-
+2026-11-30T17:18:05.4325172Z       28T17:17:55.643Z)
+2026-11-30T17:18:05.4325566Z         @img/sharp-darwin-x64@0.35.6 was published at 2026-11-
+2026-11-30T17:18:05.4326141Z       28T19:00:17.000Z, within the minimumReleaseAge cutoff (2026-11-
+2026-11-30T17:18:05.4326637Z       28T17:17:55.643Z)
+2026-11-30T17:18:05.4327087Z         @img/sharp-freebsd-wasm32@0.35.6 was published at 2026-11-
+2026-11-30T17:18:05.4327762Z       28T19:00:21.000Z, within the minimumReleaseAge cutoff (2026-11-
+2026-11-30T17:18:05.4328261Z       28T17:17:55.643Z)
+2026-11-30T17:18:05.4328658Z         @img/sharp-linux-arm64@0.35.6 was published at 2026-11-
+2026-11-30T17:18:05.4329234Z       28T19:00:27.000Z, within the minimumReleaseAge cutoff (2026-11-
+2026-11-30T17:18:05.4329724Z       28T17:17:55.643Z)
+2026-11-30T17:18:05.4330183Z         @img/sharp-linux-arm@0.35.6 was published at 2026-11-28T19:00:24.000Z,
+2026-11-30T17:18:05.4330830Z       within the minimumReleaseAge cutoff (2026-11-28T17:17:55.643Z)
+2026-11-30T17:18:05.4331422Z         @img/sharp-linux-ppc64@0.35.6 was published at 2026-11-
+2026-11-30T17:18:05.4331996Z       28T19:00:31.000Z, within the minimumReleaseAge cutoff (2026-11-
+2026-11-30T17:18:05.4332478Z       28T17:17:55.643Z)
+2026-11-30T17:18:05.4332896Z         @img/sharp-linux-riscv64@0.35.6 was published at 2026-11-
+2026-11-30T17:18:05.4333488Z       28T19:00:34.000Z, within the minimumReleaseAge cutoff (2026-11-
+2026-11-30T17:18:05.4334098Z       28T17:17:55.643Z)
+2026-11-30T17:18:05.4334496Z         @img/sharp-linux-s390x@0.35.6 was published at 2026-11-
+2026-11-30T17:18:05.4335073Z       28T19:00:37.000Z, within the minimumReleaseAge cutoff (2026-11-
+2026-11-30T17:18:05.4335554Z       28T17:17:55.643Z)
+2026-11-30T17:18:05.4336006Z         @img/sharp-linux-x64@0.35.6 was published at 2026-11-28T19:00:41.000Z,
+2026-11-30T17:18:05.4336655Z       within the minimumReleaseAge cutoff (2026-11-28T17:17:55.643Z)
+2026-11-30T17:18:05.4337259Z         @img/sharp-linuxmusl-arm64@0.35.6 was published at 2026-11-
+2026-11-30T17:18:05.4337866Z       28T19:00:44.000Z, within the minimumReleaseAge cutoff (2026-11-
+2026-11-30T17:18:05.4338358Z       28T17:17:55.643Z)
+2026-11-30T17:18:05.4338770Z         @img/sharp-linuxmusl-x64@0.35.6 was published at 2026-11-
+2026-11-30T17:18:05.4339836Z       28T19:00:47.000Z, within the minimumReleaseAge cutoff (2026-11-
+2026-11-30T17:18:05.4340570Z       28T17:17:55.643Z)
+2026-11-30T17:18:05.4341012Z         @img/sharp-wasm32@0.35.6 was published at 2026-11-28T19:00:51.000Z,
+2026-11-30T17:18:05.4341647Z       within the minimumReleaseAge cutoff (2026-11-28T17:17:55.643Z)
+2026-11-30T17:18:05.4342284Z         @img/sharp-webcontainers-wasm32@0.35.6 was published at 2026-11-
+2026-11-30T17:18:05.4342914Z       28T19:00:55.000Z, within the minimumReleaseAge cutoff (2026-11-
+2026-11-30T17:18:05.4343408Z       28T17:17:55.643Z)
+2026-11-30T17:18:05.4343910Z         @img/sharp-win32-arm64@0.35.6 was published at 2026-11-
+2026-11-30T17:18:05.4344497Z       28T19:01:00.000Z, within the minimumReleaseAge cutoff (2026-11-
+2026-11-30T17:18:05.4344981Z       28T17:17:55.643Z)
+2026-11-30T17:18:05.4345372Z         @img/sharp-win32-ia32@0.35.6 was published at 2026-11-
+2026-11-30T17:18:05.4345936Z       28T19:01:05.000Z, within the minimumReleaseAge cutoff (2026-11-
+2026-11-30T17:18:05.4346417Z       28T17:17:55.643Z)
+2026-11-30T17:18:05.4346877Z         @img/sharp-win32-x64@0.35.6 was published at 2026-11-28T19:01:10.000Z,
+2026-11-30T17:18:05.4347538Z       within the minimumReleaseAge cutoff (2026-11-28T17:17:55.643Z)
+2026-11-30T17:18:05.4348161Z         sharp@0.35.6 was published at 2026-11-28T19:01:15.000Z, within the
+2026-11-30T17:18:05.4348770Z       minimumReleaseAge cutoff (2026-11-28T17:17:55.643Z)
+2026-11-30T17:18:05.4349381Z   help: The lockfile contains entries that the active policies reject. This
+2026-11-30T17:18:05.4350078Z         can mean the lockfile is stale, or that someone committed a lockfile
+2026-11-30T17:18:05.4350989Z         that bypassed the policy locally — inspect recent changes to pnpm-
+2026-11-30T17:18:05.4351674Z         lock.yaml before trusting it. If the changes look expected, run "pnpm
+2026-11-30T17:18:05.4352352Z         clean --lockfile" and then "pnpm install" to rebuild from a fresh
+2026-11-30T17:18:05.4353008Z         resolution. If the fresh resolution still fails and you trust the
+2026-11-30T17:18:05.4353748Z         affected packages, relax the policy that flagged them.
+2026-11-30T17:18:05.4354134Z 
+2026-11-30T17:18:05.5110077Z ##[error]Process completed with exit code 1.
+2026-11-30T17:18:05.5239098Z Waiting for background step(s) to complete: copy-pnpm-cache
+2026-11-30T17:18:05.5240093Z Finished waiting for background step(s).
+2026-11-30T17:18:05.5275515Z No background steps remaining to wait for.
+2026-11-30T17:18:05.5276110Z Finished waiting for all background step(s).
+2026-11-30T17:18:05.5326396Z ##[group]Run rm -f /tmp/package-lock.json
+2026-11-30T17:18:05.5326909Z ^[[36;1mrm -f /tmp/package-lock.json^[[0m
+2026-11-30T17:18:05.5356860Z shell: /usr/bin/bash -leuo pipefail {0}
+2026-11-30T17:18:05.5357260Z env:
+2026-11-30T17:18:05.5357541Z   CARGO_BUILD_WARNINGS: deny
+2026-11-30T17:18:05.5357892Z   NAPI_CLI_VERSION: 3.4.1
+2026-11-30T17:18:05.5358217Z   TURBO_VERSION: 2.11.10
+2026-11-30T17:18:05.5358712Z   TURBO_ARGS: -v --env-mode loose --remote-cache-timeout 300 --log-order stream
+2026-11-30T17:18:05.5359283Z   NODE_LTS_VERSION: 20.9.0
+2026-11-30T17:18:05.5359637Z   TEST_CONCURRENCY: 8
+2026-11-30T17:18:05.5359969Z   TURBO_TASKS_AVAILABLE_PARALLELISM: 4
+2026-11-30T17:18:05.5360345Z   RUST_BACKTRACE: 0
+2026-11-30T17:18:05.5360636Z   TURBO_TEAM: 
+2026-11-30T17:18:05.5360931Z   TURBO_CACHE: local:rw,remote:rw
+2026-11-30T17:18:05.5361306Z   NEXT_TELEMETRY_DISABLED: 1
+2026-11-30T17:18:05.5361664Z   NEXT_SKIP_NATIVE_POSTINSTALL: 1
+2026-11-30T17:18:05.5362019Z   DATADOG_API_KEY: 
+2026-11-30T17:18:05.5362361Z   NEXT_JUNIT_TEST_REPORT: true
+2026-11-30T17:18:05.5362703Z   DD_ENV: ci
+2026-11-30T17:18:05.5362969Z   KV_REST_API_URL: 
+2026-11-30T17:18:05.5363259Z   KV_REST_API_TOKEN: 
+2026-11-30T17:18:05.5363562Z   NEXT_TEST_JOB: 1
+2026-11-30T17:18:05.5364042Z   NEXT_TEST_PASSED_FILE: .next-test-passed.txt
+2026-11-30T17:18:05.5364457Z   VERCEL_TEST_TOKEN: 
+2026-11-30T17:18:05.5364797Z   VERCEL_TEST_TEAM: vtest314-next-e2e-tests
+2026-11-30T17:18:05.5365202Z   VERCEL_ADAPTER_TEST_TOKEN: 
+2026-11-30T17:18:05.5365645Z   VERCEL_ADAPTER_TEST_TEAM: vtest314-next-adapter-e2e-tests
+2026-11-30T17:18:05.5366494Z   VERCEL_TURBOPACK_TEST_TOKEN: 
+2026-11-30T17:18:05.5366941Z   VERCEL_TURBOPACK_TEST_TEAM: vtest314-next-turbo-e2e-tests
+2026-11-30T17:18:05.5367420Z   PREVIEW_BUILDS_ACCESS: 
+2026-11-30T17:18:05.5367770Z   NEXT_TEST_PREVIEW_BUILDS_BASE_URL: 
+2026-11-30T17:18:05.5368152Z   NEXT_TEST_PREFER_OFFLINE: 1
+2026-11-30T17:18:05.5368556Z   NEXT_CI_RUNNER: ["ubuntu-latest-16-core-arm-oss"]
+2026-11-30T17:18:05.5369018Z   NEXT_TEST_STAGING_PROXY_REGION: 
+2026-11-30T17:18:05.5369410Z   NEXT_TURBOPACK_IO_CONCURRENCY: 64
+2026-11-30T17:18:05.5369821Z   BASELINE_BROWSER_MAPPING_IGNORE_OLD_DATA: 1
+2026-11-30T17:18:05.5370242Z   FNM_RESOLVE_ENGINES: true
+2026-11-30T17:18:05.5370713Z   FNM_MULTISHELL_PATH: /run/user/1001/fnm_multishells/2800_1796059061945
+2026-11-30T17:18:05.5371233Z   FNM_ARCH: arm64
+2026-11-30T17:18:05.5371546Z   FNM_DIR: /home/runner/.local/share/fnm
+2026-11-30T17:18:05.5371929Z   FNM_LOGLEVEL: info
+2026-11-30T17:18:05.5372244Z   FNM_COREPACK_ENABLED: true
+2026-11-30T17:18:05.5372648Z   FNM_NODE_DIST_MIRROR: https://nodejs.org/dist
+2026-11-30T17:18:05.5373082Z   FNM_VERSION_FILE_STRATEGY: local
+2026-11-30T17:18:05.5373434Z ##[endgroup]
+2026-11-30T17:18:05.5475889Z /etc/profile.d/apps-bin-path.sh: line 10: XDG_DATA_DIRS: unbound variable
+2026-11-30T17:18:05.5567490Z ##[group]Run actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+2026-11-30T17:18:05.5568100Z with:
+2026-11-30T17:18:05.5568374Z   name: turbo-run-summary-
+2026-11-30T17:18:05.5568704Z   path: .turbo/runs
+2026-11-30T17:18:05.5569012Z   if-no-files-found: ignore
+2026-11-30T17:18:05.5569355Z   compression-level: 6
+2026-11-30T17:18:05.5569663Z   overwrite: false
+2026-11-30T17:18:05.5569972Z   include-hidden-files: false
+2026-11-30T17:18:05.5570317Z   archive: true
+2026-11-30T17:18:05.5570589Z env:
+2026-11-30T17:18:05.5570856Z   CARGO_BUILD_WARNINGS: deny
+2026-11-30T17:18:05.5571224Z   NAPI_CLI_VERSION: 3.4.1
+2026-11-30T17:18:05.5571554Z   TURBO_VERSION: 2.11.10
+2026-11-30T17:18:05.5572074Z   TURBO_ARGS: -v --env-mode loose --remote-cache-timeout 300 --log-order stream
+2026-11-30T17:18:05.5572642Z   NODE_LTS_VERSION: 20.9.0
+2026-11-30T17:18:05.5572968Z   TEST_CONCURRENCY: 8
+2026-11-30T17:18:05.5573298Z   TURBO_TASKS_AVAILABLE_PARALLELISM: 4
+2026-11-30T17:18:05.5573837Z   RUST_BACKTRACE: 0
+2026-11-30T17:18:05.5574155Z   TURBO_TEAM: 
+2026-11-30T17:18:05.5574451Z   TURBO_CACHE: local:rw,remote:rw
+2026-11-30T17:18:05.5574817Z   NEXT_TELEMETRY_DISABLED: 1
+2026-11-30T17:18:05.5575175Z   NEXT_SKIP_NATIVE_POSTINSTALL: 1
+2026-11-30T17:18:05.5575529Z   DATADOG_API_KEY: 
+2026-11-30T17:18:05.5575833Z   NEXT_JUNIT_TEST_REPORT: true
+2026-11-30T17:18:05.5576165Z   DD_ENV: ci
+2026-11-30T17:18:05.5576438Z   KV_REST_API_URL: 
+2026-11-30T17:18:05.5576740Z   KV_REST_API_TOKEN: 
+2026-11-30T17:18:05.5577042Z   NEXT_TEST_JOB: 1
+2026-11-30T17:18:05.5577382Z   NEXT_TEST_PASSED_FILE: .next-test-passed.txt
+2026-11-30T17:18:05.5577798Z   VERCEL_TEST_TOKEN: 
+2026-11-30T17:18:05.5578135Z   VERCEL_TEST_TEAM: vtest314-next-e2e-tests
+2026-11-30T17:18:05.5578556Z   VERCEL_ADAPTER_TEST_TOKEN: 
+2026-11-30T17:18:05.5578999Z   VERCEL_ADAPTER_TEST_TEAM: vtest314-next-adapter-e2e-tests
+2026-11-30T17:18:05.5579488Z   VERCEL_TURBOPACK_TEST_TOKEN: 
+2026-11-30T17:18:05.5579943Z   VERCEL_TURBOPACK_TEST_TEAM: vtest314-next-turbo-e2e-tests
+2026-11-30T17:18:05.5580433Z   PREVIEW_BUILDS_ACCESS: 
+2026-11-30T17:18:05.5580788Z   NEXT_TEST_PREVIEW_BUILDS_BASE_URL: 
+2026-11-30T17:18:05.5581170Z   NEXT_TEST_PREFER_OFFLINE: 1
+2026-11-30T17:18:05.5581576Z   NEXT_CI_RUNNER: ["ubuntu-latest-16-core-arm-oss"]
+2026-11-30T17:18:05.5582034Z   NEXT_TEST_STAGING_PROXY_REGION: 
+2026-11-30T17:18:05.5582412Z   NEXT_TURBOPACK_IO_CONCURRENCY: 64
+2026-11-30T17:18:05.5582823Z   BASELINE_BROWSER_MAPPING_IGNORE_OLD_DATA: 1
+2026-11-30T17:18:05.5583234Z   FNM_RESOLVE_ENGINES: true
+2026-11-30T17:18:05.5583847Z   FNM_MULTISHELL_PATH: /run/user/1001/fnm_multishells/2800_1796059061945
+2026-11-30T17:18:05.5584379Z   FNM_ARCH: arm64
+2026-11-30T17:18:05.5584705Z   FNM_DIR: /home/runner/.local/share/fnm
+2026-11-30T17:18:05.5585472Z   FNM_LOGLEVEL: info
+2026-11-30T17:18:05.5585787Z   FNM_COREPACK_ENABLED: true
+2026-11-30T17:18:05.5586186Z   FNM_NODE_DIST_MIRROR: https://nodejs.org/dist
+2026-11-30T17:18:05.5586625Z   FNM_VERSION_FILE_STRATEGY: local
+2026-11-30T17:18:05.5586989Z ##[endgroup]
+2026-11-30T17:18:05.7109992Z No files were found with the provided path: .turbo/runs. No artifacts will be uploaded.
+2026-11-30T17:18:05.7387523Z Post job cleanup.
+2026-11-30T17:18:05.8341831Z [command]/usr/bin/git version
+2026-11-30T17:18:05.8382861Z git version 2.56.1
+2026-11-30T17:18:05.8420173Z Copying '/home/runner/.gitconfig' to '/home/runner/work/_temp/7d71d69f-1866-40b5-8985-8031ffa80d29/.gitconfig'
+2026-11-30T17:18:05.8430487Z Temporarily overriding HOME='/home/runner/work/_temp/7d71d69f-1866-40b5-8985-8031ffa80d29' before making global git config changes
+2026-11-30T17:18:05.8431818Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T17:18:05.8437633Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/next.js/next.js
+2026-11-30T17:18:05.8473226Z Removing SSH command configuration
+2026-11-30T17:18:05.8480799Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T17:18:05.8518604Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T17:18:05.8875276Z Removing HTTP extra header
+2026-11-30T17:18:05.8882499Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T17:18:05.8923175Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T17:18:05.9274832Z Removing includeIf entries pointing to credentials config files
+2026-11-30T17:18:05.9284211Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T17:18:05.9324011Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T17:18:05.9899816Z Evaluate and set job outputs
+2026-11-30T17:18:05.9906802Z Cleaning up orphan processes
