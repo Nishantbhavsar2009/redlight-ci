@@ -41,9 +41,9 @@ typescript, vite, vitest, playwright, vercel, github-api, github-actions, html, 
 
 ## Testing instructions for judges
 1. Open https://genhacks-open.vercel.app.
-2. Click any chip, e.g. "hashicorp/terraform staticcheck" or "vuejs/core TypeScript". Result appears in about a second; use "Jump to line" to see the line in the full log.
+2. Click "No log handy? Try a real 1,913-line failure" (or any chip, e.g. "hashicorp/terraform staticcheck") or "vuejs/core TypeScript". Result appears in about a second; use "Jump to line" to see the line in the full log.
 3. Try "moby/moby PR policy check" (not a code error) and "docker/build-push-action" (infra).
-4. Paste your own failed log, or a GitHub run URL (you get the failed job/step/annotations; the page explains why the full log needs a token).
+4. Paste your own failed log (raw log, `gh run view --log-failed` output, or text copied from GitHub's web log viewer), or a GitHub run URL (you get the failed job/step/annotations; the page explains why the full log needs a token).
 5. Run tests: `npm install && npm test` (94 tests); browser suite: `npm run e2e`.
 
 ## Honesty notes (keep in write-up)
@@ -55,7 +55,7 @@ Sample logs are saved public CI output shown for demonstration with attribution;
 | Time | Shot | Say (exact words) |
 |---|---|---|
 | 0:00-0:12 | A long failed GitHub log scrolled to its "exit code 1" footer, then RedLight home | "A student's first pull request fails. The log just says exit code 1, and the actionable error is hundreds of lines above it. RedLight finds that error, explains it, and jumps to the evidence." |
-| 0:12-0:35 | Click "hashicorp/terraform staticcheck". Show the card (message, file:line), then click "Jump to line" and show the highlighted row in the full log | "I click a real failed Terraform run. RedLight scanned nineteen hundred lines, found the staticcheck diagnostic with its file and line, and one click shows it in the full log. The parser took about ten milliseconds on my laptop." |
+| 0:12-0:35 | Click "No log handy? Try a real 1,913-line failure" (loads the Terraform run). Show the card (message, file:line), then click "Jump to line" and show the highlighted row in the full log | "I click a real failed Terraform run. RedLight scanned nineteen hundred lines, found the staticcheck diagnostic with its file and line, and one click shows it in the full log. The parser took about ten milliseconds on my laptop." |
 | 0:35-1:00 | Scroll the card: What happened, How to fix, copy a command | "It explains in plain English that this is unused code, and gives fix steps and a command I can copy. Commands only ever include plain package or file names from the log; anything suspicious is left out." |
 | 1:00-1:25 | Click vuejs/core (TypeScript) then moby (policy check); then paste a made-up unfamiliar log and show the "no match" or "Best lead" fallback | "Another ecosystem: a TypeScript type error. This one is a repository policy check, not code. And for a format it does not know, it says so and shows only a lead, instead of guessing." |
 | 1:25-1:45 | Paste a GitHub run URL; show the failed job/step note | "For GitHub URLs the public API gives the failed job, step and annotations. GitHub does not serve job logs without authentication, even for public repos, so for the full analysis you paste the log or your own read-only token. I will not show a token here." |
