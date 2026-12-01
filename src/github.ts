@@ -1,6 +1,6 @@
 /** GitHub Actions URL parsing + (optional) API access. The only host we talk to is api.github.com. */
 
-export interface RunRef { owner: string; repo: string; runId?: number; jobId?: number }
+export interface RunRef { owner: string; repo: string; runId?: number; jobId?: number; attempt?: number }
 
 const NAME = '[A-Za-z0-9_.-]+';
 
@@ -11,8 +11,8 @@ export function parseGithubUrl(input: string): RunRef | null {
   try { u = new URL(/^https?:\/\//i.test(s) ? s : 'https://' + s); } catch { return null; }
   if (u.hostname !== 'github.com' && u.hostname !== 'www.github.com') return null;
   const path = u.pathname;
-  let m = new RegExp(`^/(${NAME})/(${NAME})/actions/runs/(\\d+)(?:/attempts/\\d+)?(?:/job/(\\d+))?/?$`).exec(path);
-  if (m) return { owner: m[1], repo: m[2], runId: Number(m[3]), jobId: m[4] ? Number(m[4]) : undefined };
+  let m = new RegExp(`^/(${NAME})/(${NAME})/actions/runs/(\\d+)(?:/attempts/(\\d+))?(?:/job/(\\d+))?/?$`).exec(path);
+  if (m) return { owner: m[1], repo: m[2], runId: Number(m[3]), jobId: m[5] ? Number(m[5]) : undefined, ...(m[4] ? { attempt: Number(m[4]) } : {}) };
   m = new RegExp(`^/(${NAME})/(${NAME})/runs/(\\d+)/?$`).exec(path); // check-run URL == job id
   if (m) return { owner: m[1], repo: m[2], jobId: Number(m[3]) };
   m = new RegExp(`^/(${NAME})/(${NAME})/pull/\\d+/checks$`).exec(path);
@@ -52,24 +52,37 @@ async function gh(path: string, token?: string, accept = 'application/vnd.github
   throw new GhError('other', `GitHub API error ${res.status}.`);
 }
 
+const MAX_PAGES = 5;
+
+async function pages<T>(path: string, key: string, token?: string): Promise<T[]> {
+  const out: T[] = [];
+  for (let page = 1; page <= MAX_PAGES; page++) {
+    const body = (await (await gh(`${path}${path.includes('?') ? '&' : '?'}per_page=100&page=${page}`, token)).json()) as Record<string, T[]> | T[];
+    const items = (Array.isArray(body) ? body : body[key]) ?? [];
+    out.push(...items);
+    if (items.length < 100) break;
+  }
+  return out;
+}
+
 export async function fetchRun(ref: RunRef, token?: string): Promise<{ run?: RunInfo; jobs: Job[] }> {
   const base = `/repos/${ref.owner}/${ref.repo}`;
   if (ref.runId) {
-    const [runRes, jobsRes] = await Promise.all([gh(`${base}/actions/runs/${ref.runId}`, token), gh(`${base}/actions/runs/${ref.runId}/jobs?per_page=100&filter=latest`, token)]);
-    const run = (await runRes.json()) as RunInfo;
-    const jobs = ((await jobsRes.json()) as { jobs: Job[] }).jobs;
+    const runPath = ref.attempt ? `${base}/actions/runs/${ref.runId}/attempts/${ref.attempt}` : `${base}/actions/runs/${ref.runId}`;
+    const run = (await (await gh(runPath, token)).json()) as RunInfo;
+    // an explicit attempt lists that attempt's jobs; otherwise only the latest attempt
+    const jobs = await pages<Job>(ref.attempt ? `${runPath}/jobs` : `${runPath}/jobs?filter=latest`, 'jobs', token);
     return { run, jobs };
   }
   const job = (await (await gh(`${base}/actions/jobs/${ref.jobId}`, token)).json()) as Job;
   return { jobs: [job] };
 }
 
-export async function fetchAnnotations(ref: RunRef, jobId: number, token?: string): Promise<Annotation[]> {
+export async function fetchAnnotations(ref: RunRef, jobId: number, token?: string): Promise<{ items: Annotation[]; error?: string }> {
   try {
-    const r = await gh(`/repos/${ref.owner}/${ref.repo}/check-runs/${jobId}/annotations?per_page=50`, token);
-    return (await r.json()) as Annotation[];
-  } catch {
-    return [];
+    return { items: await pages<Annotation>(`/repos/${ref.owner}/${ref.repo}/check-runs/${jobId}/annotations`, '', token) };
+  } catch (e) {
+    return { items: [], error: e instanceof Error ? e.message : String(e) };
   }
 }
 

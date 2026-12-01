@@ -1,5 +1,5 @@
 import type { Finding, Parser } from '../types';
-import { blank, clip, extend, f, scan, shortPath, textOf } from '../util';
+import { blank, clip, extend, f, ph, scan, sh, shortPath, textOf } from '../util';
 
 const EXIT_ONLY = /^(?:Process completed with exit code \d+|The process '.+' failed with exit code \d+)\.?$/;
 const POLICY = /\b(PR|pull request|label|milestone|changelog|release[- ]notes?|assigned|banned|size limit|title|semantic|CLA|signed[- ]off|DCO|trailer|run-ci)\b/i;
@@ -13,7 +13,7 @@ const shell: Parser = (ctx) => {
     out.push(f({ parser: 'shell', tier: 3, category: 'config', title: `Command not found: ${m[1]}`, code: '127', root: i, message: clip(lines[i].text), explain: `The step runs "${m[1]}" but no such program is installed on the runner (or it is not on PATH). Exit code 127 always means "command not found".`, fix: [`Install it in an earlier step (setup action, apt-get install, npm i -g, or a local devDependency run via npx).`, 'Check for a typo and for the right working directory.', 'On Windows/macOS runners the tool set differs from Ubuntu.'] }));
   }
   for (const [i, m] of scan(ctx, /^(?:\S+: )?(?:line \d+: )?(\.?\/?[\w./-]+): Permission denied$/)) {
-    out.push(f({ parser: 'shell', tier: 3, category: 'config', title: `Permission denied running ${m[1]}`, code: '126', root: i, message: clip(lines[i].text), explain: 'The script file is not marked executable (git did not record the executable bit) or you are running a directory.', fix: ['Make it executable and commit: `git update-index --chmod=+x <file>`.', 'Or run it explicitly with `bash <file>`.'], commands: [`chmod +x ${m[1]}`, `git update-index --chmod=+x ${m[1]}`] }));
+    out.push(f({ parser: 'shell', tier: 3, category: 'config', title: `Permission denied running ${m[1]}`, code: '126', root: i, message: clip(lines[i].text), explain: 'The script file is not marked executable (git did not record the executable bit) or you are running a directory.', fix: ['Make it executable and commit: `git update-index --chmod=+x <file>`.', 'Or run it explicitly with `bash <file>`.'], commands: [sh`chmod +x ${m[1]}`, sh`git update-index --chmod=+x ${m[1]}`] }));
   }
   for (const [i, m] of scan(ctx, /^(?:\S+: )?(?:line \d+: )?(?:cd: )?([\w./@~-]+): No such file or directory$/)) {
     out.push(f({ parser: 'shell', tier: 3, category: 'config', title: `No such file or directory: ${m[1]}`, code: 'ENOENT', root: i, message: clip(lines[i].text), explain: 'The step refers to a path that does not exist on the runner: a wrong working directory, a file that is not committed, or output from an earlier step that did not run.', fix: ['Check the path (case matters on Linux) and the step\'s `working-directory`.', 'Make sure the file is committed and not git-ignored.'] }));
@@ -53,7 +53,7 @@ const misc: Parser = (ctx) => {
   const out: Finding[] = [];
   const { lines } = ctx;
   for (const [i, m] of scan(ctx, /^FAIL: (\/\/\S+) \(Exit (\d+)\)|^ERROR: (\S+BUILD(?:\.bazel)?:\d+:\d+): (.*)$/)) {
-    out.push(f({ parser: 'bazel', tier: 2, category: m[1] ? 'test' : 'build', title: m[1] ? `Bazel test failed: ${m[1]}` : 'Bazel build error', code: m[2] ? `exit ${m[2]}` : undefined, root: i, message: clip(lines[i].text, 300), explain: m[1] ? 'A Bazel test target failed. Bazel prints the path to its test.log; the useful output is in that log, not this summary.' : 'Bazel could not build a target.', fix: ['Open the test.log path printed on the line after FAIL (or re-run with `--test_output=errors`).', 'Run: bazel test <target> --test_output=errors'], commands: m[1] ? [`bazel test ${m[1]} --test_output=errors`] : undefined }));
+    out.push(f({ parser: 'bazel', tier: 2, category: m[1] ? 'test' : 'build', title: m[1] ? `Bazel test failed: ${m[1]}` : 'Bazel build error', code: m[2] ? `exit ${m[2]}` : undefined, root: i, message: clip(lines[i].text, 300), explain: m[1] ? 'A Bazel test target failed. Bazel prints the path to its test.log; the useful output is in that log, not this summary.' : 'Bazel could not build a target.', fix: ['Open the test.log path printed on the line after FAIL (or re-run with `--test_output=errors`).', 'Run: bazel test <target> --test_output=errors'], commands: m[1] ? [sh`bazel test ${m[1]} --test_output=errors`] : undefined }));
   }
   // terraform
   for (let i = 0; i < lines.length; i++) {
@@ -111,7 +111,7 @@ const generic: Parser = (ctx) => {
     out.push(f({ parser: 'make', tier: 1, category: 'build', title: 'A make target failed', code: 'make', root: i, message: clip(lines[i].text), explain: 'make reports that the recipe for this target failed. It is only the messenger: the real error is printed above it.', fix: ['Scroll up to the first error above this line.'] }));
   }
   for (const [i, m] of scan(ctx, /^\s*(\w[\w-]*): FAIL code (\d+)/)) {
-    out.push(f({ parser: 'tox', tier: 1, category: 'test', title: `tox environment "${m[1]}" failed`, code: 'tox', root: i, message: clip(lines[i].text), explain: 'tox ran this environment and its command returned a failure. The real error is printed above.', fix: [`Run \`tox -e ${m[1]}\` locally.`, 'Read the output above this line.'] }));
+    out.push(f({ parser: 'tox', tier: 1, category: 'test', title: `tox environment "${m[1]}" failed`, code: 'tox', root: i, message: clip(lines[i].text), explain: 'tox ran this environment and its command returned a failure. The real error is printed above.', fix: [`Run \`tox -e ${ph(m[1], 'env')}\` locally.`, 'Read the output above this line.'] }));
   }
   for (const [i, m] of scan(ctx, /^(?:\[ELIFECYCLE\]|ELIFECYCLE)\s+Command failed/)) {
     out.push(f({ parser: 'elifecycle', tier: 1, category: 'build', title: 'A package script failed', code: 'ELIFECYCLE', root: i, message: clip(lines[i].text), explain: 'The package manager reports that its script exited with an error. The real error is printed above this line.', fix: ['Scroll up from here to the first error.'] }));

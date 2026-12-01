@@ -1,5 +1,5 @@
 import type { Ctx, Finding, Parser } from '../types';
-import { blank, clip, extend, f, scan, shortPath, textOf } from '../util';
+import { blank, clip, extend, f, ph, scan, sh, shortPath, textOf } from '../util';
 
 /* ------------------------------------------------------------------ npm */
 const NPM_CODE = /^npm (?:ERR!|error) code (\w+)\s*$/;
@@ -96,7 +96,7 @@ const npm: Parser = (ctx) => {
     }));
   }
   for (const [i, m] of scan(ctx, /^npm (?:ERR!|error) Missing script: "?([^"\s]+)"?/)) {
-    out.push(f({ parser: 'npm', tier: 3, category: 'config', title: `npm script "${m[1]}" does not exist`, code: 'MISSING_SCRIPT', root: i, message: `Missing script: ${m[1]}`, explain: `The workflow runs \`npm run ${m[1]}\` but package.json has no script with that name (or the step runs in the wrong folder).`, fix: [`Add a "${m[1]}" script to the "scripts" section of package.json, or change the workflow to run an existing script.`, 'If this is a monorepo, set `working-directory:` to the package that owns the script.'], commands: ['npm run'] }));
+    out.push(f({ parser: 'npm', tier: 3, category: 'config', title: `npm script "${ph(m[1], 'name')}" does not exist`, code: 'MISSING_SCRIPT', root: i, message: `Missing script: ${m[1]}`, explain: `The workflow runs \`npm run ${ph(m[1], 'script')}\` but package.json has no script with that name (or the step runs in the wrong folder).`, fix: [`Add a "${ph(m[1], 'script')}" script to the "scripts" section of package.json, or change the workflow to run an existing script.`, 'If this is a monorepo, set `working-directory:` to the package that owns the script.'], commands: ['npm run'] }));
   }
   return out;
 };
@@ -126,8 +126,9 @@ const pnpm: Parser = (ctx) => {
       out.push(f({ parser: 'pnpm', tier: 1, category: 'build', title: 'A pnpm workspace script failed', code, root: i, message: clip(lines[i].text), explain: 'pnpm ran a script in your workspace and it exited with an error. This line is just the messenger; the real error is above it.', fix: ['Scroll up from here to the first error printed by the failing package script.'] }));
       continue;
     }
-    if (seen.has(code)) continue;
-    seen.add(code);
+    const key = `${code}@${lines[i].step ?? -1}@${lines[i].job ?? ''}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
     const end = extend(lines, i, 10, (l) => !blank(l) || l === lines[i + 1]);
     const sameLine = lines[i].text.replace(/^.*?ERR_PNPM_[A-Z_]+\s*/, '').trim();
     const msg = clip((sameLine || textOf(lines, i + 1, end, 4)).replace(/[×╰─▶╭│]+/g, ' ').replace(/\binstalling dependencies\b/, '').replace(/\s+/g, ' ').trim());
@@ -176,7 +177,7 @@ const nodeRuntime: Parser = (ctx) => {
       const mod = m[1];
       const rel = mod.startsWith('.') || mod.startsWith('/');
       const end = extend(lines, i, 8, (x) => /^(Require stack:|\s*-\s|\s+at\s|\s*code:|\s*\{|\s*\})/.test(x.text));
-      out.push(f({ parser: 'node', tier: 3, category: 'runtime', title: `Node.js cannot find module "${mod}"`, code: 'MODULE_NOT_FOUND', root: i, start: i, end, message: clip(t), explain: rel ? 'A file is importing a relative path that does not exist (wrong path, wrong case on a case-sensitive Linux runner, or a build output that was not generated).' : `Node cannot load the package "${mod}". It is either not listed in package.json, not installed (install step skipped/cached wrongly), or is a devDependency used at runtime.`, fix: rel ? ['Check the import path and its letter case (macOS/Windows ignore case, Linux does not).', 'If it points at build output, run the build step before this one.'] : [`Add it: \`npm install ${mod}\` (or --save-dev if only used for build/test).`, 'Make sure the install step ran before this step and that node_modules is not restored from a stale cache.'], commands: rel ? undefined : [`npm install ${mod}`] }));
+      out.push(f({ parser: 'node', tier: 3, category: 'runtime', title: `Node.js cannot find module "${mod}"`, code: 'MODULE_NOT_FOUND', root: i, start: i, end, message: clip(t), explain: rel ? 'A file is importing a relative path that does not exist (wrong path, wrong case on a case-sensitive Linux runner, or a build output that was not generated).' : `Node cannot load the package "${ph(mod, 'package')}". It is either not listed in package.json, not installed (install step skipped/cached wrongly), or is a devDependency used at runtime.`, fix: rel ? ['Check the import path and its letter case (macOS/Windows ignore case, Linux does not).', 'If it points at build output, run the build step before this one.'] : [`Add it: \`npm install ${ph(mod, 'package')}\` (or --save-dev if only used for build/test).`, 'Make sure the install step ran before this step and that node_modules is not restored from a stale cache.'], commands: rel ? undefined : [sh`npm install ${mod}`] }));
       continue;
     }
     if ((m = /FATAL ERROR: .*(?:heap out of memory|Reached heap limit)/.exec(t))) {
@@ -219,6 +220,7 @@ const nodeRuntime: Parser = (ctx) => {
 
 /* ------------------------------------------------------------------ TypeScript */
 const TSC_A = /^(.+?)\((\d+),(\d+)\): error (TS\d+): (.*)$/;
+const TSC_GLOBAL = /^(?:error )?(TS\d{4}): (.+)$/;
 const TSC_B = /^(.+?):(\d+):(\d+) - error (TS\d+): (.*)$/;
 
 const TS_KB: Record<string, { title: string; explain: string; fix: string[] }> = {
@@ -247,7 +249,14 @@ const tsc: Parser = (ctx) => {
     const l = lines[i];
     if (l.echo) continue;
     const m = TSC_A.exec(l.text) ?? TSC_B.exec(l.text);
-    if (!m) continue;
+    if (!m) {
+      const g = TSC_GLOBAL.exec(l.text);
+      if (g) {
+        const kb0 = TS_KB[g[1]];
+        out.push(f({ parser: 'tsc', tier: 3, category: 'type-error', title: kb0?.title ?? `TypeScript error ${g[1]}`, code: g[1], root: i, message: clip(g[2], 320), explain: kb0?.explain ?? 'The TypeScript compiler reported a project-level error (no source line): usually tsconfig.json or a missing file/option.', fix: kb0?.fix ?? ['Read the message: it names the option or file involved.', 'Run `npx tsc --noEmit` locally.'], commands: ['npx tsc --noEmit'] }));
+      }
+      continue;
+    }
     const [, file, ln, col, code, msg] = m;
     const end = extend(lines, i, 14, (x) => /^\s{2,}\S/.test(x.text) || /^\s*\d+\s*[|│]/.test(x.text) || /^\s+~+/.test(x.text));
     const details = lines.slice(i + 1, end + 1).map((x) => x.text.trim()).filter((x) => x && !/^\d+\s/.test(x) && !/^~+$/.test(x));
@@ -310,6 +319,7 @@ const eslint: Parser = (ctx) => {
 };
 
 /* ------------------------------------------------------------------ Prettier / formatters */
+const isSafeFmt = (c: string) => /^[a-z][a-z0-9-]*(?: (?:fmt|format|check|--write|-w))+$/.test(c);
 const prettier: Parser = (ctx) => {
   const out: Finding[] = [];
   const { lines } = ctx;
@@ -323,7 +333,7 @@ const prettier: Parser = (ctx) => {
     out.push(f({ parser: 'prettier', tier: 3, category: 'format', title: 'Prettier: files are not formatted', code: 'PRETTIER', file: files[0], root: i, start: i - files.length, end: i, message: clip(`${m[1] ?? files.length} file(s) need formatting: ${files.slice(0, 3).join(', ')}${files.length > 3 ? '…' : ''}`), explain: 'The CI check `prettier --check` found files that are not formatted exactly the way Prettier would write them. Nothing is broken; the formatting just differs.', fix: ['Run Prettier locally and commit the result.', 'Add a pre-commit hook or editor "format on save" so this does not recur.'], commands: ['npx prettier --write .'] }));
   }
   for (const [i, m] of scan(ctx, /File is not formatted\. Run `([^`]+)`/)) {
-    out.push(f({ parser: 'prettier', tier: 3, category: 'format', title: 'Formatter check failed: file is not formatted', code: 'FORMAT', root: i, message: clip(lines[i].text), explain: 'A formatting check (dprint) found a file that is not formatted. It is a style failure, not a code bug.', fix: [`Run \`${m[1]}\` and commit the changes.`], commands: [m[1]] }));
+    out.push(f({ parser: 'prettier', tier: 3, category: 'format', title: 'Formatter check failed: file is not formatted', code: 'FORMAT', root: i, message: clip(lines[i].text), explain: 'A formatting check (dprint) found a file that is not formatted. It is a style failure, not a code bug.', fix: [`Run \`${isSafeFmt(m[1]) ? m[1] : 'your formatter'}\` and commit the changes.`], commands: [isSafeFmt(m[1]) ? m[1] : undefined] }));
   }
   return out;
 };

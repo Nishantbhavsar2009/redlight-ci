@@ -48,13 +48,12 @@ export function analyzeLines(text: string): Analysis {
       console.warn('parser failed', name, e);
     }
   }
-  all = dedupe(all);
-
-  // prefer findings inside failing step(s); fall back to everything
+  // 1) scope to the failing step(s) BEFORE any suppression or grouping, so a look-alike error in a
+  //    passing step can never replace the real one. Wrappers in the failing step beat leads elsewhere.
   const scoped = regions.length ? all.filter((x) => inRegion(ctx, x.root)) : all;
-  const pool = scoped.some((x) => x.tier >= 2) ? scoped : all.some((x) => x.tier >= 2) && !scoped.length ? all : scoped.length ? scoped : all;
+  const pool = dedupe(scoped.length ? scoped : all);
 
-  // group repeated findings of the same kind
+  // 2) group repeated findings of the same kind
   const groups = new Map<string, Finding[]>();
   for (const x of [...pool].sort((a, b) => a.root - b.root)) {
     const k = groupKey(x);
@@ -64,9 +63,10 @@ export function analyzeLines(text: string): Analysis {
   const grouped: Finding[] = [...groups.values()].map((g) => ({ ...g[0], more: g.length - 1 }));
   grouped.sort((a, b) => b.tier - a.tier || a.root - b.root);
 
-  // wrappers (tier 1) are only primary if nothing better exists; keep them out of "others"
   const primary = grouped[0];
+  // wrappers (tier 1) are only listed when nothing better exists
   const others = grouped.slice(1).filter((x) => x.tier >= 2 || !primary || primary.tier < 2).slice(0, 12);
+  const ranked = grouped.filter((x) => x.tier >= 2 || !primary || primary.tier < 2).slice(0, 13);
   const ms = (typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0;
-  return { lines, findings: pool, primary, others, regions, exitCode, ms, lineCount: lines.length };
+  return { lines, findings: pool, primary, others, ranked, regions, exitCode, ms, lineCount: lines.length };
 }

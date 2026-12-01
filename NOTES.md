@@ -13,3 +13,11 @@
 ## Possible follow-ups
 - Codex review items; gh-run `--log-failed` multi-job paste uses job prefix per line (supported in normalize); zip upload not supported; Deployxa not used.
 - scripts/report.ts prints primary finding per seed (`npx vite-node scripts/report.ts`).
+
+## Codex review fixes (REVIEW.md, 6.5/10) - done 1 Dec
+- MUST FIX 1 (command injection): `sh` tagged template + `isSafeArg`/`ph` in src/core/util.ts; unsafe values omit the command / become placeholders (commands AND prose). Tests: tests/regressions.test.ts.
+- MUST FIX 2 (re-analyse lost the log): src/inputState.ts keeps the full text; textarea shows preview only.
+- MUST FIX 3: scope to failing step before dedupe/grouping; blocks stop at `##[group]`/job boundaries; pnpm dedupe per step; generic pre-commit hook failure is tier 1 (wrapper) with bounded block, nested ruff/flake8 diagnostic wins; review examples are tests.
+- SHOULD FIX done: 1 stale results (request generation + resetOutput, errors/success clear old result), 2 browser suite (`npm run e2e`, playwright devDep, desktop + 375px), 3 Go verbose assertions, 4 locationless TS errors, 5 attempts/pagination/annotation errors/explicit job, 6 alternates list (ranked minus selected, scroll to card), tier labels (Root cause / Likely cause / Best lead).
+- Write-up/video/README edits applied (new tagline, softened claims, sample wording, 2:30 script).
+- SKIPPED: #7 user study (cannot be done autonomously; docs say no study was run). Item 4 owner gate (video, Devpost) remains owner work. Live walkthrough by a human not done. Token path still verified only at HTTP/CORS level.

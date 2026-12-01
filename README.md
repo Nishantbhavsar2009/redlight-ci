@@ -1,6 +1,6 @@
 # RedLight: why did my CI fail?
 
-Paste a failing CI log (or GitHub Actions log text). RedLight skips the noise, highlights the **one line** that broke the build, explains it in plain English, tells you how to fix it, and jumps to the exact line in the full log. 2,600 lines in about 10 ms, entirely in your browser.
+Find the first actionable error in a failing CI log, with its location, explanation and suggested next steps. RedLight skips the noise, highlights the diagnostic, and jumps to the exact line in the full log. Parsing a ~2,600-line log takes roughly 10 ms in the browser on the author's laptop (parser time only, not rendering or network), and nothing is uploaded.
 
 **Live:** https://genhacks-open.vercel.app  ·  **Track:** AI, Agentic Systems, Cybersecurity & Dev Tools (GenHacks 2026)
 
@@ -14,15 +14,18 @@ npm, pnpm, Yarn, pip/uv/Poetry, Python tracebacks, pytest, Jest, Vitest, Playwri
 
 ## Honest limits
 - **GitHub job logs need authentication, even for public repos.** Without a token, a pasted run/job URL gives you the failed job, failed step and check-run annotations (public API, 60 requests/hour). For the full analysis paste the log text, or paste your own fine-grained read-only token (kept in tab memory, sent only to api.github.com; reload forgets it). The token path was verified at HTTP/CORS level with curl but not end-to-end in a browser with a real token during the build.
+- RedLight finds *matching diagnostics*, not proven causes: supported rules are matched by pattern, unfamiliar formats may produce only a lead (labelled "Best lead") or no match. 14 passing real-log fixtures are not a measured accuracy rate on arbitrary CI logs, and no user study has been run.
+- Suggested commands only interpolate plain-word values from the log (package names, file paths); anything with shell syntax is replaced by a placeholder or omitted.
 - Unknown tools fall back to the `##[error]` annotation or the exit code, and the UI says it is only a wrapper.
 - Explanations are hand-written per rule, not generated. They can be wrong for unusual setups; verify before merging.
 - Parser unit fixtures in `tests/parsers.test.ts` are hand-assembled from documented tool output; `tests/seeds.test.ts` uses the 14 real logs.
-- Sample logs are public CI output belonging to their projects, shown for demonstration (attribution in the app footer and `src/samples.ts`). `berry-jest.log` had throwaway test TLS keys/certs redacted.
+- Sample logs are saved public CI output belonging to their projects, shown for demonstration; CLI prefixes were removed and, in `berry-jest.log` only, throwaway test TLS keys/certs were redacted (attribution in the app footer and `src/samples.ts`).
 
 ## Run locally
 ```sh
 npm install
-npm test        # 58 tests
+npm test        # 86 unit/regression tests (parsers, 14 real logs, security, state)
+npm run e2e     # headless browser suite; BASE_URL=<url> to target a deployment (needs `npx playwright install chromium`)
 npm run dev     # http://localhost:5173
 npm run build   # static output in dist/
 ```

@@ -20,6 +20,7 @@ export function* scan(ctx: Ctx, re: RegExp): Generator<[number, RegExpExecArray,
 export function extend(lines: LogLine[], from: number, max: number, keep: (l: LogLine, i: number) => boolean): number {
   let e = from;
   for (let k = from + 1; k < lines.length && k <= from + max; k++) {
+    if (lines[k].text.startsWith('##[group]') || lines[k].job !== lines[from].job) break;
     if (!keep(lines[k], k)) break;
     e = k;
   }
@@ -35,8 +36,30 @@ export function textOf(lines: LogLine[], a: number, b: number, max = 4): string 
   return out.join(' ');
 }
 
-export function f(partial: Partial<Finding> & Pick<Finding, 'parser' | 'tier' | 'category' | 'title' | 'root' | 'message' | 'explain' | 'fix'>): Finding {
-  return { start: partial.root, end: partial.root, ...partial } as Finding;
+/**
+ * Untrusted log text must never become shell syntax. An argument is only interpolated into a
+ * suggested command when it is a plain word (letters, digits and a few path/package characters,
+ * no leading '-', no whitespace/quotes/$/`/;/|/&/newlines). Otherwise the command is omitted.
+ */
+const SAFE_ARG = /^(?:\.\/)?[A-Za-z0-9_@~][A-Za-z0-9_@~./:+%=,-]{0,200}$/;
+export const isSafeArg = (s: unknown): s is string => typeof s === 'string' && SAFE_ARG.test(s) && !/(^|\/)\.\.(\/|$)/.test(s);
+/** Placeholder for prose: show the value only when it is a safe plain word. */
+export const ph = (s: string | undefined, name: string): string => (isSafeArg(s) ? s : `<${name}>`);
+/** Tagged template building a shell command; returns undefined when any value is unsafe. */
+export function sh(strings: TemplateStringsArray, ...vals: (string | undefined)[]): string | undefined {
+  let out = strings[0];
+  for (let i = 0; i < vals.length; i++) {
+    const v = vals[i];
+    if (!isSafeArg(v)) return undefined;
+    out += v + strings[i + 1];
+  }
+  return out;
+}
+
+type FindingInput = Omit<Partial<Finding>, 'commands'> & Pick<Finding, 'parser' | 'tier' | 'category' | 'title' | 'root' | 'message' | 'explain' | 'fix'> & { commands?: (string | undefined)[] };
+export function f(partial: FindingInput): Finding {
+  const commands = partial.commands?.filter((c): c is string => !!c);
+  return { start: partial.root, end: partial.root, ...partial, commands: commands?.length ? commands : undefined } as Finding;
 }
 
 /** File path heuristics: strip the GitHub runner workspace prefix for readability. */

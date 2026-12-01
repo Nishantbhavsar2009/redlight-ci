@@ -31,6 +31,7 @@ function snippet(a: Analysis, f: Finding, hooks: ResultHooks): HTMLElement {
 export function renderResult(host: HTMLElement, a: Analysis, f: Finding | undefined, hooks: ResultHooks, source?: string, note?: Node): void {
   clear(host);
   host.hidden = false;
+  host.dataset.sel = f ? String(f.root) : '';
   if (note) host.append(note);
   const fixed = a.regions.length ? a.regions[0] : undefined;
 
@@ -45,9 +46,11 @@ export function renderResult(host: HTMLElement, a: Analysis, f: Finding | undefi
   }
 
   const wrapper = f.tier === 1;
+  const label = f.tier === 3 ? 'Root cause' : f.tier === 2 ? 'Likely cause' : 'Best lead';
+  const choices = a.ranked.filter((x) => x !== f);
   const stats = h('div', { class: 'stats' },
     h('div', { class: 'stat' }, h('b', {}, fmt(a.lineCount)), h('span', {}, 'lines scanned')),
-    h('div', { class: 'stat hot' }, h('b', {}, '1'), h('span', {}, wrapper ? 'best lead' : 'root cause')),
+    h('div', { class: 'stat hot' }, h('b', {}, '1'), h('span', {}, label.toLowerCase())),
     h('div', { class: 'stat' }, h('b', {}, a.ms < 1 ? '<1' : String(Math.round(a.ms))), h('span', {}, 'ms, in your browser')),
   );
   host.append(stats);
@@ -55,7 +58,7 @@ export function renderResult(host: HTMLElement, a: Analysis, f: Finding | undefi
   // minimap
   const map = h('div', { class: 'map', role: 'group', 'aria-label': 'Where findings sit in the log' });
   const total = Math.max(1, a.lineCount - 1);
-  for (const x of [f, ...a.others]) {
+  for (const x of [f, ...choices]) {
     const isRoot = x === f;
     const t = h('button', { class: 'tick' + (isRoot ? ' root' : ''), type: 'button', title: `${x.title} (line ${a.lines[x.root].n})`, 'aria-label': `${isRoot ? 'Root cause' : 'Other finding'}: ${x.title}`, onclick: () => hooks.jump(x.root) });
     t.style.left = (x.root / total) * 100 + '%';
@@ -66,7 +69,7 @@ export function renderResult(host: HTMLElement, a: Analysis, f: Finding | undefi
   const loc = f.file ? `${f.file}${f.line ? ':' + f.line : ''}${f.col ? ':' + f.col : ''}` : '';
   const v = h('article', { class: 'verdict', 'aria-labelledby': 'v-title' });
   v.append(h('div', { class: 'v-head' },
-    h('span', { class: 'tag root' }, wrapper ? 'Best lead' : 'Root cause'),
+    h('span', { class: 'tag root' }, label),
     h('span', { class: 'tag cat' }, CAT_LABEL[f.category] ?? f.category),
     h('span', { class: 'tag' }, `parser: ${f.parser}`),
     f.code ? h('span', { class: 'tag' }, f.code) : null,
@@ -97,12 +100,12 @@ export function renderResult(host: HTMLElement, a: Analysis, f: Finding | undefi
   v.append(h('p', { class: 'fine' }, 'Explanations are written per rule, not generated for your log. Verify before you merge.'));
   host.append(v);
 
-  if (a.others.length) {
+  if (choices.length) {
     const list = h('div', { class: 'more-list' });
-    for (const o of a.others) {
-      list.append(h('button', { class: 'more-item', type: 'button', onclick: () => { hooks.select(o); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
+    for (const o of choices) {
+      list.append(h('button', { class: 'more-item', type: 'button', onclick: () => { hooks.select(o); } },
         h('span', { class: 'tag cat' }, CAT_LABEL[o.category] ?? o.category), h('span', {}, o.title), h('span', { class: 'ln' }, `line ${fmt(a.lines[o.root].n)}${o.more ? ` · +${o.more}` : ''}`)));
     }
-    host.append(h('div', { class: 'more' }, h('h3', {}, 'Other findings in this log'), list));
+    host.append(h('div', { class: 'more' }, h('h3', {}, 'Other findings in this log (click to switch)'), list));
   }
 }

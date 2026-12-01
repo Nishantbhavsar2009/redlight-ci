@@ -1,5 +1,5 @@
 import type { Finding, Parser } from '../types';
-import { blank, clip, extend, f, scan, shortPath, textOf } from '../util';
+import { blank, clip, extend, f, ph, scan, sh, shortPath, textOf } from '../util';
 
 /* ------------------------------------------------------------------ Docker / BuildKit */
 const docker: Parser = (ctx) => {
@@ -65,9 +65,17 @@ const go: Parser = (ctx) => {
     const end = extend(lines, i, 25, (l) => /^\s+/.test(l.text) || blank(l));
     let e = end;
     while (e > i && blank(lines[e])) e--;
-    const first = lines.slice(i + 1, e + 1).find((x) => /\.go:\d+:/.test(x.text));
+    let first = lines.slice(i + 1, e + 1).find((x) => /\.go:\d+:/.test(x.text));
+    let begin = i;
+    if (!first) {
+      // verbose mode prints the assertion BEFORE `--- FAIL`, after `=== RUN`
+      let k = i - 1;
+      while (k >= 0 && i - k <= 30 && !/^=== RUN|^--- |^(?:ok|FAIL)\s/.test(lines[k].text)) k--;
+      const back = lines.slice(k + 1, i).find((x) => /^\s*\S+\.go:\d+:/.test(x.text));
+      if (back) { first = back; begin = lines.indexOf(back); }
+    }
     const loc = first ? /(\S+\.go):(\d+):/.exec(first.text) : null;
-    out.push(f({ parser: 'go-test', tier: 3, category: 'test', title: `Go test failed: ${m[1]}`, code: 'FAIL', file: loc ? shortPath(loc[1]) : undefined, line: loc ? Number(loc[2]) : undefined, root: first ? lines.indexOf(first) : i, start: i, end: e, message: clip(first?.text.trim() ?? textOf(lines, i + 1, e, 2) ?? m[0], 300), explain: 'A Go test failed. The indented lines under `--- FAIL` are what the test printed with t.Error / t.Fatal.', fix: ['Read the indented message: it usually prints "got" and "want".', 'Run the single test locally with `go test -run ' + m[1] + ' -v ./...`'], commands: [`go test -run '^${m[1]}$' -v ./...`] }));
+    out.push(f({ parser: 'go-test', tier: 3, category: 'test', title: `Go test failed: ${m[1]}`, code: 'FAIL', file: loc ? shortPath(loc[1]) : undefined, line: loc ? Number(loc[2]) : undefined, root: first ? lines.indexOf(first) : i, start: begin, end: e, message: clip(first?.text.trim() ?? textOf(lines, i + 1, e, 2) ?? m[0], 300), explain: 'A Go test failed. The indented lines under `--- FAIL` are what the test printed with t.Error / t.Fatal.', fix: ['Read the indented message: it usually prints "got" and "want".', `Run the single test locally with \`go test -run ${ph(m[1], 'TestName')} -v ./...\``], commands: [sh`go test -run ${m[1]} -v ./...`] }));
   }
   for (const [i, m] of scan(ctx, /^panic: (.*)$/)) {
     if (/\[recovered/.test(m[1]) && false) continue;
@@ -110,7 +118,7 @@ const rust: Parser = (ctx) => {
   }
   for (const [i, m] of scan(ctx, /^thread '(.+?)' panicked at (\S+?):(\d+):(\d+):?$/)) {
     const end = extend(lines, i, 6, (x) => !/^note: run with/.test(x.text) && !blank(x));
-    out.push(f({ parser: 'cargo-test', tier: 3, category: 'test', title: `Rust test panicked: ${clip(m[1], 90)}`, code: 'PANIC', file: shortPath(m[2]), line: Number(m[3]), col: Number(m[4]), root: i, start: i, end, message: clip(textOf(lines, i + 1, end, 3) || lines[i].text, 300), explain: 'A Rust test (or assertion) panicked. The panic message and the file:line show which assertion failed; assert_eq! prints `left` and `right`.', fix: ['Compare `left` and `right` in the message.', 'Run only this test: `cargo test ' + m[1].split('::').pop() + ' -- --nocapture`.'], commands: [`cargo test ${m[1].split('::').pop()} -- --nocapture`] }));
+    out.push(f({ parser: 'cargo-test', tier: 3, category: 'test', title: `Rust test panicked: ${clip(m[1], 90)}`, code: 'PANIC', file: shortPath(m[2]), line: Number(m[3]), col: Number(m[4]), root: i, start: i, end, message: clip(textOf(lines, i + 1, end, 3) || lines[i].text, 300), explain: 'A Rust test (or assertion) panicked. The panic message and the file:line show which assertion failed; assert_eq! prints `left` and `right`.', fix: ['Compare `left` and `right` in the message.', `Run only this test: \`cargo test ${ph(m[1].split('::').pop(), 'test_name')} -- --nocapture\`.`], commands: [sh`cargo test ${m[1].split('::').pop()} -- --nocapture`] }));
   }
   for (const [i] of scan(ctx, /^Diff in (\S+?):(\d+)/)) {
     const m = /^Diff in (\S+?):(\d+)/.exec(lines[i].text)!;

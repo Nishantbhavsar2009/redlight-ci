@@ -76,6 +76,8 @@ export interface Analysis {
   primary?: Finding;
   /** other distinct findings (after grouping) excluding primary */
   others: Finding[];
+  /** primary + others, in rank order (stable list for the UI to pick from) */
+  ranked: Finding[];
   regions: Region[];
   exitCode?: number;
   ms: number;

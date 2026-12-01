@@ -1,5 +1,5 @@
 import type { Finding, Parser } from '../types';
-import { blank, clip, extend, f, shortPath } from '../util';
+import { blank, clip, extend, f, sh, shortPath } from '../util';
 
 /* Jest, Vitest and Playwright test failures. */
 
@@ -56,7 +56,7 @@ const jest: Parser = (ctx) => {
       root: i, start: i, end: e, message: clip(firstMsg, 300),
       explain: suiteFail ? 'Jest could not even start this test file: usually a syntax/transform problem or an import that cannot be resolved.' : k.explain,
       fix: suiteFail ? ['Read the first line under the heading: it names the missing module or the unexpected token.', 'Check the Jest transform/moduleNameMapper config for that file type.'] : k.fix,
-      commands: ['npx jest --runInBand ' + (file ?? '')].map((s) => s.trim()),
+      commands: [file ? sh`npx jest --runInBand ${file.replace(/\\/g, '/')}` : 'npx jest --runInBand'],
     }));
   }
   return out;
@@ -91,7 +91,7 @@ const vitest: Parser = (ctx) => {
     out.push(f({
       parser: 'vitest', tier: 3, category: 'test', title: `Test failed: ${clip(parts.slice(1).join(' › ') || head, 120)}`,
       file: loc ? shortPath(loc[1]) : file, line: loc ? Number(loc[2]) : undefined, col: loc ? Number(loc[3]) : undefined,
-      root: nx, start: i, end: e, message: clip(msgLine, 300), explain: k.explain, fix: k.fix, commands: ['npx vitest run ' + (file ?? '')].map((s) => s.trim()),
+      root: nx, start: i, end: e, message: clip(msgLine, 300), explain: k.explain, fix: k.fix, commands: [file ? sh`npx vitest run ${file.replace(/\\/g, '/')}` : 'npx vitest run'],
     }));
   }
   return out;
@@ -108,7 +108,7 @@ const playwright: Parser = (ctx) => {
     while (e > i && blank(lines[e])) e--;
     const msg = lines.slice(i + 1, e + 1).find((x) => /Error|expect\(|Timeout/.test(x.text))?.text.trim() ?? '';
     const k = explainTest(msg);
-    out.push(f({ parser: 'playwright', tier: 3, category: 'test', title: `Playwright test failed: ${clip(m[6], 110)}`, file: m[3], line: Number(m[4]), col: Number(m[5]), root: i, start: i, end: e, message: clip(msg, 300), explain: 'An end-to-end browser test failed. ' + k.explain, fix: [...k.fix.slice(0, 2), 'Download the Playwright trace/screenshot artifact from the run for a visual replay.'], commands: ['npx playwright test --headed ' + m[3]] }));
+    out.push(f({ parser: 'playwright', tier: 3, category: 'test', title: `Playwright test failed: ${clip(m[6], 110)}`, file: m[3], line: Number(m[4]), col: Number(m[5]), root: i, start: i, end: e, message: clip(msg, 300), explain: 'An end-to-end browser test failed. ' + k.explain, fix: [...k.fix.slice(0, 2), 'Download the Playwright trace/screenshot artifact from the run for a visual replay.'], commands: [sh`npx playwright test --headed ${m[3]}`] }));
   }
   return out;
 };
