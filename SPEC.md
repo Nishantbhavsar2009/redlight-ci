@@ -4,7 +4,7 @@
 
 **Target user.** Students and junior developers, and anyone triaging a red build on someone else's repo.
 
-**Wow moment (<30 s).** Click a sample chip (a real failed run from vuejs/core): "2,638 lines scanned, 1 root cause, 10 ms". The log map shows a red tick where the cause sits; the card shows file:line, plain-English reason, fix steps and copyable commands; one click jumps to the exact line in the full log.
+**Wow moment (<30 s).** Click a sample chip (a real failed run from hashicorp/terraform): "1,913 lines scanned, 1 root cause, ~10 ms". The log map shows a red tick where the cause sits; the card shows file:line, plain-English reason, fix steps and copyable commands; one click jumps to the exact line in the full log.
 
 ## Features mapped to judging criteria
 | Criterion | Features |

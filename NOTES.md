@@ -1,15 +1,15 @@
-# NOTES (RedLight, genhacks-open) - resume file
+# NOTES (RedLight, genhacks-open)
+
+## Status: feature complete, deployed. Ready for Codex review.
+- Repo: https://github.com/Nishantbhavsar2009/redlight-ci  Live: https://genhacks-open.vercel.app (Vercel project name "genhacks-open")
+- 58 tests pass (`npm test`); live smoke via headless Playwright (script lived in /tmp/rl-smoke, not committed) passed: 6 samples, XSS payload inert, URL flow shows honest no-token note, no console errors.
 
 ## Decisions
-- Stack: Vite + TypeScript, vanilla DOM, Vitest. Fully static, no backend, no LLM, no keys. Deploy: Vercel static.
-- Parsers in src/core/parsers/*.ts; normaliser + failing-step detection in src/core/normalize.ts; ranking in analyze.ts.
-- GitHub job logs need auth even for public repos (verified by curl: 403). Keyless path = paste/upload/samples + run/job metadata + annotations. Optional in-memory token path works (verified: logs endpoint 302 -> blob host, both CORS allow-origin *).
-- Seeds: 14 real failed public jobs saved from `gh run view --log-failed` (prefix stripped). berry-jest.log had test TLS keys/certs redacted (secret scanner hook). Attribution in src/samples.ts + footer.
-- Synthetic parser fixtures in tests/parsers.test.ts are hand-assembled from documented tool formats (say so in docs).
+- Vite + TS, vanilla DOM, no backend, no LLM, no keys. Strict CSP in vercel.json.
+- GitHub logs need auth even for public repos (curl 403). Token path: 302 to blob host, CORS allow-origin * on both (curl verified). NOT tested in a browser with a real token (rule: no real credentials entered into forms).
+- 14 real seed logs from `gh run view --log-failed` (prefix stripped). berry-jest.log redacted for test TLS keys/certs (secret scanner hook blocked commit).
+- Synthetic parser fixtures are hand-assembled from documented tool formats; disclosed in README.
 
-## Status (update as you go)
-- [x] core + 58 tests passing, committed
-- [x] UI pieces written: style.css, ui/{dom,ansi,logview,result}.ts, report.ts, github.ts
-- [ ] src/main.ts (wiring, samples chips, URL flow, upload/drop, token, footer attribution)
-- [ ] build, deploy Vercel, gh repo create redlight-ci (public), playwright smoke, screenshots
-- [ ] README, SPEC.md, SUBMISSION_PACKAGE.md, security review pass
+## Possible follow-ups
+- Codex review items; gh-run `--log-failed` multi-job paste uses job prefix per line (supported in normalize); zip upload not supported; Deployxa not used.
+- scripts/report.ts prints primary finding per seed (`npx vite-node scripts/report.ts`).
