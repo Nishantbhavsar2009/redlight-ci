@@ -34,6 +34,23 @@ function dedupe(all: Finding[]): Finding[] {
   return kept;
 }
 
+/**
+ * Evidence elsewhere in the log that changes the advice for the primary finding. Today: a runtime that is too
+ * old for a dependency (npm EBADENGINE / "Unsupported engine") explains syntax errors in modern JavaScript.
+ */
+const ENGINE = /current: \{ node: '(v?[\d.]+)'/;
+const ENGINE_PKG = /package: '([^']+)'/;
+const MODERN_SYNTAX = /SyntaxError|Unexpected token|ERR_REQUIRE_ESM|ERR_UNKNOWN_FILE_EXTENSION|is not a function|structuredClone is not defined|fetch is not defined/;
+function crossHints(lines: Analysis['lines'], p: Finding | undefined): Finding | undefined {
+  if (!p || !MODERN_SYNTAX.test(p.message + ' ' + p.title)) return p;
+  const i = lines.findIndex((l) => ENGINE.test(l.text));
+  if (i < 0) return p;
+  const node = ENGINE.exec(lines[i].text)![1];
+  const pkg = lines.slice(Math.max(0, i - 4), i).map((l) => ENGINE_PKG.exec(l.text)?.[1]).filter(Boolean).pop();
+  const hint = `This job runs Node.js ${node}, and npm warned earlier (log line ${lines[i].n}) that ${pkg ?? 'a dependency'} needs a newer version. Modern syntax failing on an old Node is the likely real cause: set \`node-version\` in actions/setup-node to the version the package requires (for example 20 or 22).`;
+  return { ...p, explain: p.explain + ' ' + hint, fix: [`Upgrade Node.js in CI: the runner uses ${node} but ${pkg ?? 'a dependency'} requires newer (see the EBADENGINE warning).`, ...p.fix] };
+}
+
 export function analyzeLines(text: string): Analysis {
   const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
   const lines = normalize(text);
@@ -63,7 +80,8 @@ export function analyzeLines(text: string): Analysis {
   const grouped: Finding[] = [...groups.values()].map((g) => ({ ...g[0], more: g.length - 1 }));
   grouped.sort((a, b) => b.tier - a.tier || a.root - b.root);
 
-  const primary = grouped[0];
+  const primary = crossHints(lines, grouped[0]);
+  if (primary && grouped[0] !== primary) grouped[0] = primary;
   // wrappers (tier 1) are only listed when nothing better exists
   const others = grouped.slice(1).filter((x) => x.tier >= 2 || !primary || primary.tier < 2).slice(0, 12);
   const ranked = grouped.filter((x) => x.tier >= 2 || !primary || primary.tier < 2).slice(0, 13);

@@ -4,6 +4,8 @@ const ANSI = /(?:\x1b|\^\[)\[[0-9;?]*[ -/]*[@-~]/g;
 const TS = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z ?/;
 const GH_PREFIX = /^([^\t\n]{1,200})\t([^\t\n]{0,200})\t(.*)$/;
 const CMD = /^##\[(error|warning|notice|debug)\]/;
+/** GitHub's web log viewer renders `##[error]Process completed…` as `Error: Process completed…` when copied. */
+const UI_EXIT = /^Error: ((?:Process completed with exit code \d+|The process '.+' failed with exit code \d+)\.?)$/;
 const BUILDKIT = /^#\d+ (?:\d+\.\d+ )?/;
 
 export function stripAnsi(s: string): string {
@@ -25,6 +27,9 @@ export function normalize(input: string): LogLine[] {
 
   const out: LogLine[] = [];
   let inEcho = false;
+  let echoFrom = -1;
+  // an echo block that never reaches ##[endgroup] was not an echo block (truncated/hand-edited log): undo it
+  const unEcho = () => { if (inEcho) for (let k = echoFrom; k < out.length; k++) out[k].echo = undefined; };
   for (let i = 0; i < rawLines.length; i++) {
     let raw = rawLines[i];
     let job: string | undefined;
@@ -46,10 +51,15 @@ export function normalize(input: string): LogLine[] {
     if (c) {
       level = c[1] as Level;
       text = text.slice(c[0].length);
+    } else {
+      const u = UI_EXIT.exec(text);
+      if (u) { level = 'error'; text = u[1]; }
     }
     const line: LogLine = { n: i + 1, raw: rawLines[i], disp, text, level, job };
     if (text.startsWith('##[group]')) {
+      unEcho();
       inEcho = /^##\[group\]Run /.test(text);
+      echoFrom = out.length + 1;
     } else if (text.startsWith('##[endgroup]')) {
       inEcho = false;
     } else if (inEcho) {
@@ -62,6 +72,7 @@ export function normalize(input: string): LogLine[] {
     }
     out.push(line);
   }
+  unEcho();
   // trailing empty line from final newline
   while (out.length && out[out.length - 1].raw === '') out.pop();
   return out;
@@ -82,7 +93,9 @@ export function exitCodeOf(text: string): number | undefined {
 export function findRegions(lines: LogLine[]): { regions: Region[]; exitCode?: number } {
   const regions: Region[] = [];
   let exitCode: number | undefined;
-  const isStart = (l: LogLine) => l.text.startsWith('##[group]Run ') || l.text.startsWith('##[group]Post ') || l.text === 'Post job cleanup.';
+  // logs copied from GitHub's web viewer have no ##[group] markers; their step headers read "Run <command>"
+  const uiCopy = !lines.some((l) => l.text.startsWith('##[group]'));
+  const isStart = (l: LogLine) => l.text.startsWith('##[group]Run ') || l.text.startsWith('##[group]Post ') || l.text === 'Post job cleanup.' || (uiCopy && /^Run \S/.test(l.text));
   const seenStart = new Set<number>();
   for (let i = 0; i < lines.length; i++) {
     const l = lines[i];

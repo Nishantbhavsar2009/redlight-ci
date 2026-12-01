@@ -104,7 +104,10 @@ ImportError while importing test module '/w/tests/test_x.py'.
 E   ModuleNotFoundError: No module named 'yaml'
 =========================== short test summary info ============================
 ERROR tests/test_x.py`);
-    expect(a.primary?.parser).toBe('pytest');
+    // the import error inside the collection block is more actionable than the summary line
+    expect(a.primary).toMatchObject({ parser: 'python', code: 'ModuleNotFoundError' });
+    expect(a.primary?.title).toContain('yaml');
+    expect(a.primary?.commands).toEqual(['pip install PyYAML']);
   });
   it('flake8 style lines', () => {
     const a = run(wrap('./pkg/mod.py:12:80: E501 line too long (101 > 79 characters)', 'flake8'));

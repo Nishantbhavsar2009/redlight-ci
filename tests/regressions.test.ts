@@ -170,3 +170,44 @@ describe('GitHub client: attempts, pagination, annotation errors', () => {
     expect(r.error).toMatch(/GitHub API error 500/);
   });
 });
+
+describe('mock-judge gaps (Dec 1)', () => {
+  it('log copied from the GitHub web viewer ("Run x" / "Error: Process completed")', () => {
+    const a = analyzeLines("Run ./scripts/deploy.sh\nDeploying to staging...\nFATAL: widget-cli could not reach the frobnicator (code 7)\nError: Process completed with exit code 7.");
+    expect(a.regions).toHaveLength(1);
+    expect(a.exitCode).toBe(7);
+    expect(a.primary).toMatchObject({ parser: 'lead', tier: 1 });
+    expect(a.primary?.message).toContain('frobnicator');
+  });
+  it('lead is skipped when the step printed an explicit ##[error]', () => {
+    const a = analyzeLines('##[group]Run x\nx\n##[endgroup]\nsomething failed here\n##[error]Widget check rejected the build');
+    expect(a.primary?.parser).toBe('annotation');
+  });
+  it('lead never picks "0 errors" style summary lines', () => {
+    const a = analyzeLines('Run thing\nFound 0 errors in 3 files\nError: Process completed with exit code 1.');
+    expect(a.primary?.parser).toBe('exit-code');
+  });
+  it('pytest conftest import error without a traceback', () => {
+    const a = analyzeLines("Run python -m pytest\nImportError while loading conftest '/home/runner/work/app/app/tests/conftest.py'.\ntests/conftest.py:3: in <module>\n    import requests\nE   ModuleNotFoundError: No module named 'requests'\nError: Process completed with exit code 4.");
+    expect(a.primary).toMatchObject({ parser: 'python', file: 'tests/conftest.py', line: 3, commands: ['pip install requests'] });
+  });
+  it('import name maps to the PyPI name; unsafe names give no command', () => {
+    expect(analyzeLines("ModuleNotFoundError: No module named 'cv2'").primary?.commands).toEqual(['pip install opencv-python']);
+    expect(analyzeLines("ModuleNotFoundError: No module named '$(id)'").primary?.commands).toBeUndefined();
+  });
+  it('an unterminated ##[group] echo block does not hide the real error', () => {
+    const a = analyzeLines('##[group]Run docker build -t app .\n#6 [3/5] COPY requirements.txt .\nERROR: failed to solve: failed to compute cache key: failed to calculate checksum of ref x: "/requirements.txt": not found\n##[error]Process completed with exit code 1.');
+    expect(a.primary).toMatchObject({ parser: 'docker', code: 'COPY_NOT_FOUND' });
+  });
+  it('old Node.js from an EBADENGINE warning is surfaced on a syntax error', () => {
+    const a = analyzeLines("Run npm ci\nnpm WARN EBADENGINE Unsupported engine {\nnpm WARN EBADENGINE   package: 'vite@6.0.0',\nnpm WARN EBADENGINE   required: { node: '^18.0.0' },\nnpm WARN EBADENGINE   current: { node: 'v16.20.2', npm: '8.19.4' }\nRun npm run build\nSyntaxError: Unexpected token '??='\n    at ESMLoader.moduleStrategy (node:internal/modules/esm/translators:119:18)\nError: Process completed with exit code 1.");
+    expect(a.primary?.fix[0]).toContain('v16.20.2');
+    expect(a.primary?.fix[0]).toContain('vite@6.0.0');
+  });
+});
+describe('cloud auth', () => {
+  it('AWS credentials missing is a config root cause', () => {
+    const a = analyzeLines('##[group]Run aws-actions/configure-aws-credentials@v4\nwith:\n  aws-region: us-east-1\n##[endgroup]\n##[error]Credentials could not be loaded, please check your action inputs: Could not load credentials from any providers');
+    expect(a.primary).toMatchObject({ parser: 'actions', code: 'CLOUD_AUTH', tier: 3 });
+  });
+});

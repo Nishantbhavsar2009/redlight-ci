@@ -14,7 +14,7 @@ function snippet(a: Analysis, f: Finding, hooks: ResultHooks): HTMLElement {
   const from = Math.max(0, Math.min(f.start, f.root) - 3);
   let to = Math.min(a.lines.length - 1, Math.max(f.end, f.root) + 2);
   if (to - from > 22) to = from + 22;
-  const box = h('div', { class: 'code', role: 'region', 'aria-label': 'Log excerpt around the root cause' });
+  const box = h('div', { class: 'code', role: 'region', tabindex: '0', 'aria-label': 'Log excerpt around the root cause' });
   for (let i = from; i <= to; i++) {
     const l = a.lines[i];
     const cls = ['ln'];

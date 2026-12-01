@@ -31,6 +31,7 @@ const infra: Parser = (ctx) => {
   for (const [i, m] of scan(ctx, /Input required and not supplied: (\S+)/)) push(i, { tier: 3, category: 'config', title: `Action input "${m[1]}" is empty`, code: 'INPUT_MISSING', explain: `An action needs the input "${m[1]}" but received nothing. Most often the value comes from a secret that is not defined, or is unavailable on fork pull requests.`, fix: ['Define the secret under Settings > Secrets and variables > Actions.', 'Secrets are not passed to workflows triggered by forks.', 'Check the `with:` block for a typo in the input name.'] });
   for (const [i, m] of scan(ctx, /Unable to resolve action `?([^`\s,]+)`?, (?:unable to find version|repository not found)/)) push(i, { tier: 3, category: 'config', title: `Cannot resolve action ${m[1]}`, code: 'ACTION_NOT_FOUND', explain: 'The workflow references an action or version tag that does not exist (typo, deleted tag, private repository).', fix: ['Check owner/repo and the @version in the `uses:` line.', 'For private actions make sure the repo allows access from this repository.'] });
   for (const [i] of scan(ctx, /could not read Username for 'https:\/\/github\.com'|Permission denied \(publickey\)|remote: Repository not found|fatal: repository '.+' not found|Host key verification failed/)) push(i, { tier: 3, category: 'config', title: 'git could not authenticate to a repository', code: 'GIT_AUTH', explain: 'A checkout/clone/push step could not access a repository: missing token, a private submodule/dependency, or a wrong URL.', fix: ['For private repos/submodules give checkout a token with access (`token:` input or a deploy key).', 'Check the repository URL.'] });
+  for (const [i] of scan(ctx, /Credentials could not be loaded|Could not load credentials from any providers|Az CLI Login failed|Login failed with Error:.*(?:client-id|tenant-id|credentials)|google-github-actions\/auth failed with|the GitHub Action workflow must specify exactly one of "workload_identity_provider" or "credentials_json"/i)) push(i, { tier: 3, category: 'config', title: 'Cloud login failed: credentials are missing or not available', code: 'CLOUD_AUTH', explain: 'A cloud login action (AWS, Azure or Google Cloud) received no usable credentials. Usually the secret it reads is not defined in this repository, is misspelled, or is not passed to workflows triggered from forks. With OIDC, the job may be missing `permissions: id-token: write`.', fix: ['Check the secret names in the action\'s `with:` block against Settings > Secrets and variables > Actions.', 'Secrets are not available to pull requests from forks: skip the step there with an `if:` condition.', 'Using OIDC? Add `permissions: id-token: write` (and `contents: read`) to the job.'] });
   for (const [i] of scan(ctx, /API rate limit exceeded|secondary rate limit/i)) push(i, { tier: 3, category: 'network', title: 'GitHub API rate limit exceeded', code: 'RATE_LIMIT', explain: 'Too many unauthenticated or parallel API calls from this token/IP.', fix: ['Pass `GITHUB_TOKEN` to the tool so it is authenticated.', 'Reduce parallel jobs or retry later.'] });
   for (const [i] of scan(ctx, /exceeded the maximum execution time of (\d+) minutes|The job was canceled because|timed out after (\d+) minutes/i)) push(i, { tier: 3, category: 'infra', title: 'The job hit its time limit', code: 'TIMEOUT', explain: 'The job ran longer than `timeout-minutes` (or GitHub\'s own cap) and was stopped. Often something is hanging (a server that never exits, waiting for input).', fix: ['Find the last output before the stall: that is what hung.', 'Add timeouts to network/test steps; do not leave dev servers running in the foreground.', 'Raise `timeout-minutes` only if the work is legitimately slow.'] });
   for (const [i] of scan(ctx, /The runner has received a shutdown signal|The hosted runner lost communication|runner .* lost/i)) push(i, { tier: 3, category: 'infra', title: 'The runner was shut down or lost', code: 'RUNNER_LOST', explain: 'The machine running the job disappeared (preemption, out-of-memory, or a GitHub incident). It is usually not your code.', fix: ['Re-run the failed job.', 'If it repeats, check memory usage (OOM) and https://www.githubstatus.com.'] });
@@ -119,5 +120,28 @@ const generic: Parser = (ctx) => {
   return out;
 };
 
-export const actionsParsers: Record<string, Parser> = { shell, infra, misc, generic };
+/* ------------------------------------------------------------------ last resort: an error-looking line in the failing step
+   Only used for tools no parser knows. It is a lead (tier 1), labelled as such, and it ranks above the bare
+   "exit code N" wrapper because it sits above it. Skipped when the step already printed an explicit ##[error]. */
+const LEAD = /\b(?:fatal|error|errors|failed|failure|exception|panic|cannot|could not|unable to|denied|not found|refused|invalid)\b/i;
+const NOT_LEAD = /^(?:npm WARN|warning|WARN|DEBUG|INFO|\s*at )|\b0 (?:errors?|failed|failures)\b|\berrors?: 0\b|--?(?:fail|error)\S*|continue-on-error|ignore[_-]?errors?|if: failure\(\)/i;
+const lead: Parser = (ctx) => {
+  const { lines, regions } = ctx;
+  let exitIdx = -1;
+  for (let i = lines.length - 1; i >= 0; i--) if (lines[i].level === 'error' && EXIT_ONLY.test(lines[i].text.trim())) { exitIdx = i; break; }
+  const r = regions.find((x) => exitIdx >= x.start && exitIdx <= x.end);
+  const from = r ? r.start + 1 : Math.max(0, (exitIdx < 0 ? lines.length : exitIdx) - 80);
+  const to = exitIdx < 0 ? lines.length - 1 : exitIdx - 1;
+  for (let i = from; i <= to; i++) if (lines[i].level === 'error' && !lines[i].echo) return [];
+  for (let i = from; i <= to; i++) {
+    const l = lines[i];
+    const t = l.text.trim();
+    if (l.echo || l.level || !t || t.length < 8 || t.startsWith('##[') || /^Run \S/.test(t)) continue;
+    if (!LEAD.test(t) || NOT_LEAD.test(t)) continue;
+    return [f({ parser: 'lead', tier: 1, category: 'unknown', title: 'Possible error line (no parser recognised this tool)', root: i, message: clip(t, 300), explain: 'RedLight has no rule for this tool, so this is simply the first line in the failing step that looks like an error. It is a lead to check, not a diagnosis.', fix: ['Read this line and the few lines around it in the full log below.', 'Run the same command locally to see the full error.', 'If this is the wrong line, look for the last output before the step stopped.'] })];
+  }
+  return [];
+};
+
+export const actionsParsers: Record<string, Parser> = { shell, infra, misc, generic, lead };
 export type { Finding };

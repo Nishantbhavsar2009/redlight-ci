@@ -127,6 +127,11 @@ function go() {
   const v = inState.resolve(input.value);
   const trimmed = v.trim();
   if (trimmed && !trimmed.includes('\n') && parseGithubUrl(trimmed)) { void analyzeUrl(trimmed); return; }
+  if (/^(?:https?:\/\/)?(?:www\.)?github\.com\/\S*$/i.test(trimmed)) {
+    gen++; resetOutput();
+    setStatus('info', 'That is a GitHub link, but not a GitHub Actions run or job. Open the failing check (on a pull request: the Checks tab, then the red job) and paste that URL; it looks like ', h('code', {}, 'github.com/owner/repo/actions/runs/123/job/456'), '. Or paste the log text itself.');
+    return;
+  }
   currentSource = undefined;
   analyzeText(v);
 }
@@ -160,6 +165,8 @@ const card = document.querySelector('.input-card') as HTMLElement;
 ['dragleave', 'drop'].forEach((ev) => card.addEventListener(ev, (e) => { e.preventDefault(); card.classList.remove('drag'); }));
 card.addEventListener('drop', (e) => { const f = (e as DragEvent).dataTransfer?.files?.[0]; if (f) void readFile(f); });
 window.addEventListener('beforeunload', () => { tokenEl.value = ''; });
+
+$('try').addEventListener('click', () => { const s = SEEDS.find((x) => x.id === 'terraform-staticcheck'); if (s) void loadSeed(s); });
 
 const chips = $('chips');
 for (const s of SEEDS) {

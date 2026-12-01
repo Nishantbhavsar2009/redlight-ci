@@ -63,7 +63,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 8px 20px 60px; }
 .verdict { border: 1px solid #5a2327; background: linear-gradient(180deg, rgba(255,77,77,.08), rgba(255,77,77,.02) 40%), var(--card); border-radius: 16px; padding: 22px; box-shadow: 0 0 0 1px rgba(255,77,77,.05), 0 20px 60px rgba(0,0,0,.4); }
 .v-head { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
 .tag { font: 700 11px var(--sans); letter-spacing: .09em; text-transform: uppercase; padding: 4px 9px; border-radius: 6px; background: rgba(255,255,255,.07); color: var(--muted); }
-.tag.root { background: var(--red); color: #fff; display: inline-flex; align-items: center; gap: 7px; }
+.tag.root { background: #c8222c; color: #fff; display: inline-flex; align-items: center; gap: 7px; }
 .tag.root::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px #fff; }
 .tag.cat { color: var(--amber); } .tag.wrap { color: var(--muted); }
 .verdict h2 { margin: 6px 0 8px; font-size: clamp(20px, 3vw, 27px); line-height: 1.25; letter-spacing: -.01em; }
@@ -80,11 +80,14 @@ main { max-width: 1080px; margin: 0 auto; padding: 8px 20px 60px; }
 .snippet { margin-top: 20px; }
 .code { background: #0b0e14; border: 1px solid var(--line); border-radius: 10px; overflow: auto; font: 12.5px/1.55 var(--mono); max-height: 380px; }
 .code .ln { display: grid; grid-template-columns: 62px 1fr; }
-.code .no { text-align: right; padding: 0 12px 0 0; color: #4d566b; user-select: none; border-right: 1px solid var(--line); background: #0d1119; }
+.code .no { text-align: right; padding: 0 12px 0 0; color: #8a93a8; user-select: none; border-right: 1px solid var(--line); background: #0d1119; }
 .code .tx { padding: 0 12px; white-space: pre; }
-.code .ln.blk { background: rgba(255,77,77,.08); } .code .ln.blk .no { color: #c36; }
+.code .ln.blk { background: rgba(255,77,77,.08); } .code .ln.blk .no { color: #ff8fa3; }
 .code .ln.root { background: rgba(255,77,77,.22); box-shadow: inset 3px 0 0 var(--red); } .code .ln.root .no { color: #fff; }
-.code .ln.dimmed .tx { color: #6c7488; }
+.code .ln.dimmed .tx { color: #8a93a8; }
+.code:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.btn.try { border-color: #5a2327; color: #ffd0d0; }
+.btn.try:hover { border-color: var(--red); background: rgba(255,77,77,.1); }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
 .more { margin-top: 22px; } .more h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 0 0 8px; }
 .more-list { display: grid; gap: 6px; }
@@ -102,7 +105,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 8px 20px 60px; }
 .lv { height: 460px; overflow: auto; background: #0b0e14; border: 1px solid var(--line); border-radius: 10px; position: relative; font: 12.5px/20px var(--mono); }
 .lv-in { position: relative; min-width: max-content; }
 .lv .row { position: absolute; left: 0; right: 0; height: 20px; display: flex; margin: 0; white-space: pre; }
-.lv .no { width: 64px; flex: none; text-align: right; padding-right: 12px; color: #4d566b; background: #0d1119; position: sticky; left: 0; border-right: 1px solid var(--line); user-select: none; }
+.lv .no { width: 64px; flex: none; text-align: right; padding-right: 12px; color: #8a93a8; background: #0d1119; position: sticky; left: 0; border-right: 1px solid var(--line); user-select: none; }
 .lv .tx { padding: 0 12px; }
 .lv .row.blk { background: rgba(255,77,77,.1); } .lv .row.root { background: rgba(255,77,77,.26); box-shadow: inset 3px 0 0 var(--red); }
 .lv .row.err .tx { color: #ff9b9b; } .lv .row.warn .tx { color: #ffd38a; } .lv .row.grp .tx { color: #8fb5ff; }
@@ -119,3 +122,4 @@ main { max-width: 1080px; margin: 0 auto; padding: 8px 20px 60px; }
 footer { max-width: 1080px; margin: 0 auto; padding: 0 20px 50px; color: var(--muted); font-size: 12.5px; }
 footer details { margin-top: 10px; } footer summary { cursor: pointer; } footer ul { columns: 2; padding-left: 18px; } @media (max-width: 720px) { footer ul { columns: 1; } }
 @media (prefers-reduced-motion: reduce) { .light, .lv .row.flash { animation: none; } .status .spin { animation: none; } }
+@media (max-width: 600px) { #drop-hint { display: none; } }

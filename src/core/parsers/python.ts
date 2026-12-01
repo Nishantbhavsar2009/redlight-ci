@@ -89,6 +89,39 @@ const traceback: Parser = (ctx) => {
   return out;
 };
 
+/* ------------------------------------------------------------------ import errors without a full traceback
+   (pytest prints "ImportError while loading conftest" / "while importing test module" with `E   ` prefixed lines;
+   people also paste only the last lines of a crash) */
+/** import name -> PyPI distribution name, for the common cases where they differ */
+const PIP_NAME: Record<string, string> = { yaml: 'PyYAML', cv2: 'opencv-python', PIL: 'Pillow', sklearn: 'scikit-learn', bs4: 'beautifulsoup4', dotenv: 'python-dotenv', jwt: 'PyJWT', dateutil: 'python-dateutil', magic: 'python-magic', Crypto: 'pycryptodome', google: 'google-api-python-client' };
+const pipName = (mod: string | undefined) => (mod ? PIP_NAME[mod] ?? mod : undefined);
+
+const pyImport: Parser = (ctx) => {
+  const out: Finding[] = [];
+  const { lines } = ctx;
+  for (const [i, m] of scan(ctx, /^(?:E\s+)?(ModuleNotFoundError|ImportError): (.+)$/)) {
+    const name = m[1];
+    const msg = m[2];
+    const kb = PY_KB[name];
+    // nearest "path.py:N: in <module>" or `File "x", line N` above it
+    let file: string | undefined;
+    let line: number | undefined;
+    let start = i;
+    for (let k = i - 1; k >= Math.max(0, i - 12); k--) {
+      const t = lines[k].text;
+      const a = /^(\S+\.py):(\d+): in /.exec(t) ?? /^\s+File "(.+?)", line (\d+)/.exec(t);
+      if (a && !file) { file = shortPath(a[1]); line = Number(a[2]); }
+      if (/^ImportError while (?:loading conftest|importing test module)/.test(t)) { start = k; break; }
+    }
+    out.push(f({
+      parser: 'python', tier: 3, category: name === 'ModuleNotFoundError' ? 'dependency' : 'runtime', title: kb.title?.(msg) ?? `Python raised ${name}`, code: name, file, line,
+      root: i, start, end: i, message: clip(`${name}: ${msg}`, 300), explain: kb.explain, fix: kb.fix(msg),
+      commands: name === 'ModuleNotFoundError' ? [sh`pip install ${pipName(/'([^'.]+)/.exec(msg)?.[1])}`] : undefined,
+    }));
+  }
+  return out;
+};
+
 /* ------------------------------------------------------------------ pytest */
 function pytestCmd(file: string | undefined, k: string | undefined): string | undefined {
   const fl = file?.replace(/\\/g, '/');
@@ -238,5 +271,5 @@ const mypy: Parser = (ctx) => {
   return out;
 };
 
-export const pythonParsers: Record<string, Parser> = { pip, traceback, pytest, pylint, pyformat, mypy };
+export const pythonParsers: Record<string, Parser> = { pip, traceback, pyImport, pytest, pylint, pyformat, mypy };
 export type { Finding };

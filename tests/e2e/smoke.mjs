@@ -15,6 +15,17 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'narrow
   p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
 
   await p.goto(BASE);
+  // one-click demo button
+  await p.click('#try');
+  await p.waitForSelector('.verdict');
+  ok(/strPtr is unused/.test(await p.textContent('.msg')), `${vp.name}: "Try a real failure" button shows a diagnosis`);
+  // a GitHub link that is not a run/job explains what to paste
+  await p.click('#clear');
+  await p.fill('#input', 'https://github.com/o/r/pull/12');
+  await p.click('#analyze');
+  await p.waitForTimeout(200);
+  ok(/not a GitHub Actions run or job/.test(await p.textContent('#status')), `${vp.name}: PR link gets a helpful message`);
+  await p.click('#clear');
   // sample -> re-analyse keeps the full log (review MUST FIX 2)
   await p.click('.chip[data-id="terraform-staticcheck"]');
   await p.waitForSelector('.verdict');
