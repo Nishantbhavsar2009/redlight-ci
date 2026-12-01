@@ -65,6 +65,8 @@ async function loadSeed(s: Seed) {
   }
 }
 
+const safeUrl = (u: string) => (/^https:\/\/github\.com\//.test(u) ? u : '#');
+
 function ghErrorMsg(e: unknown): string { return e instanceof GhError ? e.message : e instanceof Error ? e.message : String(e); }
 
 async function analyzeUrl(raw: string) {
@@ -78,7 +80,7 @@ async function analyzeUrl(raw: string) {
     const target: Job | undefined = (ref.jobId ? jobs.find((j) => j.id === ref.jobId) : undefined) ?? failed[0];
     if (!target) { setStatus('info', run ? `Run "${run.display_title}" has no failed job (conclusion: ${run.conclusion ?? 'unknown'}).` : 'No failed job found.'); return; }
     const step = target.steps?.find((s) => s.conclusion === 'failure');
-    const ctxNote = h('div', { class: 'note' }, h('b', {}, 'GitHub says: '), `job "${target.name}" ${target.conclusion}${step ? `, failed at step ${step.number}: "${step.name}"` : ''}`, run ? ` (${run.name}, branch ${run.head_branch})` : '', '. ', h('a', { href: target.html_url, target: '_blank', rel: 'noopener noreferrer' }, 'Open on GitHub ↗'));
+    const ctxNote = h('div', { class: 'note' }, h('b', {}, 'GitHub says: '), `job "${target.name}" ${target.conclusion}${step ? `, failed at step ${step.number}: "${step.name}"` : ''}`, run ? ` (${run.name}, branch ${run.head_branch})` : '', '. ', h('a', { href: safeUrl(target.html_url), target: '_blank', rel: 'noopener noreferrer' }, 'Open on GitHub ↗'));
     if (token) {
       setStatus('busy', `Downloading the log for job "${target.name}" with your token…`);
       const text = await fetchJobLog(ref, target.id, token);
