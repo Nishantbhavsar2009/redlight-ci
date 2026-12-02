@@ -44,20 +44,75 @@ function dedupe(all: Finding[]): Finding[] {
 }
 
 /**
- * Evidence elsewhere in the log that changes the advice for the primary finding. Today: a runtime that is too
- * old for a dependency (npm EBADENGINE / "Unsupported engine") explains syntax errors in modern JavaScript.
+ * Evidence earlier in the SAME job that may relate to the primary finding. Today: npm EBADENGINE warnings next to a
+ * syntax/module error. We only quote what the log states (package, required range, current version) and only
+ * prescribe a runtime change when the printed current version is demonstrably below the printed requirement.
  */
 const ENGINE = /current: \{ node: '(v?[\d.]+)'/;
 const ENGINE_PKG = /package: '([^']+)'/;
+const ENGINE_REQ = /required: \{ node: '([^']+)'/;
 const MODERN_SYNTAX = /SyntaxError|Unexpected token|ERR_REQUIRE_ESM|ERR_UNKNOWN_FILE_EXTENSION|is not a function|structuredClone is not defined|fetch is not defined/;
+
+type V = [number, number, number];
+const parseV = (s: string): V | undefined => {
+  const m = /^v?(\d+)(?:\.(\d+|x|\*))?(?:\.(\d+|x|\*))?$/.exec(s.trim());
+  if (!m) return undefined;
+  return [Number(m[1]), m[2] && /^\d+$/.test(m[2]) ? Number(m[2]) : 0, m[3] && /^\d+$/.test(m[3]) ? Number(m[3]) : 0];
+};
+const cmp = (a: V, b: V) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
+
+/** 'ok' | 'below' (current < every allowed range) | 'other' (above, disjoint or unparseable). */
+export function engineVerdict(current: string, range: string): 'ok' | 'below' | 'other' {
+  const cur = parseV(current);
+  if (!cur) return 'other';
+  let allBelow = true;
+  for (const alt of range.split('||')) {
+    const sets = alt.trim().split(/\s+/).filter(Boolean);
+    if (!sets.length) return 'other';
+    let ok = true;
+    let belowLower = false;
+    for (const c of sets) {
+      const m = /^(\^|~|>=|<=|>|<|=)?(v?[\d.x*]+)$/.exec(c);
+      const v = m && parseV(m[2]);
+      if (!m || !v) return 'other';
+      const op = m[1] ?? '=';
+      const partsGiven = m[2].replace(/^v/, '').split('.').filter((x) => /^\d+$/.test(x)).length;
+      if (op === '^') { if (cmp(cur, v) < 0) { ok = false; belowLower = true; } else if (cur[0] !== v[0] && v[0] > 0) ok = false; }
+      else if (op === '~') { if (cmp(cur, v) < 0) { ok = false; belowLower = true; } else if (cur[0] !== v[0] || cur[1] !== v[1]) ok = false; }
+      else if (op === '>=') { if (cmp(cur, v) < 0) { ok = false; belowLower = true; } }
+      else if (op === '>') { if (cmp(cur, v) <= 0) { ok = false; belowLower = true; } }
+      else if (op === '<=') { if (cmp(cur, v) > 0) ok = false; }
+      else if (op === '<') { if (cmp(cur, v) >= 0) ok = false; }
+      else { const eq = partsGiven >= 3 ? cmp(cur, v) === 0 : partsGiven === 2 ? cur[0] === v[0] && cur[1] === v[1] : cur[0] === v[0]; if (!eq) { ok = false; if (cmp(cur, v) < 0) belowLower = true; } }
+    }
+    if (ok) return 'ok';
+    if (!belowLower) allBelow = false;
+  }
+  return allBelow ? 'below' : 'other';
+}
+
 function crossHints(lines: Analysis['lines'], p: Finding | undefined): Finding | undefined {
   if (!p || !MODERN_SYNTAX.test(p.message + ' ' + p.title)) return p;
-  const i = lines.findIndex((l) => ENGINE.test(l.text));
+  const job = lines[p.root]?.job;
+  // nearest engine warning BEFORE the error, in the same job
+  let i = -1;
+  for (let k = p.root - 1; k >= 0; k--) if (lines[k].job === job && ENGINE.test(lines[k].text)) { i = k; break; }
   if (i < 0) return p;
   const node = ENGINE.exec(lines[i].text)![1];
-  const pkg = lines.slice(Math.max(0, i - 4), i).map((l) => ENGINE_PKG.exec(l.text)?.[1]).filter(Boolean).pop();
-  const hint = `This job runs Node.js ${node}, and npm warned earlier (log line ${lines[i].n}) that ${pkg ?? 'a dependency'} needs a newer version. Modern syntax failing on an old Node is the likely real cause: set \`node-version\` in actions/setup-node to the version the package requires (for example 20 or 22).`;
-  return { ...p, explain: p.explain + ' ' + hint, fix: [`Upgrade Node.js in CI: the runner uses ${node} but ${pkg ?? 'a dependency'} requires newer (see the EBADENGINE warning).`, ...p.fix] };
+  const near = lines.slice(Math.max(0, i - 5), i + 1);
+  const pkg = near.map((l) => ENGINE_PKG.exec(l.text)?.[1]).filter(Boolean).pop();
+  const req = near.map((l) => ENGINE_REQ.exec(l.text)?.[1]).filter(Boolean).pop();
+  if (!req) return p; // without the printed requirement we cannot say anything useful
+  const verdict = engineVerdict(node, req);
+  if (verdict === 'ok') return p;
+  const who = pkg ?? 'a dependency';
+  const at = `(log line ${lines[i].n})`;
+  if (verdict === 'below') {
+    const hint = `Earlier in this job npm warned ${at} that ${who} requires Node.js ${req}, but the job runs ${node}. That mismatch may be the cause; check it first.`;
+    return { ...p, explain: p.explain + ' ' + hint, fix: [`Use a Node.js version that satisfies ${req} (${who} requires it; the log shows ${node}) via \`node-version\` in actions/setup-node.`, ...p.fix] };
+  }
+  const hint = `Earlier in this job npm warned ${at} that ${who} declares Node.js ${req}, while the job runs ${node}. This may or may not be related to the error; it is a lead, not a conclusion.`;
+  return { ...p, explain: p.explain + ' ' + hint, fix: [`Check the engine mismatch: ${who} declares ${req} and the job runs ${node}. Do not change versions unless that is the cause.`, ...p.fix] };
 }
 
 export function analyzeLines(text: string): Analysis {

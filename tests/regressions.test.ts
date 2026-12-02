@@ -414,3 +414,48 @@ test result: FAILED. 385 passed; 1 failed; 0 ignored
     expect(lead.primary?.message ?? '').not.toContain('should panic');
   });
 });
+
+describe('ROUND 3 MUST FIX 1: engine hints only quote evidence the log states', () => {
+  const warn = (req: string, cur: string, job = '') => [`npm WARN EBADENGINE Unsupported engine {`, `npm WARN EBADENGINE   package: 'old-tool@1.0.0',`, `npm WARN EBADENGINE   required: { node: '${req}' },`, `npm WARN EBADENGINE   current: { node: '${cur}', npm: '10.0.0' }`, `npm WARN EBADENGINE }`].map((l) => (job ? `${job}\tUNKNOWN STEP\t${l}` : l)).join('\n');
+  const err = (job = '') => ["SyntaxError: Unexpected token '}'", '    at wrapSafe (node:internal/modules/cjs/loader:1281:20)', '    at /w/src/x.js:3:1'].map((l) => (job ? `${job}\tUNKNOWN STEP\t${l}` : l)).join('\n');
+  const text = (a: ReturnType<typeof analyzeLines>) => [a.primary?.explain, ...(a.primary?.fix ?? [])].join('\n');
+
+  it('valid case: runtime below the printed requirement still gets the (conditional) hint', () => {
+    const a = analyzeLines(warn('>=18', 'v16.20.0') + '\n' + err());
+    expect(a.primary?.parser).toBe('node');
+    expect(a.primary?.title).toMatch(/SyntaxError/);
+    expect(text(a)).toContain('>=18');
+    expect(text(a)).toContain('v16.20.0');
+    expect(text(a)).not.toMatch(/\b(20 or 22|newer version|old Node)/i);
+  });
+  it('printed requirement ^16 || ^18 with Node 22: never tells the user to upgrade or names unprinted versions', () => {
+    const a = analyzeLines(warn('^16 || ^18', 'v22.0.0') + '\n' + err());
+    expect(a.primary?.title).toMatch(/SyntaxError/);
+    const t = text(a);
+    expect(t).toContain('^16 || ^18');
+    expect(t).toMatch(/may or may not be related|lead/);
+    expect(t).not.toMatch(/upgrade|newer|old node/i);
+    expect(t).not.toMatch(/Upgrade Node|20 or 22/);
+  });
+  it('satisfied requirement: no hint at all', () => {
+    const a = analyzeLines(warn('>=18', 'v22.0.0') + '\n' + err());
+    expect(text(a)).not.toContain('EBADENGINE');
+    expect(text(a)).not.toContain('npm warned');
+  });
+  it("another job's warning is not attributed to this job", () => {
+    const log = [warn('^16', 'v16.0.0', 'legacy'), err('modern')].join('\n');
+    const a = analyzeLines(log);
+    expect(a.primary?.title).toMatch(/SyntaxError/);
+    expect(text(a)).not.toContain('npm warned');
+    expect(text(a)).not.toContain('^16');
+  });
+  it('a warning printed AFTER the failure is ignored', () => {
+    const a = analyzeLines(err() + '\n' + warn('>=18', 'v16.20.0'));
+    expect(a.primary?.title).toMatch(/SyntaxError/);
+    expect(text(a)).not.toContain('npm warned');
+  });
+  it('no printed requirement: no hint', () => {
+    const a = analyzeLines("npm WARN EBADENGINE   current: { node: 'v16.20.0', npm: '8.0.0' }\n" + err());
+    expect(text(a)).not.toContain('npm warned');
+  });
+});

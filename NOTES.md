@@ -39,3 +39,7 @@ Local review repairs verified with 118 passing tests and a production build. No 
 - Tests include actual main.ts handlers with stubbed rendering (not browser proof), and additional Playwright transitions/error states.
 - Historical exploratory tally is not a verified accuracy measurement; per-case evidence audit/new untouched evaluation remains open. No new logs were downloaded.
 - Browser launch is blocked by macOS Mach-port permission denial here. Coverage percentage is not measured; no lint script is configured.
+
+## Round 3 (REVIEW3.md) - done
+- MUST FIX 1: crossHints (src/core/analyze.ts) now uses only the nearest EBADENGINE warning BEFORE the error in the SAME job, requires the printed `required` range, and evaluates it (engineVerdict). Satisfied range -> no hint; current below range -> conditional hint quoting the printed range (no invented versions); too new/disjoint/unparseable -> "may or may not be related" lead, no upgrade advice. Tests in tests/regressions.test.ts (ROUND 3).
+- #2 (live verification / current browser run) and #3 (video, Devpost) are owner gates; untouched.
