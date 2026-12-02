@@ -1,5 +1,5 @@
 import type { Finding, Parser } from '../types';
-import { blank, clip, extend, f, ph, scan, sh, shortPath, textOf } from '../util';
+import { blank, clip, extend, f, isPipSpec, ph, scan, sh, shortPath, textOf } from '../util';
 
 /* ------------------------------------------------------------------ pip / uv / poetry */
 const pip: Parser = (ctx) => {
@@ -8,7 +8,7 @@ const pip: Parser = (ctx) => {
   for (const [i, m] of scan(ctx, /^ERROR: Could not find a version that satisfies the requirement (\S+)/)) {
     const pkg = m[1];
     const end = extend(lines, i, 3, (l) => /^ERROR: No matching distribution/.test(l.text));
-    out.push(f({ parser: 'pip', tier: 3, category: 'dependency', title: `pip cannot find a version of "${pkg}"`, code: 'NO_VERSION', root: i, start: i, end, message: clip(lines[i].text), explain: 'pip looked on the package index and found no release of that package that satisfies the pinned version and this Python version. The version may not exist, may not support your Python, or the name is a typo.', fix: ['Check the exact name and version on pypi.org.', 'Check the package supports the Python version used in CI (newer Python releases often lack wheels).', 'Loosen or change the pin in requirements.txt / pyproject.toml.'], commands: [sh`pip index versions ${pkg}`] }));
+    out.push(f({ parser: 'pip', tier: 3, category: 'dependency', title: `pip cannot find a version of "${pkg}"`, code: 'NO_VERSION', root: i, start: i, end, message: clip(lines[i].text), explain: 'pip looked on the package index and found no release of that package that satisfies the pinned version and this Python version. The version may not exist, may not support your Python, or the name is a typo.', fix: ['Check the exact name and version on pypi.org.', 'Check the package supports the Python version used in CI (newer Python releases often lack wheels).', 'Loosen or change the pin in requirements.txt / pyproject.toml.'], commands: [isPipSpec(pkg) ? sh`pip index versions ${pkg.replace(/(?:==|>=|<=|~=|!=|<|>).*$/, '')}` : undefined] }));
   }
   for (const [i] of scan(ctx, /^ERROR: Cannot install .* because these package versions have conflicting dependencies/)) {
     const end = extend(lines, i, 25, (l) => !/^ERROR: ResolutionImpossible|^To fix this/.test(l.text) || true);
@@ -17,9 +17,12 @@ const pip: Parser = (ctx) => {
   for (const [i] of scan(ctx, /error: externally-managed-environment/)) {
     out.push(f({ parser: 'pip', tier: 3, category: 'config', title: 'pip refuses to install into the system Python (PEP 668)', code: 'EXTERNALLY_MANAGED', root: i, message: clip(lines[i].text), explain: 'Newer Linux images mark the system Python as "externally managed", so `pip install` outside a virtual environment is blocked.', fix: ['Create and use a virtualenv (`python -m venv .venv`).', 'Or use actions/setup-python, which provides an isolated interpreter.'], commands: ['python -m venv .venv && . .venv/bin/activate'] }));
   }
-  for (const [i, m] of scan(ctx, /^ERROR: Failed building wheel for (\S+)|^\s*error: subprocess-exited-with-error/)) {
-    const end = extend(lines, i, 6, () => true);
-    out.push(f({ parser: 'pip', tier: 3, category: 'build', title: m[1] ? `pip could not build "${m[1]}" from source` : 'A Python package failed to build', code: 'WHEEL_BUILD', root: i, start: i, end, message: clip(textOf(lines, i, end, 2)), explain: 'No pre-built wheel exists for this platform/Python version, so pip tried to compile the package and the build failed (missing compiler, system library or headers).', fix: ['Look a few lines above for the compiler error (e.g. "fatal error: foo.h: No such file").', 'Install the system package (apt-get install ...) or use a Python version that has wheels.', 'Upgrade the package to a release with wheels for your Python.'] }));
+  for (const [i, m] of scan(ctx, /^ERROR: Failed building wheel for (\S+)/)) {
+    out.push(f({ parser: 'pip', tier: 3, category: 'build', title: `pip could not build "${m[1]}" from source`, code: 'WHEEL_BUILD', root: i, message: clip(lines[i].text), explain: 'pip had no usable pre-built wheel for this platform/Python version, so it tried to build the package from source and that build failed (often a missing compiler, system library or headers). The compiler or build-backend error is printed just above.', fix: ['Look a few lines above for the first error (e.g. "fatal error: foo.h: No such file").', 'Install the system package (apt-get install ...) or use a Python version that has wheels.', 'Upgrade the package to a release with wheels for your Python.'] }));
+  }
+  // generic wrapper: says only that a build subprocess failed; the concrete error is next to it.
+  for (const [i] of scan(ctx, /^\s*error: subprocess-exited-with-error/)) {
+    out.push(f({ parser: 'pip', tier: 1, category: 'build', title: 'A Python package build subprocess failed', code: 'SUBPROCESS_ERROR', root: i, message: clip(textOf(lines, i, Math.min(lines.length - 1, i + 3), 2)), explain: 'pip ran a package\'s build or metadata step in a subprocess and it exited with an error. This line is only the wrapper: the real error (a Python exception or compiler message) is printed right next to it, usually just below.', fix: ['Read the lines directly around this message for the first exception or compiler error.', 'Try `pip install -v <package>` to see the full build output.'] }));
   }
   for (const [i, m] of scan(ctx, /^ERROR: Could not open requirements file: .*'([^']+)'/)) {
     out.push(f({ parser: 'pip', tier: 3, category: 'config', title: `requirements file "${m[1]}" not found`, code: 'NO_REQUIREMENTS', root: i, message: clip(lines[i].text), explain: 'The install step points at a requirements file that does not exist in the working directory.', fix: ['Check the file name and the step\'s `working-directory`.', 'Make sure the file is committed.'] }));

@@ -54,33 +54,33 @@ async function gh(path: string, token?: string, accept = 'application/vnd.github
 
 const MAX_PAGES = 5;
 
-async function pages<T>(path: string, key: string, token?: string): Promise<T[]> {
+async function pages<T>(path: string, key: string, token?: string): Promise<{ items: T[]; truncated: boolean }> {
   const out: T[] = [];
   for (let page = 1; page <= MAX_PAGES; page++) {
     const body = (await (await gh(`${path}${path.includes('?') ? '&' : '?'}per_page=100&page=${page}`, token)).json()) as Record<string, T[]> | T[];
     const items = (Array.isArray(body) ? body : body[key]) ?? [];
     out.push(...items);
-    if (items.length < 100) break;
+    if (items.length < 100) return { items: out, truncated: false };
   }
-  return out;
+  return { items: out, truncated: true }; // stopped at the request budget; more may exist
 }
 
-export async function fetchRun(ref: RunRef, token?: string): Promise<{ run?: RunInfo; jobs: Job[] }> {
+export async function fetchRun(ref: RunRef, token?: string): Promise<{ run?: RunInfo; jobs: Job[]; truncated: boolean }> {
   const base = `/repos/${ref.owner}/${ref.repo}`;
   if (ref.runId) {
     const runPath = ref.attempt ? `${base}/actions/runs/${ref.runId}/attempts/${ref.attempt}` : `${base}/actions/runs/${ref.runId}`;
     const run = (await (await gh(runPath, token)).json()) as RunInfo;
     // an explicit attempt lists that attempt's jobs; otherwise only the latest attempt
     const jobs = await pages<Job>(ref.attempt ? `${runPath}/jobs` : `${runPath}/jobs?filter=latest`, 'jobs', token);
-    return { run, jobs };
+    return { run, jobs: jobs.items, truncated: jobs.truncated };
   }
   const job = (await (await gh(`${base}/actions/jobs/${ref.jobId}`, token)).json()) as Job;
-  return { jobs: [job] };
+  return { jobs: [job], truncated: false };
 }
 
-export async function fetchAnnotations(ref: RunRef, jobId: number, token?: string): Promise<{ items: Annotation[]; error?: string }> {
+export async function fetchAnnotations(ref: RunRef, jobId: number, token?: string): Promise<{ items: Annotation[]; error?: string; truncated?: boolean }> {
   try {
-    return { items: await pages<Annotation>(`/repos/${ref.owner}/${ref.repo}/check-runs/${jobId}/annotations`, '', token) };
+    return await pages<Annotation>(`/repos/${ref.owner}/${ref.repo}/check-runs/${jobId}/annotations`, '', token);
   } catch (e) {
     return { items: [], error: e instanceof Error ? e.message : String(e) };
   }

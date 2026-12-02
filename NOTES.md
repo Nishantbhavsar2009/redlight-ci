@@ -21,3 +21,10 @@
 - SHOULD FIX done: 1 stale results (request generation + resetOutput, errors/success clear old result), 2 browser suite (`npm run e2e`, playwright devDep, desktop + 375px), 3 Go verbose assertions, 4 locationless TS errors, 5 attempts/pagination/annotation errors/explicit job, 6 alternates list (ranked minus selected, scroll to card), tier labels (Root cause / Likely cause / Best lead).
 - Write-up/video/README edits applied (new tagline, softened claims, sample wording, 2:30 script).
 - SKIPPED: #7 user study (cannot be done autonomously; docs say no study was run). Item 4 owner gate (video, Devpost) remains owner work. Live walkthrough by a human not done. Token path still verified only at HTTP/CORS level.
+
+## Round 2 (REVIEW2.md, 6.75/10) - done 2 Dec
+- MUST FIX 1: `bump()` in main.ts is the only place gen advances and always re-enables Analyze; only a URL request disables it (after bumping). User `input` events bump + mark the result stale; empty input clears the verdict. e2e covers URL->sample->edit->Analyze, typing during sample load, stale marker, empty input, file upload.
+- MUST FIX 2: removed every parser-local `seen` suppression (jest, vitest, pnpm); grouping/dedupe happen centrally after failing-step scoping; equal-tier look-alikes no longer cover each other (only test reports echoing node/python exceptions do); jest suites are grouped per file; pip `subprocess-exited-with-error` is now a tier-1 wrapper with no wheel/compiler claim. Review examples are tests (tests/regressions.test.ts).
+- Top-3 improvements: (1) held-out evaluation done, docs/HELDOUT.md (found + fixed ripgrep cargo-test and lead bug); (2) user study NOT done (cannot be done autonomously, docs say none run); (3) video/Devpost are owner tasks.
+- Other SHOULD FIX done: e2e reproducible (`npm run build && npm run e2e`, port 4179, BASE_URL optional), pagination truncation notices, npm/pip install-target validation (registry names only), docs counts (102 tests).
+- Port 4173 on this Mac had a stale preview server from another process; e2e uses 4179.

@@ -15,8 +15,14 @@ export const PARSERS: Record<string, Parser> = {
 };
 
 export function groupKey(f: Finding): string {
-  return `${f.parser}|${f.code ?? ''}|${f.parser === 'tsc' || f.parser === 'go-build' ? '' : f.title}`;
+  // different suites/files that fail in the same way are different findings, not duplicates
+  const fileKey = f.code === 'SUITE_FAILED' || f.code === 'COLLECTION' ? f.file ?? '' : '';
+  return `${f.parser}|${f.code ?? ''}|${f.parser === 'tsc' || f.parser === 'go-build' ? '' : f.title}|${fileKey}`;
 }
+
+/** Findings that merely re-print a runtime exception inside a test report. */
+const TEST_REPORTERS = new Set(['jest', 'vitest', 'playwright', 'pytest']);
+const RUNTIME_ECHO = new Set(['node', 'python']);
 
 function inRegion(ctx: Ctx, idx: number): boolean {
   return ctx.regions.some((r) => idx >= r.start && idx <= r.end);
@@ -27,7 +33,10 @@ function dedupe(all: Finding[]): Finding[] {
   const sorted = [...all].sort((a, b) => b.tier - a.tier || a.root - b.root);
   const kept: Finding[] = [];
   for (const x of sorted) {
-    const covered = kept.some((k) => k !== x && k.tier >= x.tier && x.root >= k.start && x.root <= k.end && !(k.root === x.root && k.parser === x.parser));
+    // a block may hide another finding only if it is strictly more specific, or if it is a test report
+    // that merely echoes a runtime exception. Equal-tier look-alikes from other parsers never erase each other.
+    const covered = kept.some((k) => k !== x && x.root >= k.start && x.root <= k.end && !(k.root === x.root && k.parser === x.parser) &&
+      (k.tier > x.tier || (k.tier === x.tier && TEST_REPORTERS.has(k.parser) && RUNTIME_ECHO.has(x.parser))));
     const dup = kept.some((k) => k.root === x.root && k.parser === x.parser && k.title === x.title);
     if (!covered && !dup) kept.push(x);
   }
@@ -77,7 +86,8 @@ export function analyzeLines(text: string): Analysis {
     if (!groups.has(k)) groups.set(k, []);
     groups.get(k)!.push(x);
   }
-  const grouped: Finding[] = [...groups.values()].map((g) => ({ ...g[0], more: g.length - 1 }));
+  const distinct = (g: Finding[]) => new Set(g.map((x) => `${x.file ?? ''}|${x.line ?? ''}|${x.message}`)).size;
+  const grouped: Finding[] = [...groups.values()].map((g) => ({ ...g[0], more: distinct(g) - 1 }));
   grouped.sort((a, b) => b.tier - a.tier || a.root - b.root);
 
   const primary = crossHints(lines, grouped[0]);

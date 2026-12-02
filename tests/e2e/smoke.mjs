@@ -1,8 +1,16 @@
 // Browser regression suite. Usage: BASE_URL=https://genhacks-open.vercel.app node tests/e2e/smoke.mjs
-// (defaults to http://localhost:4173 after `npm run build && npm run preview`). Needs `npx playwright install chromium`.
+// (defaults to http://localhost:4179 after `npm run build && npm run preview`). Needs `npx playwright install chromium`.
 import { chromium } from 'playwright';
 
-const BASE = (process.env.BASE_URL || 'http://localhost:4173').replace(/\/$/, '') + '/';
+import { spawn } from 'node:child_process';
+
+// Without BASE_URL this builds nothing: run `npm run build` first; it then serves dist/ via `vite preview`.
+let server;
+if (!process.env.BASE_URL) {
+  server = spawn('npx', ['vite', 'preview', '--port', '4179', '--strictPort'], { stdio: 'ignore' });
+  for (let i = 0; i < 40; i++) { try { if ((await fetch('http://localhost:4179/')).ok) break; } catch { /* not up yet */ } await new Promise((r) => setTimeout(r, 250)); }
+}
+const BASE = (process.env.BASE_URL || 'http://localhost:4179').replace(/\/$/, '') + '/';
 let failed = 0;
 const ok = (c, msg) => { console.log((c ? 'PASS ' : 'FAIL ') + msg); if (!c) failed++; };
 const browser = await chromium.launch();
@@ -12,7 +20,7 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'narrow
   const p = await ctx.newPage();
   const errs = [];
   p.on('pageerror', (e) => errs.push(String(e)));
-  p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
+  p.on('console', (m) => m.type() === 'error' && !m.location().url.startsWith('https://api.github.com/') && errs.push(m.text())); // mocked API 404s are expected
 
   await p.goto(BASE);
   // one-click demo button
@@ -71,8 +79,44 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'narrow
   await p.click('#analyze');
   await p.waitForTimeout(800);
   ok(await p.locator('#result').evaluate((el) => el.hidden) && /no failed job/.test(await p.textContent('#status')), `${vp.name}: successful run does not leave an old diagnosis visible`);
+  await p.unroute('https://api.github.com/**');
+
+  // ROUND 2 MUST FIX 1: URL request (slow) -> sample -> Analyze must be enabled; then edit -> Analyze works
+  await p.route('https://api.github.com/**', async (r) => { await new Promise((x) => setTimeout(x, 1500)); await r.fulfill({ status: 404, headers: { 'access-control-allow-origin': '*' }, contentType: 'application/json', body: '{}' }); });
+  await p.fill('#input', 'https://github.com/o/r/actions/runs/8');
+  await p.click('#analyze');
+  ok(await p.locator('#analyze').isDisabled(), `${vp.name}: Analyze disabled while a URL request is pending`);
+  await p.click('.chip[data-id="vue-tsc"]');
+  await p.waitForSelector('.verdict');
+  ok(!(await p.locator('#analyze').isDisabled()), `${vp.name}: Analyze enabled after switching URL -> sample`);
+  await p.waitForTimeout(1800); // the obsolete URL response arrives
+  ok(!(await p.locator('#analyze').isDisabled()) && /TypeScript|Type mismatch/.test(await p.textContent('.verdict h2')), `${vp.name}: obsolete URL response changes nothing`);
+  await p.unroute('https://api.github.com/**');
+  await p.fill('#input', "a.ts(1,1): error TS2322: edited log");
+  await p.click('#analyze');
+  await p.waitForTimeout(400);
+  ok(/edited log/.test(await p.textContent('.msg')), `${vp.name}: edit then Analyze analyses the edit`);
+
+  // ROUND 2 MUST FIX 3: typing during a slow sample load is not overwritten; stale result is marked; empty input clears
+  await p.route('**/samples/*.log', async (r) => { await new Promise((x) => setTimeout(x, 1500)); await r.continue(); });
+  await p.click('.chip[data-id="pytest"]');
+  await p.fill('#input', 'my newer input');
+  await p.waitForTimeout(2300);
+  ok((await p.inputValue('#input')) === 'my newer input', `${vp.name}: typing beats a late sample response`);
+  await p.unroute('**/samples/*.log');
+  await p.fill('#input', "a.ts(1,1): error TS2322: x"); await p.click('#analyze'); await p.waitForSelector('.verdict');
+  await p.fill('#input', 'changed but not re-analysed');
+  ok(await p.locator('#result').evaluate((el) => el.classList.contains('stale')), `${vp.name}: result is marked stale after editing`);
+  await p.fill('#input', ''); await p.click('#analyze'); await p.waitForTimeout(300);
+  ok(await p.locator('#result').evaluate((el) => el.hidden), `${vp.name}: empty input clears the previous verdict`);
+
+  // file upload and paste transitions keep Analyze usable
+  await p.setInputFiles('#file', { name: 'x.log', mimeType: 'text/plain', buffer: Buffer.from("b.ts(2,2): error TS2322: from file\n") });
+  await p.waitForSelector('.verdict');
+  ok(!(await p.locator('#analyze').isDisabled()) && /from file/.test(await p.textContent('.msg')), `${vp.name}: file upload analysed, Analyze enabled`);
   ok(errs.length === 0, `${vp.name}: no console errors ${errs.join(' | ')}`);
   await ctx.close();
 }
 await browser.close();
+server?.kill();
 process.exit(failed ? 1 : 0);

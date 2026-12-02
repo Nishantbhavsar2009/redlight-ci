@@ -1,5 +1,5 @@
 import type { Ctx, Finding, Parser } from '../types';
-import { blank, clip, extend, f, ph, scan, sh, shortPath, textOf } from '../util';
+import { blank, clip, extend, f, isNpmName, ph, scan, sh, shortPath, textOf } from '../util';
 
 /* ------------------------------------------------------------------ npm */
 const NPM_CODE = /^npm (?:ERR!|error) code (\w+)\s*$/;
@@ -118,7 +118,6 @@ const PNPM_KB: Record<string, { title: string; explain: string; fix: string[]; c
 const pnpm: Parser = (ctx) => {
   const out: Finding[] = [];
   const { lines } = ctx;
-  const seen = new Set<string>();
   for (const [i, m] of scan(ctx, PNPM)) {
     const code = m[1];
     if (/^\s*(?:run|echo)\b/.test(lines[i].text)) continue;
@@ -126,9 +125,6 @@ const pnpm: Parser = (ctx) => {
       out.push(f({ parser: 'pnpm', tier: 1, category: 'build', title: 'A pnpm workspace script failed', code, root: i, message: clip(lines[i].text), explain: 'pnpm ran a script in your workspace and it exited with an error. This line is just the messenger; the real error is above it.', fix: ['Scroll up from here to the first error printed by the failing package script.'] }));
       continue;
     }
-    const key = `${code}@${lines[i].step ?? -1}@${lines[i].job ?? ''}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
     const end = extend(lines, i, 10, (l) => !blank(l) || l === lines[i + 1]);
     const sameLine = lines[i].text.replace(/^.*?ERR_PNPM_[A-Z_]+\s*/, '').trim();
     const msg = clip((sameLine || textOf(lines, i + 1, end, 4)).replace(/[×╰─▶╭│]+/g, ' ').replace(/\binstalling dependencies\b/, '').replace(/\s+/g, ' ').trim());
@@ -177,7 +173,7 @@ const nodeRuntime: Parser = (ctx) => {
       const mod = m[1];
       const rel = mod.startsWith('.') || mod.startsWith('/');
       const end = extend(lines, i, 8, (x) => /^(Require stack:|\s*-\s|\s+at\s|\s*code:|\s*\{|\s*\})/.test(x.text));
-      out.push(f({ parser: 'node', tier: 3, category: 'runtime', title: `Node.js cannot find module "${mod}"`, code: 'MODULE_NOT_FOUND', root: i, start: i, end, message: clip(t), explain: rel ? 'A file is importing a relative path that does not exist (wrong path, wrong case on a case-sensitive Linux runner, or a build output that was not generated).' : `Node cannot load the package "${ph(mod, 'package')}". It is either not listed in package.json, not installed (install step skipped/cached wrongly), or is a devDependency used at runtime.`, fix: rel ? ['Check the import path and its letter case (macOS/Windows ignore case, Linux does not).', 'If it points at build output, run the build step before this one.'] : [`Add it: \`npm install ${ph(mod, 'package')}\` (or --save-dev if only used for build/test).`, 'Make sure the install step ran before this step and that node_modules is not restored from a stale cache.'], commands: rel ? undefined : [sh`npm install ${mod}`] }));
+      out.push(f({ parser: 'node', tier: 3, category: 'runtime', title: `Node.js cannot find module "${mod}"`, code: 'MODULE_NOT_FOUND', root: i, start: i, end, message: clip(t), explain: rel ? 'A file is importing a relative path that does not exist (wrong path, wrong case on a case-sensitive Linux runner, or a build output that was not generated).' : `Node cannot load the package "${ph(mod, 'package')}". It is either not listed in package.json, not installed (install step skipped/cached wrongly), or is a devDependency used at runtime.`, fix: rel ? ['Check the import path and its letter case (macOS/Windows ignore case, Linux does not).', 'If it points at build output, run the build step before this one.'] : [`Add it: \`npm install ${isNpmName(mod) ? mod : '<package>'}\` (or --save-dev if only used for build/test).`, 'Make sure the install step ran before this step and that node_modules is not restored from a stale cache.'], commands: rel || !isNpmName(mod) ? undefined : [sh`npm install ${mod}`] }));
       continue;
     }
     if ((m = /FATAL ERROR: .*(?:heap out of memory|Reached heap limit)/.exec(t))) {

@@ -124,7 +124,7 @@ const generic: Parser = (ctx) => {
    Only used for tools no parser knows. It is a lead (tier 1), labelled as such, and it ranks above the bare
    "exit code N" wrapper because it sits above it. Skipped when the step already printed an explicit ##[error]. */
 const LEAD = /\b(?:fatal|error|errors|failed|failure|exception|panic|cannot|could not|unable to|denied|not found|refused|invalid)\b/i;
-const NOT_LEAD = /^(?:npm WARN|warning|WARN|DEBUG|INFO|\s*at )|\b0 (?:errors?|failed|failures)\b|\berrors?: 0\b|--?(?:fail|error)\S*|continue-on-error|ignore[_-]?errors?|if: failure\(\)/i;
+const NOT_LEAD = /^(?:npm WARN|warning|WARN|DEBUG|INFO|\s*at )|\.\.\. (?:ok|ignored)\s*$|should panic|\b0 (?:errors?|failed|failures)\b|\berrors?: 0\b|--?(?:fail|error)\S*|continue-on-error|ignore[_-]?errors?|if: failure\(\)/i;
 const lead: Parser = (ctx) => {
   const { lines, regions } = ctx;
   let exitIdx = -1;

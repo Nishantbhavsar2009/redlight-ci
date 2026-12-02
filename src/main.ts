@@ -20,6 +20,8 @@ const MAX_BYTES = 40 * 1024 * 1024;
 const inState = createInputState();
 const setInput = (t: string) => { input.value = inState.set(t); };
 let gen = 0; // request generation: newer input / Clear invalidates older async work
+/** Start a new operation: invalidates pending async work and always re-enables the button (only a URL request disables it, after bumping). */
+const bump = (): number => { analyzeBtn.disabled = false; return ++gen; };
 let view: LogView | undefined;
 let current: Analysis | undefined;
 let currentSource: string | undefined;
@@ -39,6 +41,7 @@ function resetOutput() {
 
 function show(a: Analysis, source?: string, note?: Node, pick?: Finding) {
   current = a; currentSource = source; currentNote = note;
+  resultEl.classList.remove('stale'); delete resultEl.dataset.stale;
   const f = pick ?? a.primary;
   const hooks = { jump: (i: number) => view?.jumpTo(i), select: (x: Finding) => { show(a, source, note, x); resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
   renderResult(resultEl, a, f, hooks, source, note);
@@ -48,9 +51,9 @@ function show(a: Analysis, source?: string, note?: Node, pick?: Finding) {
 }
 
 function analyzeText(text: string, source?: string, note?: Node) {
-  if (!text.trim()) { setStatus('err', 'Paste a log or a GitHub Actions URL first.'); return; }
+  if (!text.trim()) { bump(); resetOutput(); setStatus('err', 'Paste a log or a GitHub Actions URL first.'); return; }
   setStatus('busy', 'Analyzing…');
-  const my = ++gen;
+  const my = bump();
   // yield once so the spinner paints
   setTimeout(() => {
     if (my !== gen) return;
@@ -60,7 +63,7 @@ function analyzeText(text: string, source?: string, note?: Node) {
 }
 
 async function loadSeed(s: Seed) {
-  const my = ++gen;
+  const my = bump();
   resetOutput();
   history.replaceState(null, '', '#sample=' + s.id);
   setStatus('busy', `Loading saved log from ${s.repo}…`);
@@ -86,12 +89,12 @@ function ghErrorMsg(e: unknown): string { return e instanceof GhError ? e.messag
 async function analyzeUrl(raw: string) {
   const ref = parseGithubUrl(raw)!;
   const token = tokenEl.value.trim() || undefined;
-  const my = ++gen;
+  const my = bump();
   resetOutput();
   setStatus('busy', `Asking api.github.com about ${ref.owner}/${ref.repo}${ref.runId ? ' run ' + ref.runId : ' job ' + ref.jobId}…`);
   analyzeBtn.disabled = true;
   try {
-    const { run, jobs } = await fetchRun(ref, token);
+    const { run, jobs, truncated } = await fetchRun(ref, token);
     if (my !== gen) return;
     const failed = jobs.filter((j) => j.conclusion === 'failure' || j.conclusion === 'timed_out');
     let target: Job | undefined = ref.jobId ? jobs.find((j) => j.id === ref.jobId) : undefined;
@@ -100,7 +103,7 @@ async function analyzeUrl(raw: string) {
     if (my !== gen) return;
     if (!target) { setStatus('info', run ? `Run "${run.display_title}" has no failed job (conclusion: ${run.conclusion ?? 'unknown'}).` : 'No failed job found.'); return; }
     const step = target.steps?.find((s) => s.conclusion === 'failure');
-    const ctxNote = h('div', { class: 'note' }, h('b', {}, 'GitHub says: '), `job "${target.name}" ${target.conclusion}${step ? `, failed at step ${step.number}: "${step.name}"` : ''}`, run ? ` (${run.name}, branch ${run.head_branch})` : '', '. ', h('a', { href: safeUrl(target.html_url), target: '_blank', rel: 'noopener noreferrer' }, 'Open on GitHub ↗'));
+    const ctxNote = h('div', { class: 'note' }, truncated ? h('p', {}, h('b', {}, 'Job list may be incomplete: '), 'this run has more than 500 jobs and RedLight read only the first 500.') : null, h('b', {}, 'GitHub says: '), `job "${target.name}" ${target.conclusion}${step ? `, failed at step ${step.number}: "${step.name}"` : ''}`, run ? ` (${run.name}, branch ${run.head_branch})` : '', '. ', h('a', { href: safeUrl(target.html_url), target: '_blank', rel: 'noopener noreferrer' }, 'Open on GitHub ↗'));
     if (token) {
       setStatus('busy', `Downloading the log for job "${target.name}" with your token…`);
       const text = await fetchJobLog(ref, target.id, token);
@@ -115,7 +118,7 @@ async function analyzeUrl(raw: string) {
     if (my !== gen) return;
     const ann = annRes.items.filter((a) => a.annotation_level === 'failure');
     const pseudo = ann.map((a) => `##[error]${a.message}${a.path && a.path !== '.github' ? `  (${a.path}:${a.start_line})` : ''}`).join('\n');
-    const note = h('div', { class: 'note' }, ctxNote, annRes.error ? h('p', {}, h('b', {}, 'Could not read annotations: '), annRes.error) : null, h('p', {}, h('b', {}, 'GitHub does not serve job logs to anonymous callers, even for public repos. '), 'What you see is built from public metadata only. To get the full analysis: open the job on GitHub, ⚙ menu → ', h('i', {}, 'View raw logs'), ', copy, and paste here, or run ', h('code', {}, `gh run view ${ref.runId ?? ''} --log-failed`), ' and paste that. Or paste a read-only token under "How it works".'));
+    const note = h('div', { class: 'note' }, ctxNote, annRes.truncated ? h('p', {}, h('b', {}, 'Annotations may be incomplete: '), 'only the first 500 were read.') : null, annRes.error ? h('p', {}, h('b', {}, 'Could not read annotations: '), annRes.error) : null, h('p', {}, h('b', {}, 'GitHub does not serve job logs to anonymous callers, even for public repos. '), 'What you see is built from public metadata only. To get the full analysis: open the job on GitHub, ⚙ menu → ', h('i', {}, 'View raw logs'), ', copy, and paste here, or run ', h('code', {}, `gh run view ${ref.runId ?? ''} --log-failed`), ' and paste that. Or paste a read-only token under "How it works".'));
     const a = analyzeLines(pseudo || (step ? `##[error]Step failed: ${step.name}` : ''));
     show(a, target.html_url, note);
   } catch (e) {
@@ -128,7 +131,7 @@ function go() {
   const trimmed = v.trim();
   if (trimmed && !trimmed.includes('\n') && parseGithubUrl(trimmed)) { void analyzeUrl(trimmed); return; }
   if (/^(?:https?:\/\/)?(?:www\.)?github\.com\/\S*$/i.test(trimmed)) {
-    gen++; resetOutput();
+    bump(); resetOutput();
     setStatus('info', 'That is a GitHub link, but not a GitHub Actions run or job. Open the failing check (on a pull request: the Checks tab, then the red job) and paste that URL; it looks like ', h('code', {}, 'github.com/owner/repo/actions/runs/123/job/456'), '. Or paste the log text itself.');
     return;
   }
@@ -138,7 +141,7 @@ function go() {
 
 async function readFile(file: File) {
   if (file.size > MAX_BYTES) { setStatus('err', 'That file is larger than 40 MB.'); return; }
-  const my = ++gen;
+  const my = bump();
   resetOutput();
   const text = await file.text();
   if (my !== gen) return;
@@ -148,6 +151,12 @@ async function readFile(file: File) {
 
 // ---- wiring
 analyzeBtn.addEventListener('click', go);
+input.addEventListener('input', () => {
+  // a real user edit: pending sample/URL/file work must not overwrite it, and the visible result no longer matches the box
+  bump();
+  if (!resultEl.hidden) { resultEl.classList.add('stale'); resultEl.dataset.stale = 'true'; }
+  if (statusEl.querySelector('.spin')) setStatus('off');
+});
 input.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') go(); });
 input.addEventListener('paste', (e) => {
   const t = e.clipboardData?.getData('text') ?? '';
@@ -158,7 +167,7 @@ input.addEventListener('paste', (e) => {
     analyzeText(t);
   } else if (parseGithubUrl(t)) setTimeout(go, 0);
 });
-$('clear').addEventListener('click', () => { gen++; inState.reset(); analyzeBtn.disabled = false; input.value = ''; resultEl.hidden = true; logEl.hidden = true; setStatus('off'); history.replaceState(null, '', location.pathname); });
+$('clear').addEventListener('click', () => { bump(); inState.reset(); input.value = ''; resultEl.hidden = true; logEl.hidden = true; setStatus('off'); history.replaceState(null, '', location.pathname); });
 $<HTMLInputElement>('file').addEventListener('change', (e) => { const f = (e.target as HTMLInputElement).files?.[0]; if (f) void readFile(f); });
 const card = document.querySelector('.input-card') as HTMLElement;
 ['dragenter', 'dragover'].forEach((ev) => card.addEventListener(ev, (e) => { e.preventDefault(); card.classList.add('drag'); }));

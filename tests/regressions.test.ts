@@ -30,7 +30,7 @@ describe('MUST FIX 1: untrusted log text never becomes shell syntax', () => {
     const log = wrap('ERROR: Could not find a version that satisfies the requirement foo;printf${IFS}REDLIGHT_PROBE (from versions: none)', 'pip install -r r.txt');
     expect(allCommands(log).join('\n')).not.toMatch(/REDLIGHT_PROBE|printf/);
     const ok = analyzeLines(wrap('ERROR: Could not find a version that satisfies the requirement requests==9.9 (from versions: none)', 'pip install'));
-    expect(ok.primary?.commands).toContain('pip index versions requests==9.9');
+    expect(ok.primary?.commands).toContain('pip index versions requests');
   });
   it('pre-commit hook id, go test name, bazel target, pytest names, newline injection', () => {
     expect(allCommands(wrap('bad;hook.....................................................................Failed\n- hook id: bad;rm -rf ~\n- exit code: 1\nboom'))).toEqual([]);
@@ -160,6 +160,7 @@ describe('GitHub client: attempts, pagination, annotation errors', () => {
     vi.stubGlobal('fetch', (u: string) => { urls.push(u); if (/runs\/5\/attempts\/2$/.test(u)) return json({ name: 'ci' }); if (/&page=1$/.test(u)) return json({ jobs: page(100) }); return json({ jobs: page(3) }); });
     const r = await fetchRun({ owner: 'a', repo: 'b', runId: 5, attempt: 2 });
     expect(r.jobs).toHaveLength(103);
+    expect(r.truncated).toBe(false);
     expect(urls.some((u) => u.includes('/runs/5/attempts/2/jobs'))).toBe(true);
     expect(urls.some((u) => u.includes('filter=latest'))).toBe(false);
   });
@@ -209,5 +210,124 @@ describe('cloud auth', () => {
   it('AWS credentials missing is a config root cause', () => {
     const a = analyzeLines('##[group]Run aws-actions/configure-aws-credentials@v4\nwith:\n  aws-region: us-east-1\n##[endgroup]\n##[error]Credentials could not be loaded, please check your action inputs: Could not load credentials from any providers');
     expect(a.primary).toMatchObject({ parser: 'actions', code: 'CLOUD_AUTH', tier: 3 });
+  });
+});
+
+describe('ROUND 2 MUST FIX 2: no parser erases a real diagnostic (review examples)', () => {
+  it('Jest: same heading in a passing step does not suppress the failing step', () => {
+    const a = analyzeLines(`##[group]Run ./parser-fixtures.sh
+./parser-fixtures.sh
+##[endgroup]
+FAIL fixtures/example.test.js
+  ● Test suite failed to run
+
+    SyntaxError: simulated fixture
+
+##[group]Run npm test
+npm test
+##[endgroup]
+FAIL src/actual.test.js
+  ● Test suite failed to run
+
+    Cannot find module 'real-missing-package' from 'src/actual.test.js'
+
+##[error]Process completed with exit code 1.`);
+    expect(a.primary?.parser).toBe('jest');
+    expect(a.primary?.message).toContain("Cannot find module 'real-missing-package'");
+    expect(a.primary?.file).toBe('src/actual.test.js');
+    const r = a.regions[0];
+    expect(a.primary!.root).toBeGreaterThanOrEqual(r.start);
+    expect(a.primary!.root).toBeLessThanOrEqual(r.end);
+  });
+  it('Vitest: repeated FAIL headings across steps', () => {
+    const blk = (file: string) => ` FAIL  ${file} > x\nAssertionError: expected 1 to be 2\n ❯ ${file}:3:9\n`;
+    const a = analyzeLines(`##[group]Run ./fixtures.sh\n./fixtures.sh\n##[endgroup]\n${blk('src/a.test.ts')}\n##[group]Run npx vitest run\nnpx vitest run\n##[endgroup]\n${blk('src/a.test.ts').replace('expected 1 to be 2', 'expected 3 to be 4')}\n##[error]Process completed with exit code 1.`);
+    expect(a.primary?.parser).toBe('vitest');
+    expect(a.primary?.message).toContain('expected 3 to be 4');
+  });
+  it('two different Jest suites with the same heading are both kept', () => {
+    const a = analyzeLines(`FAIL src/one.test.js
+  ● Test suite failed to run
+
+    Cannot find module 'a' from 'src/one.test.js'
+
+FAIL src/two.test.js
+  ● Test suite failed to run
+
+    Cannot find module 'b' from 'src/two.test.js'
+`);
+    const jest = a.findings.filter((x) => x.parser === 'jest');
+    expect(jest.map((x) => x.file).sort()).toEqual(['src/one.test.js', 'src/two.test.js']);
+    expect(a.ranked.filter((x) => x.parser === 'jest')).toHaveLength(2);
+  });
+  it('pip: generic subprocess wrapper never hides the concrete exception', () => {
+    const a = analyzeLines(`error: subprocess-exited-with-error
+Traceback (most recent call last):
+  File "/work/setup.py", line 1, in <module>
+    import build_dep
+ModuleNotFoundError: No module named 'build_dep'
+##[error]Process completed with exit code 1.`);
+    expect(a.primary).toMatchObject({ parser: 'python', code: 'ModuleNotFoundError', file: '/work/setup.py', line: 1 });
+    expect(a.primary?.explain).not.toMatch(/wheel|compil/i);
+    const only = analyzeLines('error: subprocess-exited-with-error\n× Getting requirements to build wheel did not run successfully.');
+    expect(only.primary?.tier).toBe(1);
+    expect(only.primary?.explain).not.toMatch(/no pre-built wheel/i);
+  });
+  it('parser-independent: a duplicate heading in an earlier PASSING step loses for every family', () => {
+    const cases: [string, string, string][] = [
+      ['pnpm', 'ERR_PNPM_NO_LOCKFILE old fixture', 'ERR_PNPM_NO_LOCKFILE real failure'],
+      ['tsc', "a.ts(1,1): error TS2322: fixture", "b.ts(2,2): error TS2322: real"],
+      ['eslint', 'x.js\n  1:1  error  fixture  no-undef', 'y.js\n  2:2  error  real  no-undef'],
+      ['mypy', 'a.py:1: error: fixture  [assignment]', 'b.py:2: error: real  [assignment]'],
+      ['go-build', 'a.go:1:2: undefined: Fixture', 'b.go:3:4: undefined: Real'],
+    ];
+    for (const [parser, early, late] of cases) {
+      const a = analyzeLines(`##[group]Run ./fixtures.sh\n./fixtures.sh\n##[endgroup]\n${early}\n##[group]Run build\nbuild\n##[endgroup]\n${late}\n##[error]Process completed with exit code 1.`);
+      expect(a.primary?.parser, parser).toBe(parser);
+      expect(a.primary?.message, parser).toMatch(/real|Real/);
+    }
+  });
+  it('npm install suggestions require a registry package name', () => {
+    expect(analyzeLines("Error: Cannot find module 'https://evil.example/x.tgz'").primary?.commands).toBeUndefined();
+    expect(analyzeLines("Error: Cannot find module 'github:evil/pkg'").primary?.commands).toBeUndefined();
+    expect(analyzeLines("Error: Cannot find module 'left-pad'").primary?.commands).toContain('npm install left-pad');
+  });
+});
+
+describe('GitHub pagination truncation is reported', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  it('flags truncation after the page budget', async () => {
+    const mk = (n: number) => Array.from({ length: n }, (_, i) => ({ id: i, name: 'j', conclusion: 'success', html_url: 'https://github.com/x', steps: [] }));
+    vi.stubGlobal('fetch', (u: string) => Promise.resolve(new Response(JSON.stringify(/runs\/5$/.test(u) ? { name: 'ci' } : { jobs: mk(100) }), { status: 200 })));
+    const r = await fetchRun({ owner: 'a', repo: 'b', runId: 5 });
+    expect(r.jobs.length).toBe(500);
+    expect(r.truncated).toBe(true);
+  });
+});
+
+describe('held-out findings (real logs from repos not used while developing)', () => {
+  it('Rust: newer rustc prints a thread id in the panic line; passing "should panic ... ok" is not a lead', () => {
+    const a = analyzeLines(`##[group]Run cargo test
+cargo test
+##[endgroup]
+test lines::tests::line_step_advance_to_past_end - should panic ... ok
+test regression::r2095 ... FAILED
+
+failures:
+
+---- regression::r2095 stdout ----
+thread 'regression::r2095' (8152) panicked at tests/regression.rs:1398:5:
+assertion \`left == right\` failed
+  left: 1
+ right: 2
+
+failures:
+    regression::r2095
+
+test result: FAILED. 385 passed; 1 failed; 0 ignored
+##[error]Process completed with exit code 101.`);
+    expect(a.primary).toMatchObject({ parser: 'cargo-test', file: 'tests/regression.rs', line: 1398 });
+    const lead = analyzeLines(wrap('test a::b - should panic ... ok\nsomething happened', './x.sh'));
+    expect(lead.primary?.message ?? '').not.toContain('should panic');
   });
 });

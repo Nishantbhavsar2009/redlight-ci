@@ -27,7 +27,7 @@ A static TypeScript app (Vite) with no backend and no AI API. A normaliser strip
 GitHub does not serve job logs to anonymous callers even for public repos, so a "paste a URL, get the cause" flow cannot be fully keyless. We built the honest version: metadata and annotations without a token, full logs by paste or optional in-memory token. Ranking was also hard: real logs contain many error-looking lines, so we scope to the failing step and rank by specificity.
 
 ## Accomplishments that we're proud of
-14 saved real logs (vuejs/core, Next.js, pytest, Vite, Terraform, rust-analyzer and more) each resolve to the expected diagnostic in our tests, in roughly 10 ms of parser time on the author's laptop. No keys or sign-up; logs never leave the browser. This is fixture success, not a measured accuracy rate on arbitrary logs; no user study was run.
+14 saved real logs (vuejs/core, Next.js, pytest, Vite, Terraform, rust-analyzer and more) each resolve to the expected diagnostic in our tests, in roughly 10 ms of parser time on the author's laptop. No keys or sign-up; logs never leave the browser. This is fixture success, not a measured accuracy rate on arbitrary logs; no user study was run. A small self-graded held-out check on 19 failures from repos we never developed against (docs/HELDOUT.md) found 8 correct findings, 6 honest leads, 4 abstentions, 1 partial, and one bug we fixed.
 
 ## What we learned
 Most CI triage is pattern recognition that does not need an LLM; deterministic parsers are faster, free, private and testable. Being explicit about limits builds more trust than a flashy demo.

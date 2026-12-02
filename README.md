@@ -15,6 +15,7 @@ npm, pnpm, Yarn, pip/uv/Poetry, Python tracebacks, pytest, Jest, Vitest, Playwri
 ## Honest limits
 - **GitHub job logs need authentication, even for public repos.** Without a token, a pasted run/job URL gives you the failed job, failed step and check-run annotations (public API, 60 requests/hour). For the full analysis paste the log text, or paste your own fine-grained read-only token (kept in tab memory, sent only to api.github.com; reload forgets it). The token path was verified at HTTP/CORS level with curl but not end-to-end in a browser with a real token during the build.
 - RedLight finds *matching diagnostics*, not proven causes: supported rules are matched by pattern, unfamiliar formats may produce only a lead (labelled "Best lead") or no match. 14 passing real-log fixtures are not a measured accuracy rate on arbitrary CI logs, and no user study has been run.
+- Held-out check on 19 distinct failures from repos not used in development: see `docs/HELDOUT.md` (8 correct, 6 honest leads, 4 abstentions, 1 partial; it also exposed one bug, now fixed). Self-graded, small sample.
 - Suggested commands only interpolate plain-word values from the log (package names, file paths); anything with shell syntax is replaced by a placeholder or omitted.
 - Unknown tools fall back to the `##[error]` annotation or the exit code, and the UI says it is only a wrapper.
 - Explanations are hand-written per rule, not generated. They can be wrong for unusual setups; verify before merging.
@@ -25,7 +26,7 @@ npm, pnpm, Yarn, pip/uv/Poetry, Python tracebacks, pytest, Jest, Vitest, Playwri
 ```sh
 npm install
 npm test        # 94 unit/regression tests (parsers, 14 real logs, security, state)
-npm run e2e     # headless browser suite; BASE_URL=<url> to target a deployment (needs `npx playwright install chromium`)
+npm run build && npm run e2e   # headless browser suite on a local preview (port 4179); BASE_URL=<url> targets a deployment instead. Needs `npx playwright install chromium`
 npm run dev     # http://localhost:5173
 npm run build   # static output in dist/
 ```

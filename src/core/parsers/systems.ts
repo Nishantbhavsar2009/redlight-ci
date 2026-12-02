@@ -116,7 +116,7 @@ const rust: Parser = (ctx) => {
       out.push(f({ parser: 'cargo', tier: 3, category: 'dependency', title: kb.t, code: 'CARGO', root: i, start: i, end: e, message: clip(textOf(lines, i, e, 3), 300), explain: kb.x, fix: kb.fx, commands: ['cargo update'] }));
     }
   }
-  for (const [i, m] of scan(ctx, /^thread '(.+?)' panicked at (\S+?):(\d+):(\d+):?$/)) {
+  for (const [i, m] of scan(ctx, /^thread '(.+?)'(?: \(\d+\))? panicked at (\S+?):(\d+):(\d+):?$/)) {
     const end = extend(lines, i, 6, (x) => !/^note: run with/.test(x.text) && !blank(x));
     out.push(f({ parser: 'cargo-test', tier: 3, category: 'test', title: `Rust test panicked: ${clip(m[1], 90)}`, code: 'PANIC', file: shortPath(m[2]), line: Number(m[3]), col: Number(m[4]), root: i, start: i, end, message: clip(textOf(lines, i + 1, end, 3) || lines[i].text, 300), explain: 'A Rust test (or assertion) panicked. The panic message and the file:line show which assertion failed; assert_eq! prints `left` and `right`.', fix: ['Compare `left` and `right` in the message.', `Run only this test: \`cargo test ${ph(m[1].split('::').pop(), 'test_name')} -- --nocapture\`.`], commands: [sh`cargo test ${m[1].split('::').pop()} -- --nocapture`] }));
   }

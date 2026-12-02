@@ -25,19 +25,17 @@ function explainTest(msg: string): { explain: string; fix: string[] } {
 const jest: Parser = (ctx) => {
   const out: Finding[] = [];
   const { lines } = ctx;
-  const seen = new Set<string>();
+  // no parser-local suppression: duplicates are grouped centrally AFTER failing-step scoping
   for (let i = 0; i < lines.length; i++) {
     const l = lines[i];
     if (l.echo) continue;
     const m = /^\s{0,4}● (.+)$/.exec(l.text);
     if (!m || /^Console\b/.test(m[1])) continue;
     const name = m[1].trim();
-    if (seen.has(name)) continue;
     const end = extend(lines, i, 40, (x) => !/^\s{0,4}● /.test(x.text) && !/^(Test Suites:|Tests:|Snapshots:|FAIL |PASS )/.test(x.text));
     // trim trailing blanks
     let e = end;
     while (e > i && blank(lines[e])) e--;
-    seen.add(name);
     const body = lines.slice(i + 1, e + 1);
     const firstMsg = body.find((x) => !blank(x))?.text.trim() ?? '';
     const loc = body.map((x) => FRAME.exec(x.text)).find((x) => x && !/node_modules/.test(x[1]));
@@ -65,7 +63,6 @@ const jest: Parser = (ctx) => {
 const vitest: Parser = (ctx) => {
   const out: Finding[] = [];
   const { lines } = ctx;
-  const seen = new Set<string>();
   for (let i = 0; i < lines.length; i++) {
     const l = lines[i];
     if (l.echo) continue;
@@ -78,9 +75,6 @@ const vitest: Parser = (ctx) => {
     while (nx < lines.length && blank(lines[nx])) nx++;
     const msgLine = lines[nx]?.text.trim() ?? '';
     if (!/^(?:[A-Z]\w*)?(?:Error|Exception)\b|^AssertionError|^expected |^Snapshot|^Test timed out|^Timeout/.test(msgLine)) continue;
-    const key = head;
-    if (seen.has(key)) continue;
-    seen.add(key);
     let e = extend(lines, nx, 40, (x) => !/^\s*FAIL\s/.test(x.text) && !/^\s*⎯{5,}/.test(x.text) && !/^\s*Test Files\s/.test(x.text));
     while (e > i && blank(lines[e])) e--;
     const body = lines.slice(nx, e + 1);
