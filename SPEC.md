@@ -4,14 +4,14 @@
 
 **Target user.** Students and junior developers, and anyone triaging a red build on someone else's repo.
 
-**Wow moment (<30 s).** Click a sample chip (a real failed run from hashicorp/terraform): "1,913 lines scanned, 1 root cause, ~10 ms". The log map shows a red tick where the cause sits; the card shows file:line, plain-English reason, fix steps and copyable commands; one click jumps to the exact line in the full log.
+**Wow moment (<30 s).** Click a sample chip (a real failed run from hashicorp/terraform): "1,913 lines scanned, 1 specific diagnostic, reported parser timing". The log map shows a red tick where the cause sits; the card shows file:line, plain-English reason, fix steps and copyable commands; one click jumps to the exact line in the full log.
 
 ## Features mapped to judging criteria
 | Criterion | Features |
 |---|---|
 | Impact | Intended to reduce triage time (not measured in a user study); zero setup, no keys, no sign-up; explains in plain English for beginners; works on logs pasted from any CI or a terminal |
-| Technical execution | Log normaliser (BOM, ANSI incl. caret form, timestamps, `gh` prefix, BuildKit prefix, echoed command blocks); failing-step detection; ~30 deterministic parsers across npm/pnpm/yarn, pip/uv/poetry, Python tracebacks, pytest, Jest/Vitest/Playwright, tsc, ESLint, Prettier, ruff/flake8/isort/black/pre-commit, mypy/pyright, Docker/BuildKit, Go, Rust, Maven/Gradle/Kotlin, GitHub Actions/runner/infra, shell, Bazel, Terraform; tier ranking (specific error beats wrapper); 118 unit, regression, handler-state and golden tests incl. 14 real logs, plus a headless browser suite; virtualised log viewer (large logs); strict CSP |
-| Creativity | "Log map" with finding ticks; wrapper-vs-root ranking; honest handling of GitHub's logs-need-auth limit; Markdown export for PR comments |
+| Technical execution | Log normaliser (BOM, ANSI incl. caret form, timestamps, `gh` prefix, BuildKit prefix, echoed command blocks); failing-step detection; ~30 deterministic parsers across npm/pnpm/yarn, pip/uv/poetry, Python tracebacks, pytest, Jest/Vitest/Playwright, tsc, ESLint, Prettier, ruff/flake8/isort/black/pre-commit, mypy/pyright, Docker/BuildKit, Go, Rust, Maven/Gradle/Kotlin, GitHub Actions/runner/infra, shell, Bazel, Terraform; tier ranking (specific error beats wrapper); Unit, regression, handler-state, renderer and export tests incl. 14 real logs, plus a headless browser suite; virtualised log viewer (large logs); strict CSP |
+| Creativity | "Log map" with finding ticks; wrapper-vs-root ranking; honest handling of GitHub's logs-need-auth limit; Shared cited evidence and pattern-masked Markdown/assistant exports, with a labelled synthetic sharing example |
 | Presentation | One-click real samples; polished dark UI; demo script; README with screenshots |
 
 ## Design decisions

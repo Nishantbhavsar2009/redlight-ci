@@ -22,7 +22,7 @@
   <main>
     <section class="hero">
       <h1>Why did my CI fail?</h1>
-      <p class="sub">Paste a failing log. RedLight skips the noise and finds the <em>first actionable error</em>, with its location, a plain-English explanation and suggested next steps. Then hand your AI assistant a short, secret-masked brief instead of the whole log.</p>
+      <p class="sub">Paste a failing log. RedLight skips the noise and finds the <em>first actionable error</em>, with its location, a plain-English explanation and suggested next steps. Then preview a short brief with cited evidence and pattern masking for your own AI assistant.</p>
     </section>
 
     <section class="card input-card" aria-label="Input">
@@ -39,6 +39,7 @@
         <div class="samples-title">One click: real failed runs from public repos <span class="muted">(saved logs, attribution in the footer)</span></div>
         <div id="chips" class="chips"></div>
       </div>
+      <p class="small"><button id="try-masking" class="btn ghost" type="button">Try a synthetic sharing example</button> Fictional password → inspect the masked export. No real credentials.</p>
     </section>
 
     <section id="status" class="status" aria-live="polite" hidden></section>
@@ -49,8 +50,8 @@
       <h2>How it works (and what it does not do)</h2>
       <ul>
         <li><strong>Everything runs in your browser.</strong> Pasted logs are never uploaded. There is no backend and no AI API: the analysis is plain, tested parsers.</li>
-        <li><strong>Built to work with AI, not replace it.</strong> Language models are good at proposing a fix but expensive and unreliable at finding one line in thousands, and pasting a raw CI log into a chatbot can leak credentials. RedLight does the finding deterministically, then &ldquo;Copy AI-ready brief&rdquo; gives your assistant or coding agent only the evidence lines (with real line numbers), the finding and a prompt that tells it not to invent locations, with credential-looking values masked. On our 14 saved logs the brief is 97% smaller than the full log.</li>
-        <li><strong>Rules, not guesses.</strong> RedLight understands npm, pnpm, Yarn, pip/uv/Poetry, pytest, Jest, Vitest, Playwright, TypeScript, ESLint, Prettier, ruff/flake8/mypy, Docker/BuildKit, Go, Rust/Cargo, Maven/Gradle and GitHub Actions itself. It finds the failing step first, then the first actionable error inside it. Matches are labelled Root cause, Likely cause or Best lead by how specific the rule is.</li>
+        <li><strong>Optional assistant handoff.</strong> &ldquo;Copy AI-ready brief&rdquo; prepares selected evidence with cited log lines, job/step context and rule-based notes for your own assistant. Both exports mask supported credential patterns before clipping and mark transformations; review before sharing. No model runs here. Size reduction is measured on 14 development logs; assistant-answer quality and user time savings have not been measured.</li>
+        <li><strong>Rules, not guesses.</strong> RedLight understands npm, pnpm, Yarn, pip/uv/Poetry, pytest, Jest, Vitest, Playwright, TypeScript, ESLint, Prettier, ruff/flake8/mypy, Docker/BuildKit, Go, Rust/Cargo, Maven/Gradle and GitHub Actions itself. It finds the failing step first, then the first actionable error inside it. Matches are labelled Specific diagnostic, Tool-level error or Best lead by how specific the rule is; a match is not proof of causation.</li>
         <li><strong>GitHub URLs:</strong> run and job metadata and annotations come from the public GitHub API without a token. GitHub does <em>not</em> serve job logs to anonymous callers, even for public repos, so to fetch a log from a URL you must paste your own read-only token (kept in memory only), or paste the log text instead.</li>
         <li><strong>Honest limits:</strong> unknown tools fall back to the GitHub error annotation or the exit code, and RedLight says so. Explanations are written per rule, not generated per log.</li>
       </ul>

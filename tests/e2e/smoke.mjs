@@ -6,11 +6,13 @@ import { spawn } from 'node:child_process';
 
 // Without BASE_URL this builds nothing: run `npm run build` first; it then serves dist/ via `vite preview`.
 let server;
+let previewError = '';
 if (!process.env.BASE_URL) {
-  server = spawn('npx', ['vite', 'preview', '--port', '4179', '--strictPort'], { stdio: 'ignore' });
+  server = spawn('npx', ['vite', 'preview', '--port', '4179', '--strictPort'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  server.stderr.on('data', (chunk) => { previewError = (previewError + chunk.toString()).slice(-2000); });
   let up = false;
   for (let i = 0; i < 40 && !up; i++) { try { up = (await fetch('http://localhost:4179/')).ok; } catch { /* not up yet */ } if (!up) await new Promise((r) => setTimeout(r, 250)); }
-  if (!up) { server.kill(); console.error('FAIL preview server on :4179 never became ready (did you run `npm run build`?)'); process.exit(1); }
+  if (!up) { server.kill(); console.error('FAIL preview server on :4179 never became ready (did you run `npm run build`?)', previewError); process.exit(1); }
 }
 const cleanup = () => { try { server?.kill(); } catch { /* ignore */ } };
 process.on('uncaughtException', (e) => { console.error('FAIL', e); cleanup(); process.exit(1); });
@@ -36,6 +38,50 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'narrow
   const brief = await p.textContent('.ai .brief');
   ok(/strPtr is unused/.test(brief) && /Do not invent/.test(brief) && brief.split('\n').length < 80, `${vp.name}: AI-ready brief quotes the evidence and is compact`);
   ok(/1,913 log lines/.test(await p.textContent('#ai-stats')), `${vp.name}: AI brief stats shown`);
+  // ROUND 4: retain the selected deep exception and exact distant user frame.
+  const deep = ['Traceback (most recent call last):', '  File "/w/app.py", line 10, in wrong',
+    '  File "/w/app.py", line 1, in selected',
+    ...Array.from({ length: 40 }, () => '  File "/venv/site-packages/tool.py", line 2, in call'),
+    'ValueError: invalid customer payload'].join('\n');
+  await p.fill('#input', deep); await p.click('#analyze');
+  await p.waitForFunction(() => document.querySelector('.msg')?.textContent.includes('invalid customer payload'));
+  const deepCard = await p.textContent('.snippet'); const deepBrief = await p.textContent('.ai .brief');
+  ok(/ValueError: invalid customer payload/.test(await p.textContent('.snippet .root')) && /44 > ValueError/.test(deepBrief), `${vp.name}: deep traceback retains the selected error and key marker`);
+  ok(deepCard.includes('File "/w/app.py", line 1, in selected') && deepBrief.includes('File "/w/app.py", line 1, in selected'), `${vp.name}: exact distant location evidence survives`);
+
+  const jobs = [
+    'first\tstep\tRun npm run typecheck', 'first\tstep\ta.ts(1,1): error TS2322: first job mismatch', 'first\tstep\t##[error]Process completed with exit code 1.',
+    'second\tstep\tRun pytest', 'second\tstep\tFAILED tests/test_pay.py::test_pay - AssertionError: expected 42', 'second\tstep\t##[error]Process completed with exit code 2.',
+  ].join('\n');
+  await p.fill('#input', jobs); await p.click('#analyze');
+  await p.waitForFunction(() => document.querySelector('.msg')?.textContent.includes('first job mismatch'));
+  await p.locator('.more-item').filter({ hasText: /test_pay/ }).click();
+  await p.waitForFunction(() => document.querySelector('.ai .brief')?.textContent.includes('Failing step: pytest'));
+  const selected = await p.textContent('.ai .brief');
+  const selectedEvidence = selected.split('```text')[1].split('```')[0];
+  ok(/Job: second/.test(selected) && /Exit code: 2/.test(selected) && /second.*pytest/.test(await p.textContent('.map-legend')), `${vp.name}: alternate finding carries its own job, step and exit`);
+  ok(/expected 42/.test(selectedEvidence) && !/typecheck|first job/.test(selectedEvidence), `${vp.name}: alternate evidence stays inside its job`);
+
+  await p.click('#try-masking');
+  await p.waitForFunction(() => document.querySelector('#result')?.textContent.includes('Synthetic example'));
+  const masked = await p.textContent('.ai .brief');
+  ok((await p.inputValue('#input')).includes('SYNTHETIC') && /fictional demo password with spaces/.test(await p.textContent('.snippet')), `${vp.name}: labelled synthetic original remains local and visible`);
+  ok(!masked.includes('fictional demo password with spaces') && /PASSWORD=\[REDACTED\]/.test(masked) && /4 > src\/demo.ts/.test(masked), `${vp.name}: export masks the fictional password and retains diagnostic`);
+  // Inspect browser copy-handler payloads deterministically; this is not a native-device clipboard test.
+  await p.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (text) => { window.__copied = text; } } }));
+  await p.getByRole('button', { name: 'Copy AI-ready brief', exact: true }).click();
+  ok((await p.evaluate(() => window.__copied)) === masked, `${vp.name}: copy handler receives exactly the masked preview`);
+  await p.getByRole('button', { name: 'Copy as Markdown', exact: true }).click();
+  const markdown = await p.evaluate(() => window.__copied);
+  ok(!markdown.includes('fictional demo password with spaces') && /PASSWORD=\[REDACTED\]/.test(markdown), `${vp.name}: Markdown copy also masks supported patterns`);
+
+  const fakeToken = 'ghp_' + 'A'.repeat(36);
+  await p.fill('#input', 'x'.repeat(280) + ' ' + fakeToken + '\na.ts(1,1): error TS2322: clipping probe');
+  await p.click('#analyze');
+  await p.waitForFunction(() => document.querySelector('.msg')?.textContent.includes('clipping probe'));
+  const clipped = await p.textContent('.ai .brief');
+  ok(!clipped.includes('ghp_') && /REDACTED/.test(clipped) && /clipping probe/.test(clipped), `${vp.name}: clipping cannot create a token fragment in the export`);
+
   // a GitHub link that is not a run/job explains what to paste
   await p.click('#clear');
   await p.fill('#input', 'https://github.com/o/r/pull/12');

@@ -1,6 +1,15 @@
 # NOTES (RedLight, genhacks-open)
 
-## Latest (2 Dec 2026, win-focused pass)
+## Checkpoint — REVIEW4 local repairs (2 Dec 2026)
+
+- **Context:** Owner preapproved local fixes and win-focused docs/code work; no deployment or external submission.
+- **Decisions:** Shared root-anchored evidence selection; exact location and engine citations; selected-job metadata; full-source masking and masked-source export derivation; equivalent Markdown handling; synthetic sharing example. Manual assistant handoff, no runtime AI or measured answer-quality claim.
+- **Current state:** See CODEX_CHANGES.md for final tests/build and docs/AI_BRIEF.md for current size measurements (97.0% fewer characters, not tokens or benefit). Whole-log Docker scan is 35 supported-pattern matches in public test values; all 14 briefs have zero selected-evidence matches. Earlier 17 was also a separate whole-log scan.
+- **Open threads:** Browser suite cannot start local preview (`listen EPERM` on 127.0.0.1:4179). Current screenshots, live parity, real public GitHub behavior and owner-token integration remain unverified. Video, real-device clipboard and user study need humans.
+- **Next actions:** Owner-approved release and docs/RELEASE_CHECKLIST.md, then record/upload final video and complete owner submission steps.
+- **Watchouts:** Pattern masking can miss secrets; source match counts are not distinct/valid credentials. No frozen benchmarks or sample logs changed. No user-benefit or general-accuracy result claimed.
+
+## Historical (2 Dec 2026, earlier win-focused pass)
 Added AI-ready brief (src/core/aibrief.ts) + secret masking; 141 tests, 50/50 e2e local and live; deployed via `vercel --prod --yes`. See IMPROVEMENTS_2DEC.md and docs/AI_BRIEF.md.
 
 ## Earlier status (2 Dec 2026)

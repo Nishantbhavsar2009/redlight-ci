@@ -1,5 +1,5 @@
 import { normalize, findRegions } from './normalize';
-import type { Analysis, Ctx, Finding, Parser } from './types';
+import type { Analysis, Ctx, Finding, LogLine, Parser } from './types';
 import { nodeParsers } from './parsers/node';
 import { jsTestParsers } from './parsers/jstest';
 import { pythonParsers } from './parsers/python';
@@ -99,7 +99,7 @@ function crossHints(lines: Analysis['lines'], p: Finding | undefined): Finding |
   for (let k = p.root - 1; k >= 0; k--) if (lines[k].job === job && ENGINE.test(lines[k].text)) { i = k; break; }
   if (i < 0) return p;
   const node = ENGINE.exec(lines[i].text)![1];
-  const near = lines.slice(Math.max(0, i - 5), i + 1);
+  const near = lines.slice(Math.max(0, i - 5), i + 1).filter((l) => l.job === job);
   const pkg = near.map((l) => ENGINE_PKG.exec(l.text)?.[1]).filter(Boolean).pop();
   const req = near.map((l) => ENGINE_REQ.exec(l.text)?.[1]).filter(Boolean).pop();
   if (!req) return p; // without the printed requirement we cannot say anything useful
@@ -107,17 +107,22 @@ function crossHints(lines: Analysis['lines'], p: Finding | undefined): Finding |
   if (verdict === 'ok') return p;
   const who = pkg ?? 'a dependency';
   const at = `(log line ${lines[i].n})`;
+  const evidence = [...(p.evidence ?? []), ...near.map((l) => ({ start: l.n - 1, end: l.n - 1, label: 'engine-warning evidence' }))];
   if (verdict === 'below') {
     const hint = `Earlier in this job npm warned ${at} that ${who} requires Node.js ${req}, but the job runs ${node}. That mismatch may be the cause; check it first.`;
-    return { ...p, explain: p.explain + ' ' + hint, fix: [`Use a Node.js version that satisfies ${req} (${who} requires it; the log shows ${node}) via \`node-version\` in actions/setup-node.`, ...p.fix] };
+    return { ...p, evidence, explain: p.explain + ' ' + hint, fix: [`Use a Node.js version that satisfies ${req} (${who} requires it; the log shows ${node}) via \`node-version\` in actions/setup-node.`, ...p.fix] };
   }
   const hint = `Earlier in this job npm warned ${at} that ${who} declares Node.js ${req}, while the job runs ${node}. This may or may not be related to the error; it is a lead, not a conclusion.`;
-  return { ...p, explain: p.explain + ' ' + hint, fix: [`Check the engine mismatch: ${who} declares ${req} and the job runs ${node}. Do not change versions unless that is the cause.`, ...p.fix] };
+  return { ...p, evidence, explain: p.explain + ' ' + hint, fix: [`Check the engine mismatch: ${who} declares ${req} and the job runs ${node}. Do not change versions unless that is the cause.`, ...p.fix] };
 }
 
 export function analyzeLines(text: string): Analysis {
   const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
-  const lines = normalize(text);
+  return analyzeNormalized(normalize(text), t0);
+}
+
+/** Reuse already normalized lines when deriving export notes from fully masked source. */
+export function analyzeNormalized(lines: LogLine[], t0 = performance.now()): Analysis {
   const { regions, exitCode } = findRegions(lines);
   const ctx: Ctx = { lines, regions };
   let all: Finding[] = [];

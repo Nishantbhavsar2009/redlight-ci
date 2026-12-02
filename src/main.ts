@@ -5,6 +5,7 @@ import { SEEDS, runUrl, type Seed } from './samples';
 import { GhError, fetchAnnotations, fetchJobLog, fetchRun, parseGithubUrl, type Job } from './github';
 import { clear, fmt, h } from './ui/dom';
 import { createInputState } from './inputState';
+import { SHARING_EXAMPLE } from './sharingExample';
 import { renderResult } from './ui/result';
 import { mountLogView, type LogView } from './ui/logview';
 
@@ -182,6 +183,14 @@ card.addEventListener('drop', (e) => { const f = (e as DragEvent).dataTransfer?.
 window.addEventListener('beforeunload', () => { tokenEl.value = ''; });
 
 $('try').addEventListener('click', () => { const s = SEEDS.find((x) => x.id === 'terraform-staticcheck'); if (s) void loadSeed(s); });
+
+$('try-masking').addEventListener('click', () => {
+  resetOutput(); setInput(SHARING_EXAMPLE);
+  history.replaceState(null, '', location.pathname);
+  document.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', 'false'));
+  analyzeText(SHARING_EXAMPLE, 'Synthetic sharing demo (fictional values)',
+    h('div', { class: 'note' }, 'Synthetic example, not a real CI run. The fictional password stays visible in your local log; open the brief preview to inspect pattern masking before copying.'));
+});
 
 const chips = $('chips');
 for (const s of SEEDS) {

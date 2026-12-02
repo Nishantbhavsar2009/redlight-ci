@@ -46,7 +46,7 @@ const upload = (file: { size: number; text(): Promise<string>; name: string }) =
 
 beforeEach(async () => {
   vi.resetModules(); vi.useFakeTimers();
-  elements = Object.fromEntries(['input', 'status', 'result', 'logview', 'analyze', 'token', 'clear', 'file', 'try', 'chips', 'footer', 'card'].map((id) => [id, new Element()]));
+  elements = Object.fromEntries(['input', 'status', 'result', 'logview', 'analyze', 'token', 'clear', 'file', 'try', 'try-masking', 'chips', 'footer', 'card'].map((id) => [id, new Element()]));
   ui.render.mockReset().mockImplementation((host: Element) => { host.hidden = false; });
   ui.mount.mockReset();
   fetchMock = vi.fn();
@@ -60,6 +60,18 @@ beforeEach(async () => {
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 
 describe('current input owns asynchronous work', () => {
+  it('synthetic sharing demo cancels a pending sample and stays reproducible on re-analysis', async () => {
+    const sample = deferred<Response>(); fetchMock.mockReturnValueOnce(sample.promise);
+    elements.try.fire('click'); elements['try-masking'].fire('click'); await settle();
+    expect(elements.input.value).toContain('SYNTHETIC');
+    expect(elements.input.value).toContain('PASSWORD=');
+    expect(ui.render.mock.lastCall?.[1].primary.message).toContain('string');
+    const text = elements.input.value;
+    sample.resolve(new Response(log)); await settle();
+    expect(elements.input.value).toBe(text);
+    analyze(); await settle();
+    expect(ui.render.mock.lastCall?.[1].primary.message).toContain('string');
+  });
   it('an obsolete URL cannot enable Analyze during a newer URL request', async () => {
     const old = deferred<Response>(); const newer = deferred<Response>();
     fetchMock.mockReturnValueOnce(old.promise).mockReturnValueOnce(newer.promise);

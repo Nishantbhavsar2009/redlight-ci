@@ -61,6 +61,8 @@ export interface Finding {
   docs?: string;
   /** how many other findings of the same group were collapsed into this one */
   more?: number;
+  /** Additional log evidence used by cross-step notes, with inclusive source indices. */
+  evidence?: { start: number; end: number; label: string }[];
 }
 
 export interface Region {

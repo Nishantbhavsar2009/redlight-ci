@@ -1,11 +1,11 @@
-// Measures the AI-ready brief on the 14 saved real logs: size vs the full log, and masked values.
+// Measures the AI-ready brief on the 14 saved real logs: size vs the full log, and supported-pattern matches (not credential validity).
 // Run: npx vite-node scripts/brief-eval.ts
 import { readFileSync } from 'node:fs';
 import { analyzeLines } from '../src/core/analyze';
 import { SEEDS } from '../src/samples';
 import { toAgentBrief, redactSecrets } from '../src/core/aibrief';
 let tl = 0, tb = 0;
-console.log('| Seed | Log lines | Log chars | Brief lines | Brief chars | Reduction | Masked in brief | Masked if whole log were pasted |');
+console.log('| Seed | Log lines | Log chars | Brief lines | Brief chars | Reduction | Masked selected-source matches | Whole-log pattern matches (separate scan) |');
 console.log('|---|---:|---:|---:|---:|---:|---:|---:|');
 for (const s of SEEDS) {
   const raw = readFileSync('public/samples/' + s.file, 'utf8');

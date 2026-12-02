@@ -1,6 +1,7 @@
 import type { Analysis, Finding } from '../core/types';
 import { toMarkdown } from '../report';
 import { toAgentBrief } from '../core/aibrief';
+import { clipEvidence, findingContext, isLocationEvidence, selectEvidence } from '../core/evidence';
 import { clear, copy, fmt, h } from './dom';
 
 export interface ResultHooks { jump(lineIdx: number): void; select(f: Finding): void }
@@ -11,20 +12,19 @@ const CAT_LABEL: Record<string, string> = {
 };
 
 function snippet(a: Analysis, f: Finding, hooks: ResultHooks): HTMLElement {
-  const blockLen = f.end - f.start + 1;
-  const from = Math.max(0, Math.min(f.start, f.root) - 3);
-  let to = Math.min(a.lines.length - 1, Math.max(f.end, f.root) + 2);
-  if (to - from > 22) to = from + 22;
-  const box = h('div', { class: 'code', role: 'region', tabindex: '0', 'aria-label': 'Log excerpt around the root cause' });
-  for (let i = from; i <= to; i++) {
-    const l = a.lines[i];
-    const cls = ['ln'];
-    if (i === f.root) cls.push('root'); else if (i >= f.start && i <= f.end) cls.push('blk'); else cls.push('dimmed');
-    const text = l.text.length > 400 ? l.text.slice(0, 400) + ' …' : l.text;
-    box.append(h('div', { class: cls.join(' ') }, h('span', { class: 'no' }, String(l.n)), h('span', { class: 'tx' }, text || ' ')));
+  const sections = selectEvidence(a, f, 23);
+  const box = h('div', { class: 'code', role: 'region', tabindex: '0', 'aria-label': 'Selected normalized log evidence' });
+  for (const section of sections) {
+    if (section !== sections[0]) box.append(h('div', { class: 'dimmed' }, `${section.label} (gap in excerpt)`));
+    for (const i of section.indices) {
+      const l = a.lines[i];
+      const cls = i === f.root ? 'ln root' : i >= f.start && i <= f.end ? 'ln blk' : 'ln dimmed';
+      const text = i === f.root || section !== sections[0] || isLocationEvidence(l.text, f) ? l.text : clipEvidence(l.text, 400);
+      box.append(h('div', { class: cls }, h('span', { class: 'no' }, String(l.n)), h('span', { class: 'tx' }, text || ' ')));
+    }
   }
-  void blockLen;
   const wrap = h('div', { class: 'snippet' }, h('h3', { class: 'sec' }, `The line that matters: log line ${fmt(a.lines[f.root].n)}`), box);
+  wrap.append(h('p', { class: 'fine' }, 'Selected normalized lines; prefixes/ANSI removed. Shortened context is marked [truncated]. Full original text remains in the log viewer.'));
   wrap.append(h('div', { class: 'actions' }, h('button', { class: 'btn', type: 'button', onclick: () => hooks.jump(f.root) }, `Jump to line ${fmt(a.lines[f.root].n)} in the full log ↓`)));
   return wrap;
 }
@@ -32,18 +32,18 @@ function snippet(a: Analysis, f: Finding, hooks: ResultHooks): HTMLElement {
 /** Hand the deterministic finding to the user's own AI assistant: compact, secret-masked, evidence-first. */
 function aiHandoff(a: Analysis, f: Finding, source?: string): HTMLElement {
   const b = toAgentBrief(a, f, source);
-  const pct = b.logChars > 0 ? Math.max(0, Math.round((1 - b.briefChars / b.logChars) * 100)) : 0;
+  const pct = b.logChars > 0 ? Math.round((1 - b.briefChars / b.logChars) * 100) : 0;
   const btn = h('button', { class: 'btn ai-btn', type: 'button', 'aria-describedby': 'ai-stats' }, 'Copy AI-ready brief');
   btn.addEventListener('click', () => copy(b.text, btn));
   const pre = h('pre', { class: 'brief', tabindex: '0', 'aria-label': 'AI-ready brief text' }, b.text);
-  const masked = b.redactions ? `${b.redactions} secret-looking value${b.redactions > 1 ? 's' : ''} masked (${b.redactionKinds.join(', ')})` : 'no secret-looking values found to mask';
+  const masked = b.redactions ? `${b.redactions} supported-pattern match${b.redactions > 1 ? 'es' : ''} masked (${b.redactionKinds.join(', ')})` : 'No supported patterns matched; review before sharing';
   return h('div', { class: 'ai' },
     h('h3', {}, 'Ask your AI assistant, with the evidence'),
-    h('p', { class: 'small' }, 'Pasting a whole CI log into ChatGPT, Claude or a coding agent wastes its context and can leak secrets. This brief gives it only the verified evidence lines, real line numbers and RedLight\'s finding, and tells it not to invent locations.'),
+    h('p', { class: 'small' }, 'Copy selected log evidence, cited line numbers and RedLight\'s rule-based finding into your own assistant. The preview shows what will be copied. Assistant-answer quality has not been measured.'),
     h('div', { class: 'ai-row' }, btn, h('span', { id: 'ai-stats', class: 'small muted' },
-      `${fmt(a.lineCount)} log lines → ${fmt(b.briefLines)}-line brief · ${pct}% fewer characters · ${masked}`)),
+      `${fmt(a.lineCount)} log lines → ${fmt(b.briefLines)}-line brief · ${Math.abs(pct)}% ${pct >= 0 ? 'fewer' : 'more'} characters · ${masked}`)),
     h('details', {}, h('summary', {}, 'Preview the brief'), pre),
-    h('p', { class: 'fine' }, 'No AI runs on this page and nothing is sent anywhere. You choose whether to paste the brief into an assistant. Secret masking is pattern-based: check the preview before sharing.'),
+    h('p', { class: 'fine' }, 'No AI runs on this page. Copying an export makes no network request. You choose whether to paste the brief into an assistant. Both exports (brief and Markdown) mask supported patterns before clipping and derive notes from masked source. Counts cover selected source lines before context truncation, plus final derived-text matches; they are not distinct secrets. Masking can miss secrets: review before sharing. The original card and full log stay unmasked in this tab.'),
   );
 }
 
@@ -52,7 +52,8 @@ export function renderResult(host: HTMLElement, a: Analysis, f: Finding | undefi
   host.hidden = false;
   host.dataset.sel = f ? String(f.root) : '';
   if (note) host.append(note);
-  const fixed = a.regions.length ? a.regions[0] : undefined;
+  const ctx = f ? findingContext(a, f) : undefined;
+  const fixed = ctx?.region;
 
   if (!f) {
     host.append(h('div', { class: 'verdict' },
@@ -65,7 +66,7 @@ export function renderResult(host: HTMLElement, a: Analysis, f: Finding | undefi
   }
 
   const wrapper = f.tier === 1;
-  const label = f.tier === 3 ? 'Root cause' : f.tier === 2 ? 'Likely cause' : 'Best lead';
+  const label = f.tier === 3 ? 'Specific diagnostic' : f.tier === 2 ? 'Tool-level error' : 'Best lead';
   const choices = a.ranked.filter((x) => x !== f);
   const stats = h('div', { class: 'stats' },
     h('div', { class: 'stat' }, h('b', {}, fmt(a.lineCount)), h('span', {}, 'lines scanned')),
@@ -83,7 +84,7 @@ export function renderResult(host: HTMLElement, a: Analysis, f: Finding | undefi
     t.style.left = (x.root / total) * 100 + '%';
     map.append(t);
   }
-  host.append(map, h('div', { class: 'map-legend' }, h('span', {}, 'start of log'), h('span', {}, fixed ? `failing step: ${fixed.title.split('\n')[0].slice(0, 70)}` : ''), h('span', {}, 'end')));
+  host.append(map, h('div', { class: 'map-legend' }, h('span', {}, 'start of log'), h('span', {}, fixed ? `${ctx?.job ? `job: ${ctx.job} · ` : ''}failing step: ${fixed.title.split('\n')[0].slice(0, 70)}` : ''), h('span', {}, 'end')));
 
   const loc = f.file ? `${f.file}${f.line ? ':' + f.line : ''}${f.col ? ':' + f.col : ''}` : '';
   const v = h('article', { class: 'verdict', 'aria-labelledby': 'v-title' });
