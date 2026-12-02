@@ -126,3 +126,12 @@ footer details { margin-top: 10px; } footer summary { cursor: pointer; } footer 
 
 #result.stale { opacity: .45; filter: grayscale(.6); position: relative; }
 #result.stale::before { content: "Result is for the previous input. Press “Find the root cause” to refresh."; position: sticky; top: 8px; z-index: 2; display: block; background: var(--amber); color: #1b1300; font-weight: 600; font-size: 13px; padding: 6px 12px; border-radius: 8px; margin-bottom: 10px; }
+.ai { margin-top: 18px; padding: 14px 16px; border: 1px solid rgba(177,150,255,.45); border-radius: 12px; background: rgba(177,150,255,.06); }
+.ai h3 { margin: 0 0 6px; color: var(--violet); }
+.ai p { margin: 6px 0; }
+.ai-row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 10px 0 6px; }
+.ai details summary { cursor: pointer; color: var(--muted); font-size: 13px; margin-top: 6px; }
+.ai .brief { max-height: 280px; overflow: auto; white-space: pre-wrap; word-break: break-word; background: var(--bg2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font: 12px/1.5 var(--mono); }
+.ai .brief:focus-visible { outline: 2px solid var(--blue); }
+.btn.ai-btn { background: var(--violet); border-color: #c9b6ff; color: #140e26; }
+.btn.ai-btn:hover { filter: brightness(1.08); }

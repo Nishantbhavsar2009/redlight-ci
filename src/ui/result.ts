@@ -1,5 +1,6 @@
 import type { Analysis, Finding } from '../core/types';
 import { toMarkdown } from '../report';
+import { toAgentBrief } from '../core/aibrief';
 import { clear, copy, fmt, h } from './dom';
 
 export interface ResultHooks { jump(lineIdx: number): void; select(f: Finding): void }
@@ -26,6 +27,24 @@ function snippet(a: Analysis, f: Finding, hooks: ResultHooks): HTMLElement {
   const wrap = h('div', { class: 'snippet' }, h('h3', { class: 'sec' }, `The line that matters: log line ${fmt(a.lines[f.root].n)}`), box);
   wrap.append(h('div', { class: 'actions' }, h('button', { class: 'btn', type: 'button', onclick: () => hooks.jump(f.root) }, `Jump to line ${fmt(a.lines[f.root].n)} in the full log ↓`)));
   return wrap;
+}
+
+/** Hand the deterministic finding to the user's own AI assistant: compact, secret-masked, evidence-first. */
+function aiHandoff(a: Analysis, f: Finding, source?: string): HTMLElement {
+  const b = toAgentBrief(a, f, source);
+  const pct = b.logChars > 0 ? Math.max(0, Math.round((1 - b.briefChars / b.logChars) * 100)) : 0;
+  const btn = h('button', { class: 'btn ai-btn', type: 'button', 'aria-describedby': 'ai-stats' }, 'Copy AI-ready brief');
+  btn.addEventListener('click', () => copy(b.text, btn));
+  const pre = h('pre', { class: 'brief', tabindex: '0', 'aria-label': 'AI-ready brief text' }, b.text);
+  const masked = b.redactions ? `${b.redactions} secret-looking value${b.redactions > 1 ? 's' : ''} masked (${b.redactionKinds.join(', ')})` : 'no secret-looking values found to mask';
+  return h('div', { class: 'ai' },
+    h('h3', {}, 'Ask your AI assistant, with the evidence'),
+    h('p', { class: 'small' }, 'Pasting a whole CI log into ChatGPT, Claude or a coding agent wastes its context and can leak secrets. This brief gives it only the verified evidence lines, real line numbers and RedLight\'s finding, and tells it not to invent locations.'),
+    h('div', { class: 'ai-row' }, btn, h('span', { id: 'ai-stats', class: 'small muted' },
+      `${fmt(a.lineCount)} log lines → ${fmt(b.briefLines)}-line brief · ${pct}% fewer characters · ${masked}`)),
+    h('details', {}, h('summary', {}, 'Preview the brief'), pre),
+    h('p', { class: 'fine' }, 'No AI runs on this page and nothing is sent anywhere. You choose whether to paste the brief into an assistant. Secret masking is pattern-based: check the preview before sharing.'),
+  );
 }
 
 export function renderResult(host: HTMLElement, a: Analysis, f: Finding | undefined, hooks: ResultHooks, source?: string, note?: Node): void {
@@ -97,6 +116,7 @@ export function renderResult(host: HTMLElement, a: Analysis, f: Finding | undefi
   const acts = h('div', { class: 'actions' }, md);
   if (f.docs) acts.append(h('a', { class: 'btn ghost', href: f.docs, target: '_blank', rel: 'noopener noreferrer' }, 'Docs ↗'));
   v.append(acts);
+  v.append(aiHandoff(a, f, source));
   v.append(h('p', { class: 'fine' }, 'Explanations are written per rule, not generated for your log. Verify before you merge.'));
   host.append(v);
 
