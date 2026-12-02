@@ -8,8 +8,13 @@ import { spawn } from 'node:child_process';
 let server;
 if (!process.env.BASE_URL) {
   server = spawn('npx', ['vite', 'preview', '--port', '4179', '--strictPort'], { stdio: 'ignore' });
-  for (let i = 0; i < 40; i++) { try { if ((await fetch('http://localhost:4179/')).ok) break; } catch { /* not up yet */ } await new Promise((r) => setTimeout(r, 250)); }
+  let up = false;
+  for (let i = 0; i < 40 && !up; i++) { try { up = (await fetch('http://localhost:4179/')).ok; } catch { /* not up yet */ } if (!up) await new Promise((r) => setTimeout(r, 250)); }
+  if (!up) { server.kill(); console.error('FAIL preview server on :4179 never became ready (did you run `npm run build`?)'); process.exit(1); }
 }
+const cleanup = () => { try { server?.kill(); } catch { /* ignore */ } };
+process.on('uncaughtException', (e) => { console.error('FAIL', e); cleanup(); process.exit(1); });
+process.on('unhandledRejection', (e) => { console.error('FAIL', e); cleanup(); process.exit(1); });
 const BASE = (process.env.BASE_URL || 'http://localhost:4179').replace(/\/$/, '') + '/';
 let failed = 0;
 const ok = (c, msg) => { console.log((c ? 'PASS ' : 'FAIL ') + msg); if (!c) failed++; };
@@ -27,6 +32,10 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'narrow
   await p.click('#try');
   await p.waitForSelector('.verdict');
   ok(/strPtr is unused/.test(await p.textContent('.msg')), `${vp.name}: "Try a real failure" button shows a diagnosis`);
+  // AI-ready brief: present, evidence-first, compact
+  const brief = await p.textContent('.ai .brief');
+  ok(/strPtr is unused/.test(brief) && /Do not invent/.test(brief) && brief.split('\n').length < 80, `${vp.name}: AI-ready brief quotes the evidence and is compact`);
+  ok(/1,913 log lines/.test(await p.textContent('#ai-stats')), `${vp.name}: AI brief stats shown`);
   // a GitHub link that is not a run/job explains what to paste
   await p.click('#clear');
   await p.fill('#input', 'https://github.com/o/r/pull/12');
@@ -141,5 +150,5 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'narrow
   await ctx.close();
 }
 await browser.close();
-server?.kill();
+cleanup();
 process.exit(failed ? 1 : 0);
