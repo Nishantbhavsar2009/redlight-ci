@@ -123,7 +123,6 @@ const rust: Parser = (ctx) => {
   for (const [i] of scan(ctx, /^Diff in (\S+?):(\d+)/)) {
     const m = /^Diff in (\S+?):(\d+)/.exec(lines[i].text)!;
     out.push(f({ parser: 'rustfmt', tier: 3, category: 'format', title: 'rustfmt: code is not formatted', code: 'RUSTFMT', file: shortPath(m[1]), line: Number(m[2]), root: i, start: i, end: extend(lines, i, 12, (x) => !/^Diff in /.test(x.text)), message: clip(lines[i].text), explain: '`cargo fmt --check` found code that rustfmt would lay out differently. Nothing is broken; formatting differs.', fix: ['Run `cargo fmt` and commit.'], commands: ['cargo fmt --all'] }));
-    break;
   }
   return out;
 };
@@ -137,7 +136,12 @@ const jvm: Parser = (ctx) => {
   }
   for (const [i, m] of scan(ctx, /^\[ERROR\] Tests run: (\d+), Failures: (\d+), Errors: (\d+)/)) {
     if (m[2] === '0' && m[3] === '0') continue;
-    const first = lines.findIndex((x, k) => k < i && /^\[ERROR\] \S+\.\S+:\d+/.test(x.text));
+    let first = -1;
+    for (let k = i - 1; k >= 0; k--) {
+      const x = lines[k];
+      if (x.job !== lines[i].job || x.step !== lines[i].step || /^##\[group\]|^\[ERROR\] Tests run:/.test(x.text)) break;
+      if (!x.echo && /^\[ERROR\] \S+\.\S+:\d+/.test(x.text)) first = k;
+    }
     out.push(f({ parser: 'maven', tier: 3, category: 'test', title: `Maven tests failed (${m[2]} failures, ${m[3]} errors)`, code: 'SUREFIRE', root: first >= 0 ? first : i, message: clip(lines[first >= 0 ? first : i].text, 300), explain: 'Surefire ran your tests and some failed.', fix: ['Open target/surefire-reports for the full stack trace.', 'Run the failing test alone: mvn -Dtest=ClassName test.'], commands: ['mvn -Dtest=ClassName test'] }));
   }
   for (const [i] of scan(ctx, /^\* What went wrong:/)) {

@@ -15,8 +15,8 @@ npm, pnpm, Yarn, pip/uv/Poetry, Python tracebacks, pytest, Jest, Vitest, Playwri
 ## Honest limits
 - **GitHub job logs need authentication, even for public repos.** Without a token, a pasted run/job URL gives you the failed job, failed step and check-run annotations (public API, 60 requests/hour). For the full analysis paste the log text, or paste your own fine-grained read-only token (kept in tab memory, sent only to api.github.com; reload forgets it). The token path was verified at HTTP/CORS level with curl but not end-to-end in a browser with a real token during the build.
 - RedLight finds *matching diagnostics*, not proven causes: supported rules are matched by pattern, unfamiliar formats may produce only a lead (labelled "Best lead") or no match. 14 passing real-log fixtures are not a measured accuracy rate on arbitrary CI logs, and no user study has been run.
-- Held-out check on 19 distinct failures from repos not used in development: see `docs/HELDOUT.md` (8 correct, 6 honest leads, 4 abstentions, 1 partial; it also exposed one bug, now fixed). Self-graded, small sample.
-- Suggested commands only interpolate plain-word values from the log (package names, file paths); anything with shell syntax is replaced by a placeholder or omitted.
+- Historical exploratory evaluation notes: [docs/HELDOUT.md](docs/HELDOUT.md). Some examples were used to repair the parsers, so this is not an untouched held-out benchmark. Its aggregate tally needs an audit against per-case labels before it can support a submission claim.
+- Suggested commands restrict interpolated log values; npm install suggestions exclude URLs, paths and archive-like names, and Python import suggestions require a dotted module identifier. Unexpected values are omitted or replaced by placeholders. Verify the package and command before running it.
 - Unknown tools fall back to the `##[error]` annotation or the exit code, and the UI says it is only a wrapper.
 - Explanations are hand-written per rule, not generated. They can be wrong for unusual setups; verify before merging.
 - Parser unit fixtures in `tests/parsers.test.ts` are hand-assembled from documented tool output; `tests/seeds.test.ts` uses the 14 real logs.
@@ -25,14 +25,16 @@ npm, pnpm, Yarn, pip/uv/Poetry, Python tracebacks, pytest, Jest, Vitest, Playwri
 ## Run locally
 ```sh
 npm install
-npm test        # 94 unit/regression tests (parsers, 14 real logs, security, state)
+npm test        # 118 unit/regression tests (includes 14 real-log fixtures and handler-state tests)
 npm run build && npm run e2e   # headless browser suite on a local preview (port 4179); BASE_URL=<url> targets a deployment instead. Needs `npx playwright install chromium`
 npm run dev     # http://localhost:5173
 npm run build   # static output in dist/
 ```
 
+The browser suite mocks GitHub API responses; it does not establish authenticated integration. In this 2 Dec verification session, all 118 tests and the production build passed, but Playwright could not launch under the macOS sandbox. Desktop/narrow browser checks and deployed parity still need verification; see [CODEX_CHANGES.md](CODEX_CHANGES.md).
+
 ## Architecture
-`src/core/normalize.ts` cleans lines and finds failing step regions → `src/core/parsers/*` each return findings (tier 3 specific, 2 tool-level, 1 wrapper) → `src/core/analyze.ts` dedupes, scopes to the failing step, groups, ranks → `src/ui/*` renders the verdict card, log map and a virtualised log viewer. All log text is rendered via `textContent` (no `innerHTML`); a strict CSP is set in `vercel.json`. `src/github.ts` parses URLs and talks to api.github.com only.
+`src/core/normalize.ts` cleans lines and finds failing step regions → `src/core/parsers/*` each return findings (tier 3 specific, 2 tool-level, 1 wrapper) → `src/core/analyze.ts` scopes to the failing step, then dedupes, groups and ranks → `src/ui/*` renders the verdict card, log map and a virtualised log viewer. All log text is rendered via `textContent` (no `innerHTML`); a strict CSP is set in `vercel.json`. `src/github.ts` parses URLs and talks to api.github.com only.
 
 ## Tools, libraries and AI used
 TypeScript, Vite, Vitest, Playwright (smoke tests), Vercel (hosting), GitHub CLI (to save sample logs), GitHub REST API. No runtime dependencies. No AI model runs inside the app.

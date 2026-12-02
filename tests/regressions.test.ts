@@ -291,7 +291,90 @@ ModuleNotFoundError: No module named 'build_dep'
     expect(analyzeLines("Error: Cannot find module 'https://evil.example/x.tgz'").primary?.commands).toBeUndefined();
     expect(analyzeLines("Error: Cannot find module 'github:evil/pkg'").primary?.commands).toBeUndefined();
     expect(analyzeLines("Error: Cannot find module 'left-pad'").primary?.commands).toContain('npm install left-pad');
+    for (const name of ['evil.tgz', 'evil.tar.gz', 'evil.tar']) {
+      const a = analyzeLines(`Error: Cannot find module '${name}'`);
+      expect(a.primary?.commands, name).toBeUndefined();
+      expect(a.primary?.fix.join('\n'), name).not.toContain(`npm install ${name}`);
+    }
   });
+  it('Python import suggestions reject URLs, paths and version specs as import names', () => {
+    for (const name of ['https://evil.example/x.whl', 'github:evil/pkg', 'local/package', 'requests==2', './local', 'bad module']) {
+      const a = analyzeLines(`ModuleNotFoundError: No module named '${name}'`);
+      expect(a.primary?.commands, name).toBeUndefined();
+      expect(a.primary?.fix.join('\n'), name).not.toContain(name);
+    }
+    expect(analyzeLines("ModuleNotFoundError: No module named 'yaml.loader'").primary?.commands).toEqual(['pip install PyYAML']);
+  });
+});
+
+describe('pytest summaries survive failed-step scoping', () => {
+  it('a detailed fixture failure cannot suppress a different summary in the failed step', () => {
+    const a = analyzeLines(`##[group]Run ./parser-fixtures.sh
+./parser-fixtures.sh
+##[endgroup]
+================ FAILURES ================
+________________ test_fixture ________________
+> assert False
+E AssertionError: simulated fixture
+tests/test_fixture.py:4: AssertionError
+##[group]Run pytest -q
+pytest -q
+##[endgroup]
+FAILED tests/test_real.py::test_real - AssertionError: actual failure
+##[error]Process completed with exit code 1.`);
+    expect(a.primary).toMatchObject({ parser: 'pytest', file: 'tests/test_real.py', message: 'AssertionError: actual failure' });
+    const r = a.regions[0];
+    expect(a.primary!.root).toBeGreaterThanOrEqual(r.start);
+    expect(a.primary!.root).toBeLessThanOrEqual(r.end);
+  });
+});
+
+it('rustfmt preserves later diffs until after failed-step scoping', () => {
+  const a = analyzeLines(`##[group]Run fixtures
+fixtures
+##[endgroup]
+Diff in fixture.rs:1
+-old
++new
+##[group]Run cargo fmt --check
+cargo fmt --check
+##[endgroup]
+Diff in src/main.rs:17
+-old actual
++new actual
+##[error]Process completed with exit code 1.`);
+  expect(a.primary).toMatchObject({ parser: 'rustfmt', file: 'src/main.rs', line: 17 });
+  expect(a.primary!.root).toBeGreaterThanOrEqual(a.regions[0].start);
+  expect(a.primary!.root).toBeLessThanOrEqual(a.regions[0].end);
+});
+
+it('Maven associates each summary with its own step detail', () => {
+  const a = analyzeLines(`##[group]Run fixtures
+fixtures
+##[endgroup]
+[ERROR] com.example.FixtureTest.testThing:4 expected fixture
+[ERROR] Tests run: 1, Failures: 1, Errors: 0
+##[group]Run mvn test
+mvn test
+##[endgroup]
+[ERROR] com.example.RealTest.testThing:9 expected actual
+[ERROR] Tests run: 1, Failures: 1, Errors: 0
+##[error]Process completed with exit code 1.`);
+  expect(a.primary).toMatchObject({ parser: 'maven', code: 'SUREFIRE' });
+  expect(a.primary!.message).toContain('expected actual');
+  expect(a.primary!.message).not.toContain('fixture');
+  expect(a.primary!.root).toBeGreaterThanOrEqual(a.regions[0].start);
+  expect(a.primary!.root).toBeLessThanOrEqual(a.regions[0].end);
+});
+
+it('Maven never borrows detail across a GitHub web-view step boundary', () => {
+  const a = analyzeLines(`Run fixtures
+[ERROR] com.example.FixtureTest.testThing:4 expected fixture
+Run mvn test
+[ERROR] Tests run: 1, Failures: 1, Errors: 0
+Error: Process completed with exit code 1.`);
+  expect(a.primary).toMatchObject({ parser: 'maven', code: 'SUREFIRE', root: 3 });
+  expect(a.primary!.message).not.toContain('fixture');
 });
 
 describe('GitHub pagination truncation is reported', () => {

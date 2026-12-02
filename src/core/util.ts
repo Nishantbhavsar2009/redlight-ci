@@ -44,7 +44,7 @@ export function textOf(lines: LogLine[], a: number, b: number, max = 4): string 
 const SAFE_ARG = /^(?:\.\/)?[A-Za-z0-9_@~][A-Za-z0-9_@~./:+%=,-]{0,200}$/;
 export const isSafeArg = (s: unknown): s is string => typeof s === 'string' && SAFE_ARG.test(s) && !/(^|\/)\.\.(\/|$)/.test(s);
 /** npm registry package names only (optionally scoped); rejects URLs, paths, git specs and tags. */
-export const isNpmName = (s: string): boolean => /^(?:@[a-z0-9][a-z0-9._~-]*\/)?[a-z0-9][a-z0-9._~-]{0,213}$/.test(s) && !/^(?:node_modules|favicon\.ico)$/.test(s);
+export const isNpmName = (s: string): boolean => /^(?:@[a-z0-9][a-z0-9._~-]*\/)?[a-z0-9][a-z0-9._~-]{0,213}$/.test(s) && !/^(?:node_modules|favicon\.ico)$/.test(s) && !/\.(?:tar(?:\.gz)?|tgz)$/.test(s);
 /** pip requirement: a PyPI name with an optional simple version specifier. */
 export const isPipSpec = (s: string): boolean => /^[A-Za-z0-9][A-Za-z0-9._-]{0,100}(?:(?:==|>=|<=|~=|!=|<|>)[A-Za-z0-9.*+!_-]{1,40})?$/.test(s);
 /** Placeholder for prose: show the value only when it is a safe plain word. */

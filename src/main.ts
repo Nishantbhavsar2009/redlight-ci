@@ -41,7 +41,8 @@ function resetOutput() {
 
 function show(a: Analysis, source?: string, note?: Node, pick?: Finding) {
   current = a; currentSource = source; currentNote = note;
-  resultEl.classList.remove('stale'); delete resultEl.dataset.stale;
+  // Navigating findings in an old analysis must not make it look current after an edit.
+  if (!pick) { resultEl.classList.remove('stale'); delete resultEl.dataset.stale; }
   const f = pick ?? a.primary;
   const hooks = { jump: (i: number) => view?.jumpTo(i), select: (x: Finding) => { show(a, source, note, x); resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
   renderResult(resultEl, a, f, hooks, source, note);
@@ -103,7 +104,7 @@ async function analyzeUrl(raw: string) {
     if (my !== gen) return;
     if (!target) { setStatus('info', run ? `Run "${run.display_title}" has no failed job (conclusion: ${run.conclusion ?? 'unknown'}).` : 'No failed job found.'); return; }
     const step = target.steps?.find((s) => s.conclusion === 'failure');
-    const ctxNote = h('div', { class: 'note' }, truncated ? h('p', {}, h('b', {}, 'Job list may be incomplete: '), 'this run has more than 500 jobs and RedLight read only the first 500.') : null, h('b', {}, 'GitHub says: '), `job "${target.name}" ${target.conclusion}${step ? `, failed at step ${step.number}: "${step.name}"` : ''}`, run ? ` (${run.name}, branch ${run.head_branch})` : '', '. ', h('a', { href: safeUrl(target.html_url), target: '_blank', rel: 'noopener noreferrer' }, 'Open on GitHub ↗'));
+    const ctxNote = h('div', { class: 'note' }, truncated ? h('p', {}, h('b', {}, 'Job list may be incomplete: '), 'RedLight reached its 500-job request budget; additional jobs may exist.') : null, h('b', {}, 'GitHub says: '), `job "${target.name}" ${target.conclusion}${step ? `, failed at step ${step.number}: "${step.name}"` : ''}`, run ? ` (${run.name}, branch ${run.head_branch})` : '', '. ', h('a', { href: safeUrl(target.html_url), target: '_blank', rel: 'noopener noreferrer' }, 'Open on GitHub ↗'));
     if (token) {
       setStatus('busy', `Downloading the log for job "${target.name}" with your token…`);
       const text = await fetchJobLog(ref, target.id, token);
@@ -140,13 +141,18 @@ function go() {
 }
 
 async function readFile(file: File) {
-  if (file.size > MAX_BYTES) { setStatus('err', 'That file is larger than 40 MB.'); return; }
   const my = bump();
   resetOutput();
-  const text = await file.text();
-  if (my !== gen) return;
-  setInput(text);
-  analyzeText(text, file.name);
+  if (file.size > MAX_BYTES) { setStatus('err', 'That file is larger than 40 MB.'); return; }
+  setStatus('busy', 'Reading log file…');
+  try {
+    const text = await file.text();
+    if (my !== gen) return;
+    setInput(text);
+    analyzeText(text, file.name);
+  } catch (e) {
+    if (my === gen) setStatus('err', 'Could not read the file: ' + (e instanceof Error ? e.message : String(e)));
+  }
 }
 
 // ---- wiring

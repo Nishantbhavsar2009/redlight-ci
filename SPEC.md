@@ -9,8 +9,8 @@
 ## Features mapped to judging criteria
 | Criterion | Features |
 |---|---|
-| Impact | Cuts triage time for a universal pain; zero setup, no keys, no sign-up; explains in plain English for beginners; works on logs pasted from any CI or a terminal |
-| Technical execution | Log normaliser (BOM, ANSI incl. caret form, timestamps, `gh` prefix, BuildKit prefix, echoed command blocks); failing-step detection; ~30 deterministic parsers across npm/pnpm/yarn, pip/uv/poetry, Python tracebacks, pytest, Jest/Vitest/Playwright, tsc, ESLint, Prettier, ruff/flake8/isort/black/pre-commit, mypy/pyright, Docker/BuildKit, Go, Rust, Maven/Gradle/Kotlin, GitHub Actions/runner/infra, shell, Bazel, Terraform; tier ranking (specific error beats wrapper); 102 unit, regression and golden tests incl. 14 real logs, plus a headless browser suite; virtualised log viewer (large logs); strict CSP |
+| Impact | Intended to reduce triage time (not measured in a user study); zero setup, no keys, no sign-up; explains in plain English for beginners; works on logs pasted from any CI or a terminal |
+| Technical execution | Log normaliser (BOM, ANSI incl. caret form, timestamps, `gh` prefix, BuildKit prefix, echoed command blocks); failing-step detection; ~30 deterministic parsers across npm/pnpm/yarn, pip/uv/poetry, Python tracebacks, pytest, Jest/Vitest/Playwright, tsc, ESLint, Prettier, ruff/flake8/isort/black/pre-commit, mypy/pyright, Docker/BuildKit, Go, Rust, Maven/Gradle/Kotlin, GitHub Actions/runner/infra, shell, Bazel, Terraform; tier ranking (specific error beats wrapper); 118 unit, regression, handler-state and golden tests incl. 14 real logs, plus a headless browser suite; virtualised log viewer (large logs); strict CSP |
 | Creativity | "Log map" with finding ticks; wrapper-vs-root ranking; honest handling of GitHub's logs-need-auth limit; Markdown export for PR comments |
 | Presentation | One-click real samples; polished dark UI; demo script; README with screenshots |
 

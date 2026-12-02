@@ -114,6 +114,29 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'narrow
   await p.setInputFiles('#file', { name: 'x.log', mimeType: 'text/plain', buffer: Buffer.from("b.ts(2,2): error TS2322: from file\n") });
   await p.waitForSelector('.verdict');
   ok(!(await p.locator('#analyze').isDisabled()) && /from file/.test(await p.textContent('.msg')), `${vp.name}: file upload analysed, Analyze enabled`);
+
+  // URL -> file/paste transitions, including arrival of the obsolete response.
+  await p.route('https://api.github.com/**', async (r) => { await new Promise((x) => setTimeout(x, 1000)); await r.fulfill({ status: 404, contentType: 'application/json', body: '{}' }); });
+  for (const kind of ['file', 'paste']) {
+    await p.fill('#input', 'https://github.com/o/r/actions/runs/8'); await p.click('#analyze');
+    if (kind === 'file') await p.setInputFiles('#file', { name: 'new.log', mimeType: 'text/plain', buffer: Buffer.from('b.ts(2,2): error TS2322: newer file\n') });
+    else await p.locator('#input').evaluate((el) => {
+      const data = new DataTransfer(); data.setData('text/plain', 'b.ts(2,2): error TS2322: newer paste\n');
+      el.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
+    });
+    await p.waitForFunction((kind) => document.querySelector('.msg')?.textContent.includes('newer ' + kind), kind);
+    await p.waitForTimeout(1300);
+    ok(!(await p.locator('#analyze').isDisabled()) && (await p.textContent('.msg')).includes('newer ' + kind), `${vp.name}: URL -> ${kind} ignores the obsolete response`);
+  }
+  await p.unroute('https://api.github.com/**');
+
+  for (const [code, headers, message] of [[404, {}, /Not found/], [403, { 'x-ratelimit-remaining': '0' }, /rate limit/]]) {
+    await p.route('https://api.github.com/**', (r) => r.fulfill({ status: code, headers, contentType: 'application/json', body: '{}' }));
+    await p.fill('#input', 'https://github.com/o/r/actions/runs/8'); await p.click('#analyze');
+    await p.waitForFunction(() => !document.querySelector('#analyze').disabled);
+    ok(message.test(await p.textContent('#status')) && await p.locator('#result').evaluate((el) => el.hidden), `${vp.name}: URL ${code} reports the failure without an old verdict`);
+    await p.unroute('https://api.github.com/**');
+  }
   ok(errs.length === 0, `${vp.name}: no console errors ${errs.join(' | ')}`);
   await ctx.close();
 }

@@ -1,8 +1,11 @@
 # NOTES (RedLight, genhacks-open)
 
-## Status: feature complete, deployed. Ready for Codex review.
+## Current status (2 Dec 2026)
+Local review repairs verified with 118 passing tests and a production build. No deployment during this session; live parity and browser execution remain unverified. Video, user study and Devpost actions remain owner work. See CODEX_CHANGES.md.
+
+## Original build status (historical)
 - Repo: https://github.com/Nishantbhavsar2009/redlight-ci  Live: https://genhacks-open.vercel.app (Vercel project name "genhacks-open")
-- 58 tests pass (`npm test`); live smoke via headless Playwright (script lived in /tmp/rl-smoke, not committed) passed: 6 samples, XSS payload inert, URL flow shows honest no-token note, no console errors.
+- At the original build: 58 tests passed (`npm test`); live smoke via headless Playwright (script lived in /tmp/rl-smoke, not committed) passed: 6 samples, XSS payload inert, URL flow shows honest no-token note, no console errors.
 
 ## Decisions
 - Vite + TS, vanilla DOM, no backend, no LLM, no keys. Strict CSP in vercel.json.
@@ -28,3 +31,11 @@
 - Top-3 improvements: (1) held-out evaluation done, docs/HELDOUT.md (found + fixed ripgrep cargo-test and lead bug); (2) user study NOT done (cannot be done autonomously, docs say none run); (3) video/Devpost are owner tasks.
 - Other SHOULD FIX done: e2e reproducible (`npm run build && npm run e2e`, port 4179, BASE_URL optional), pagination truncation notices, npm/pip install-target validation (registry names only), docs counts (102 tests).
 - Port 4173 on this Mac had a stale preview server from another process; e2e uses 4179.
+
+## Codex follow-up checkpoint (2 Dec 2026)
+- Existing round-two fixes were already present at session start (commit 1903bb3). This session adds targeted repairs rather than claiming those earlier changes as new work.
+- Remaining diagnostic suppression reproduced and repaired: pytest summary fallback, rustfmt first-diff suppression, Maven cross-step detail lookup.
+- Python import install targets now validate the complete dotted identifier; npm archive-like targets are omitted. File read errors/oversize selection invalidate prior work; alternate finding navigation preserves stale warnings.
+- Tests include actual main.ts handlers with stubbed rendering (not browser proof), and additional Playwright transitions/error states.
+- Historical exploratory tally is not a verified accuracy measurement; per-case evidence audit/new untouched evaluation remains open. No new logs were downloaded.
+- Browser launch is blocked by macOS Mach-port permission denial here. Coverage percentage is not measured; no lint script is configured.
