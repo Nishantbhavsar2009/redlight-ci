@@ -1,6 +1,9 @@
 # NOTES (RedLight, genhacks-open)
 
-## Current status (2 Dec 2026)
+## Latest (2 Dec 2026, win-focused pass)
+Added AI-ready brief (src/core/aibrief.ts) + secret masking; 141 tests, 50/50 e2e local and live; deployed via `vercel --prod --yes`. See IMPROVEMENTS_2DEC.md and docs/AI_BRIEF.md.
+
+## Earlier status (2 Dec 2026)
 Local review repairs verified with 118 passing tests and a production build. No deployment during this session; live parity and browser execution remain unverified. Video, user study and Devpost actions remain owner work. See CODEX_CHANGES.md.
 
 ## Original build status (historical)
