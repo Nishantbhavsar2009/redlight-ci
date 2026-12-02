@@ -131,7 +131,7 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'narrow
   await p.unroute('https://api.github.com/**');
 
   for (const [code, headers, message] of [[404, {}, /Not found/], [403, { 'x-ratelimit-remaining': '0' }, /rate limit/]]) {
-    await p.route('https://api.github.com/**', (r) => r.fulfill({ status: code, headers, contentType: 'application/json', body: '{}' }));
+    await p.route('https://api.github.com/**', (r) => r.fulfill({ status: code, headers: { 'access-control-allow-origin': '*', 'access-control-expose-headers': 'x-ratelimit-remaining', ...headers }, contentType: 'application/json', body: '{}' }));
     await p.fill('#input', 'https://github.com/o/r/actions/runs/8'); await p.click('#analyze');
     await p.waitForFunction(() => !document.querySelector('#analyze').disabled);
     ok(message.test(await p.textContent('#status')) && await p.locator('#result').evaluate((el) => el.hidden), `${vp.name}: URL ${code} reports the failure without an old verdict`);
