@@ -106,6 +106,9 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'narrow
   await p.click('text=/Jump to line/');
   await p.waitForTimeout(500);
   ok((await p.locator('.lv .row.root').count()) >= 1, `${vp.name}: jump renders the root row`);
+  // Long lines must stay on their own 20px row (a global .row flex-wrap once pushed them onto neighbouring rows).
+  const misplaced = await p.evaluate(() => [...document.querySelectorAll('.lv .row')].filter((r) => r.querySelector('.tx').textContent && Math.abs(r.querySelector('.tx').getBoundingClientRect().top - r.getBoundingClientRect().top) > 1).length);
+  ok(misplaced === 0, `${vp.name}: long log lines stay on their own row (${misplaced} misplaced)`);
   await p.fill('.lv-bar input[type=search]', 'strPtr');
   await p.waitForTimeout(300);
   ok((await p.locator('.lv mark').count()) >= 1, `${vp.name}: search highlights matches`);
