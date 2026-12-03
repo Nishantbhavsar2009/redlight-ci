@@ -101,16 +101,19 @@ export function findRegions(lines: LogLine[]): { regions: Region[]; exitCode?: n
     const l = lines[i];
     if (l.level !== 'error' || !EXIT_MARK.test(l.text)) continue;
     exitCode ??= exitCodeOf(l.text);
-    // walk back to the step header (same job only)
+    // walk back to the step header, never past the start of this job's contiguous block: without a header the
+    // region starts where the job starts (not at global line 0, which would belong to another job)
     let s = i;
-    while (s > 0 && !(isStart(lines[s]) && lines[s].job === l.job)) s--;
-    const start = lines[s] && isStart(lines[s]) ? s : 0;
+    while (s > 0 && !isStart(lines[s]) && lines[s - 1].job === l.job) s--;
+    const headed = isStart(lines[s]);
+    const start = s;
     if (seenStart.has(start)) continue;
     seenStart.add(start);
     // walk forward to next step boundary
     let e = i;
     while (e + 1 < lines.length && !isStart(lines[e + 1]) && lines[e + 1].job === l.job) e++;
-    const title = lines[start].text.replace(/^##\[group\]/, '').replace(/^Run /, '');
+    // no header: leave the step unknown rather than presenting the first log line as a step name
+    const title = headed ? lines[start].text.replace(/^##\[group\]/, '').replace(/^Run /, '') : 'unknown (no step header in the pasted log)';
     regions.push({ start, end: e, title: title.slice(0, 160), job: l.job });
   }
   regions.forEach((r, idx) => {

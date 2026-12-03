@@ -14,10 +14,13 @@ export const PARSERS: Record<string, Parser> = {
   ...actionsParsers,
 };
 
-export function groupKey(f: Finding): string {
+export function groupKey(f: Finding, lines?: LogLine[]): string {
   // different suites/files that fail in the same way are different findings, not duplicates
   const fileKey = f.code === 'SUITE_FAILED' || f.code === 'COLLECTION' ? f.file ?? '' : '';
-  return `${f.parser}|${f.code ?? ''}|${f.parser === 'tsc' || f.parser === 'go-build' ? '' : f.title}|${fileKey}`;
+  // grouping never crosses a job or a failed step: every failed job/step keeps its own selectable finding
+  const at = lines?.[f.root];
+  const scope = at ? `${at.job ?? ''}|${at.step ?? ''}|` : '';
+  return `${scope}${f.parser}|${f.code ?? ''}|${f.parser === 'tsc' || f.parser === 'go-build' ? '' : f.title}|${fileKey}`;
 }
 
 /** Findings that merely re-print a runtime exception inside a test report. */
@@ -142,7 +145,7 @@ export function analyzeNormalized(lines: LogLine[], t0 = performance.now()): Ana
   // 2) group repeated findings of the same kind
   const groups = new Map<string, Finding[]>();
   for (const x of [...pool].sort((a, b) => a.root - b.root)) {
-    const k = groupKey(x);
+    const k = groupKey(x, lines);
     if (!groups.has(k)) groups.set(k, []);
     groups.get(k)!.push(x);
   }

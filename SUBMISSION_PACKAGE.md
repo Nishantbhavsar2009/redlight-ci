@@ -38,7 +38,7 @@ Supported formats include npm/pnpm/Yarn, pip/pytest/Python tracebacks, TypeScrip
 
 A static Vite + TypeScript app with no backend or runtime model. Normalization handles CI prefixes, timestamps and ANSI; parsers return structured findings; failing-step scoping precedes ranking. A shared evidence selector serves the card, brief and Markdown. Full-source pattern masking preserves line citations; export notes are derived from masked source when patterns match, avoiding token fragments from parser shortening. Text-node rendering and a strict CSP constrain HTML injection.
 
-GitHub URLs optionally use the REST API for metadata/annotations, or a user-provided read-only token held in memory for logs. Public metadata does not substitute for the full log. Regression tests cover command-output safety, input retention, async ownership, diagnostic selection and the evidence/export repairs. The browser suite covers desktop and 375px with mocked API responses; current execution is blocked by local preview permissions. [Current verification](CODEX_CHANGES.md).
+GitHub URLs optionally use the REST API for metadata/annotations, or a user-provided read-only token held in memory for logs. Public metadata does not substitute for the full log. Regression tests cover command-output safety, input retention, async ownership, diagnostic selection and the evidence/export repairs. The browser suite covers desktop and 375px with mocked API responses. During the 2 Dec repair session it could not start a local preview (a sandbox permission limit, recorded in [CODEX_CHANGES.md](CODEX_CHANGES.md)); on 3 Dec 2026 it passed 74/74 locally and against the live URL after the round-5 parser fixes ([dated record](NOTES.md)). Limits: API cases are mocked, clipboard tests inspect a stubbed payload, and the owner-token GitHub path and real-device clipboard are unverified.
 
 ## Challenges we ran into
 
@@ -78,7 +78,7 @@ Tools/libraries: TypeScript, Vite, Vitest, Playwright, Vercel, GitHub CLI and RE
 
 ## Honesty / readiness notes
 
-[CODEX_CHANGES.md](CODEX_CHANGES.md) records current local results; [release walkthrough](docs/RELEASE_CHECKLIST.md) lists remaining gates. On 3 Dec 2026 the current revision was deployed; `npm test` (176), `npm run build` and the browser suite (74/74, local and live) passed, and gallery screenshots were captured from the live site. Owner-token integration, real-device clipboard and the final narrated video remain unverified. No user time savings, users, testimonials, general accuracy or improved assistant quality are claimed.
+[CODEX_CHANGES.md](CODEX_CHANGES.md) records the 2 Dec repair session; [NOTES.md](NOTES.md) holds the dated 3 Dec verification record; [release walkthrough](docs/RELEASE_CHECKLIST.md) lists remaining gates. On 3 Dec 2026 the current revision was deployed; `npm test` (193, after the round-5 parser fixes), `npm run build` and the browser suite (74/74, local and live) passed, and gallery screenshots were captured from the live site. Owner-token integration, real-device clipboard and the final narrated video remain unverified. No user time savings, users, testimonials, general accuracy or improved assistant quality are claimed.
 
 ---
 

@@ -92,6 +92,51 @@ const traceback: Parser = (ctx) => {
   return out;
 };
 
+/* ------------------------------------------------------------------ parse-time errors (no traceback header)
+   Python prints SyntaxError / IndentationError / TabError for a file it could not parse WITHOUT a
+   "Traceback (most recent call last):" header:
+     File "/w/judge_syntax.py", line 1
+       print(
+            ^
+   SyntaxError: '(' was never closed
+   When the same error is raised inside a traceback (e.g. while importing a module) the traceback parser owns it. */
+const PARSE_ERR = /^(SyntaxError|IndentationError|TabError): (.+)$/;
+const PARSE_FILE = /^\s*File "(.+?)", line (\d+)\s*$/;
+const pySyntax: Parser = (ctx) => {
+  const out: Finding[] = [];
+  const { lines } = ctx;
+  for (const [i, m] of scan(ctx, PARSE_ERR)) {
+    const job = lines[i].job;
+    // the File line sits at most a few lines above: source line, optional caret line
+    let fi = -1;
+    for (let k = i - 1; k >= Math.max(0, i - 4); k--) {
+      if (lines[k].job !== job) break;
+      if (PARSE_FILE.test(lines[k].text)) { fi = k; break; }
+    }
+    if (fi < 0) continue;
+    // inside a traceback? walk up through indented frame lines to see whether a header precedes them
+    let k = fi - 1;
+    while (k >= 0 && lines[k].job === job && /^\s+\S/.test(lines[k].text) && !lines[k].echo) k--;
+    if (k >= 0 && lines[k].job === job && /^Traceback \(most recent call last\):/.test(lines[k].text)) continue;
+    const fm = PARSE_FILE.exec(lines[fi].text)!;
+    const name = m[1];
+    const msg = m[2];
+    const kb = PY_KB[name] ?? PY_KB.IndentationError;
+    const file = shortPath(fm[1]);
+    const lineNo = Number(fm[2]);
+    // the offending source line is the first non-caret line after the File line
+    const src = lines.slice(fi + 1, i).map((l) => l.text).find((t) => t.trim() && !/^\s*[\^~]+\s*$/.test(t));
+    out.push(f({
+      parser: 'python', tier: 3, category: 'compile', title: `Python could not parse ${file} (${name})`, code: name, file, line: lineNo,
+      root: i, start: fi, end: i, message: clip(`${name}: ${msg}`, 300),
+      explain: `${kb.explain} Python stopped before running anything, so there is no traceback; the File line gives the location and the caret (^) marks where parsing failed.`,
+      fix: [`Open ${file} at line ${lineNo}${src ? ` (\`${clip(src, 120)}\`)` : ''} and fix the code around the caret; the real mistake can be on that line or just before it.`, ...kb.fix(msg)],
+      commands: [sh`python -m py_compile ${fm[1]}`],
+    }));
+  }
+  return out;
+};
+
 /* ------------------------------------------------------------------ import errors without a full traceback
    (pytest prints "ImportError while loading conftest" / "while importing test module" with `E   ` prefixed lines;
    people also paste only the last lines of a crash) */
@@ -281,5 +326,5 @@ const mypy: Parser = (ctx) => {
   return out;
 };
 
-export const pythonParsers: Record<string, Parser> = { pip, traceback, pyImport, pytest, pylint, pyformat, mypy };
+export const pythonParsers: Record<string, Parser> = { pip, traceback, pySyntax, pyImport, pytest, pylint, pyformat, mypy };
 export type { Finding };

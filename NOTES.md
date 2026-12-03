@@ -1,5 +1,15 @@
 # NOTES (RedLight, genhacks-open)
 
+## Checkpoint — REVIEW5 fixes (3 Dec 2026)
+
+- **Fixed (tests in tests/round5.test.ts, 17 cases; 13 fail on the pre-fix source):**
+  1. Python parse-time errors (`File "...", line N` / source / caret / `SyntaxError|IndentationError|TabError:`) without a `Traceback` header: new `pySyntax` parser in src/core/parsers/python.ts, tier 3, category compile, block = File line..error so source and caret reach the card, Markdown and AI brief. Skipped when the block sits inside a real traceback (traceback parser owns it). Fixtures are real `python3` stderr (paths shortened to /w/).
+  2. Same-parser/same-code findings in different jobs no longer merge: `groupKey(f, lines)` prefixes job + failed-step index. Grouping still collapses repeats within one job/step.
+  3. Headerless logs: `findRegions` walks back only within the current job's contiguous block, so the second job gets its own region; a headerless region's title is "unknown (no step header in the pasted log)" instead of the first error line.
+  4. SUBMISSION_PACKAGE "How we built it" now dates the preview block to the 2 Dec session and points to this dated record; README notes the re-run.
+- **Decisions:** kept the app's `shortPath` convention (short absolute paths stay as printed). `py_compile` command offered only when the path passes `isSafeArg`. Item 5 (hosted video) remains an owner gate; untouched.
+- **Verification:** `npm test` 193/193; `npm run build` ok; brief-eval unchanged (1,190,670 -> 35,882, 97.0%). Browser suite on `python3 -m http.server` over dist/: 74/74. Deployed `vercel --prod --yes`; live smoke 74/74; live asset hash `index-C7YRGW8p.js` matches local build. No Devpost actions.
+
 ## Checkpoint: judge-ready presentation polish (3 Dec 2026, autonomous overnight)
 
 - **Media:** `media/gallery/` has six 1600×900 PNGs and a 1080×1080 thumbnail from the live site, with CAPTIONS.md (1.6 MB total, committed). `media/hero.gif` is 800×450, 8 s, 1.0 MB (committed). `media/video/` (git-ignored, never uploaded) has `draft-demo.mp4` (silent, 150 s, 1920×1080), `draft-demo.srt` (29 cues, the package's spoken lines verbatim), and `draft-demo-captioned.mp4` (captions burned in as PNG overlays, because this ffmpeg has no libass/freetype). Scripts: `scripts/media/gallery.mjs`, `scripts/media/demo-video.mjs`.

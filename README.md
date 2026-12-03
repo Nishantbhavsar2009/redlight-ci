@@ -2,7 +2,7 @@
 
 A student's first pull request is red. The log has 1,913 lines; its error footer only says exit code 2. RedLight highlights a matching diagnostic, explains the next step, and jumps to its file and log line. An optional assistant brief carries selected evidence into the developer's own coding assistant. Parsing stays in the browser.
 
-**Demo URL:** https://genhacks-open.vercel.app · **Track:** AI, Agentic Systems, Cybersecurity & Dev Tools (GenHacks 2026). The current revision is deployed there; the browser suite passed 74/74 checks against it on 3 Dec 2026 (see NOTES.md).
+**Demo URL:** https://genhacks-open.vercel.app · **Track:** AI, Agentic Systems, Cybersecurity & Dev Tools (GenHacks 2026). The current revision is deployed there; the browser suite passed 74/74 checks against it on 3 Dec 2026, re-run after the round-5 parser fixes (see NOTES.md).
 
 ![RedLight: one click on a saved 1,913-line Terraform failure shows the staticcheck diagnostic, its file and line, and the fix](media/hero.gif)
 
@@ -23,7 +23,7 @@ The manual assistant handoff includes normalized evidence with original line num
 
 ## Supported formats
 
-npm, pnpm, Yarn, pip/uv/Poetry, Python tracebacks, pytest, Jest, Vitest, Playwright, TypeScript, ESLint, Prettier, ruff/flake8/isort/black/pre-commit, mypy/pyright, Docker/BuildKit, Go, Rust/Cargo, Maven/Gradle/Kotlin, Bazel, Terraform, shell and GitHub Actions/runner problems. Unknown formats can produce only a wrapper lead or no match.
+npm, pnpm, Yarn, pip/uv/Poetry, Python tracebacks and SyntaxError/IndentationError output, pytest, Jest, Vitest, Playwright, TypeScript, ESLint, Prettier, ruff/flake8/isort/black/pre-commit, mypy/pyright, Docker/BuildKit, Go, Rust/Cargo, Maven/Gradle/Kotlin, Bazel, Terraform, shell and GitHub Actions/runner problems. Unknown formats can produce only a wrapper lead or no match.
 
 ## Honest limits
 
