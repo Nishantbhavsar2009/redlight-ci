@@ -1,5 +1,25 @@
 # NOTES (RedLight, genhacks-open)
 
+## Checkpoint: judge-ready presentation polish (3 Dec 2026, autonomous overnight)
+
+- **Media:** `media/gallery/` has six 1600×900 PNGs and a 1080×1080 thumbnail from the live site, with CAPTIONS.md (1.6 MB total, committed). `media/hero.gif` is 800×450, 8 s, 1.0 MB (committed). `media/video/` (git-ignored, never uploaded) has `draft-demo.mp4` (silent, 150 s, 1920×1080), `draft-demo.srt` (29 cues, the package's spoken lines verbatim), and `draft-demo-captioned.mp4` (captions burned in as PNG overlays, because this ffmpeg has no libass/freetype). Scripts: `scripts/media/gallery.mjs`, `scripts/media/demo-video.mjs`.
+- **Accessibility/performance, measured on the live URL:**
+  - Lighthouse before: desktop perf 99, a11y 100, BP 100, SEO 100; mobile perf 97, a11y/BP/SEO 100. After: 100 on all four, both form factors.
+  - The perf gain is run-to-run variance: the before run was taken under heavy CPU load (load average ~16), and my changes do not affect load performance.
+  - axe-core (from Lighthouse's bundle) found 0 violations in 10 states (home, Terraform result, log jump, masking example, URL message; desktop and 375 px), both before and after.
+- **Fixed (manual findings, not flagged by the tools):**
+  1. The Upload control was unreachable by keyboard (`<input hidden>` inside a non-focusable label). It is now visually hidden but focusable, and the label shows a focus ring. Covered by an e2e Tab check.
+  2. JS smooth scrolls ignored prefers-reduced-motion. Fixed via `src/ui/motion.ts`, with unit tests.
+  3. Bug found while capturing: the global `.row { flex-wrap: wrap; gap }` leaked into log-viewer rows, so every line wider than the viewer overlapped the rows below (6 rows on desktop, 45 at 375 px on the Terraform sample). Scoped fix, with an e2e check that fails on the old build.
+  4. On mobile, the location Copy button wrapped to "Co/py". Fixed, with an e2e check.
+- **Copy accuracy:** the Terraform log's error footer says exit code **2**, not 1. Corrected in README, the write-up and the video line.
+- **Verification:**
+  - `npm test`: 176/176. `npm run build` passes.
+  - Browser suite on a local `python3 -m http.server` over dist/: 74/74.
+  - Deployed with `vercel --prod --yes` (three times, after each fix). Live smoke: 74/74. Live asset hash matches the local build.
+- **Not done / owner:** record your narration (the draft is only a guide) and upload it yourself; upload the gallery to Devpost; real-device clipboard and owner-token GitHub path are still unverified. No Devpost actions taken.
+- **Gotcha:** `new URL(import.meta.url).pathname` keeps `%20` for this folder's space. Use `fileURLToPath`.
+
 ## Checkpoint — REVIEW4 local repairs (2 Dec 2026)
 
 - **Context:** Owner preapproved local fixes and win-focused docs/code work; no deployment or external submission.

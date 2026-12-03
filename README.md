@@ -1,12 +1,12 @@
 # RedLight: why did my CI fail?
 
-A student's first pull request is red. The log has 1,913 lines; its footer only says exit code 1. RedLight highlights a matching diagnostic, explains the next step, and jumps to its file and log line. An optional assistant brief carries selected evidence into the developer's own coding assistant. Parsing stays in the browser.
+A student's first pull request is red. The log has 1,913 lines; its error footer only says exit code 2. RedLight highlights a matching diagnostic, explains the next step, and jumps to its file and log line. An optional assistant brief carries selected evidence into the developer's own coding assistant. Parsing stays in the browser.
 
-**Demo URL:** https://genhacks-open.vercel.app · **Track:** AI, Agentic Systems, Cybersecurity & Dev Tools (GenHacks 2026). The current local repairs have not been deployed or verified at this URL. [Current verification and open gates](CODEX_CHANGES.md).
+**Demo URL:** https://genhacks-open.vercel.app · **Track:** AI, Agentic Systems, Cybersecurity & Dev Tools (GenHacks 2026). The current revision is deployed there; the browser suite passed 74/74 checks against it on 3 Dec 2026 (see NOTES.md).
 
-![Earlier RedLight UI on a real vuejs/core failure](docs/screenshots/02-vue-tsc.png)
+![RedLight: one click on a saved 1,913-line Terraform failure shows the staticcheck diagnostic, its file and line, and the fix](media/hero.gif)
 
-This screenshot predates the current evidence/brief repairs. Updated captures require a browser environment that can serve the local build.
+*Live site, bundled sample, 8 seconds. More screenshots: [media/gallery](media/gallery/CAPTIONS.md).*
 
 ## Try the workflow
 
@@ -43,7 +43,7 @@ npm run dev                    # local development server
 npm run build && npm run e2e    # desktop + 375px on local preview port 4179
 ```
 
-The browser suite needs Chromium (`npx playwright install chromium`). `BASE_URL=<url> npm run e2e` targets an existing deployment. GitHub cases use mocked responses; copy tests inspect a stubbed browser clipboard payload, not the system clipboard. The current session cannot bind the preview port (`listen EPERM`), so current browser checks, screenshots, deployed parity and real-device clipboard are **unverified**. Exact results are in [CODEX_CHANGES.md](CODEX_CHANGES.md).
+The browser suite needs Chromium (`npx playwright install chromium`). `BASE_URL=<url> npm run e2e` targets an existing deployment. GitHub cases use mocked responses; copy tests inspect a stubbed browser clipboard payload, not the system clipboard. Without `BASE_URL` the suite starts `vite preview` on port 4179; any static server over `dist/` also works (`BASE_URL=http://127.0.0.1:<port>`). On 3 Dec 2026 it passed 74/74 locally and against the live URL. Real-device clipboard and authenticated GitHub log download remain **unverified**.
 
 ## Architecture
 

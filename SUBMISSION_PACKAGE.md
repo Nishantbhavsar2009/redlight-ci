@@ -1,11 +1,13 @@
 # SUBMISSION PACKAGE: RedLight (GenHacks)
 
-Draft only. Current local repairs are not deployed; verify approved release parity before using these fields. No registration, terms acceptance, Devpost draft, submission, commit/push or deployment was performed in this pass.
+Draft only. The current revision was deployed on 3 Dec 2026 (see NOTES.md). No registration, terms acceptance, Devpost draft or submission has been performed.
 
 - **Event:** https://genhacks-open.devpost.com/
 - **Deadline:** 26 Dec 2026 5:00 PM EST = **Sun 27 Dec 2026, 03:30 IST** ([official requirements](https://genhacks-open.devpost.com/)).
 - **Code:** https://github.com/Nishantbhavsar2009/redlight-ci
-- **Demo URL:** https://genhacks-open.vercel.app (current revision parity unverified)
+- **Demo URL:** https://genhacks-open.vercel.app (current revision deployed 3 Dec 2026; browser suite 74/74 against it)
+- **Gallery:** upload `media/gallery/` in the order listed in [CAPTIONS.md](media/gallery/CAPTIONS.md); thumbnail is `media/gallery/thumbnail.png` (1:1). Captions are in that file.
+- **Draft video:** `media/video/draft-demo.mp4` (silent, 2:30), `draft-demo.srt` (the lines below, timed), `draft-demo-captioned.mp4`. Local only, git-ignored, never uploaded. Regenerate with `node scripts/media/demo-video.mjs`.
 - **Test login:** none needed
 - **Track:** AI, Agentic Systems, Cybersecurity & Dev Tools. The official Requirements section includes projects that help developers build; no runtime AI is required for that fit.
 - **Optional prize:** Best Use of Deployxa is not claimed; hosting is on Vercel.
@@ -20,7 +22,7 @@ Find an actionable CI diagnostic, jump to its evidence, and prepare a brief for 
 
 ## Inspiration
 
-A student's first pull request is red. The log has 1,913 lines, and its footer only says exit code 1. The actionable error is buried above it. We built RedLight to make that first debugging step inspectable: show the matching diagnostic, explain the rule and jump to the source.
+A student's first pull request is red. The log has 1,913 lines, and its error footer only says exit code 2. The actionable error is buried above it. We built RedLight to make that first debugging step inspectable: show the matching diagnostic, explain the rule and jump to the source.
 
 ## What it does
 
@@ -76,7 +78,7 @@ Tools/libraries: TypeScript, Vite, Vitest, Playwright, Vercel, GitHub CLI and RE
 
 ## Honesty / readiness notes
 
-[CODEX_CHANGES.md](CODEX_CHANGES.md) records current local results; [release walkthrough](docs/RELEASE_CHECKLIST.md) lists remaining gates. Browser execution and new screenshots are blocked here by `listen EPERM` on the preview port. Historical 141-test/50-browser-check results in IMPROVEMENTS_2DEC.md do not verify this revision. Real public GitHub behavior, owner-token integration, real-device clipboard, deployment parity and the final video remain unverified. No user time savings, users, testimonials, general accuracy or improved assistant quality are claimed.
+[CODEX_CHANGES.md](CODEX_CHANGES.md) records current local results; [release walkthrough](docs/RELEASE_CHECKLIST.md) lists remaining gates. On 3 Dec 2026 the current revision was deployed; `npm test` (176), `npm run build` and the browser suite (74/74, local and live) passed, and gallery screenshots were captured from the live site. Owner-token integration, real-device clipboard and the final narrated video remain unverified. No user time savings, users, testimonials, general accuracy or improved assistant quality are claimed.
 
 ---
 
@@ -84,7 +86,7 @@ Tools/libraries: TypeScript, Vite, Vitest, Playwright, Vercel, GitHub CLI and RE
 
 | Time | Shot | Say |
 |---|---|---|
-| 0:00–0:10 | Long log at exit-code footer, then home | “A student's first pull request is red. The footer says exit code one. The actionable error is buried above it.” |
+| 0:00–0:10 | Long log at exit-code footer, then home | “A student's first pull request is red. The footer says exit code two. The actionable error is buried above it.” |
 | 0:10–0:25 | Click Terraform, show diagnostic and Jump | “RedLight selects this staticcheck diagnostic from 1,913 lines. Here is its file and line, and one click jumps to the evidence.” |
 | 0:25–0:45 | Open brief preview and show key marker | “The explanation is rule-based. If I want my coding assistant's help, this brief carries selected evidence and real line numbers. No AI runs here.” |
 | 0:45–1:10 | Synthetic sharing button; compare original and preview | “This labelled example contains a fictional password. The original stays in this tab. Both exports mask supported patterns before shortening context. I still review before sharing: masking cannot certify a log as safe.” |
@@ -92,6 +94,8 @@ Tools/libraries: TypeScript, Vite, Vitest, Playwright, Vercel, GitHub CLI and RE
 | 1:35–1:55 | TypeScript example, then unfamiliar text | “A second ecosystem: TypeScript. For a format it cannot recognize, RedLight gives a lead or no match. A rule match is not proof of the cause.” |
 | 1:55–2:15 | README measurement and current test output | “On fourteen development logs, briefs contain 97 percent fewer characters in total. We have not measured user time savings or assistant-answer quality. These tests verify specific cases.” |
 | 2:15–2:30 | Demo and code links, disclosure | “RedLight is a local developer tool with an optional assistant handoff. Built with Claude Code and Codex; the team reviewed, directed and tested all code. Demo and code links are below.” |
+
+**Draft recording (3 Dec 2026):** `scripts/media/demo-video.mjs` drives the live site through these eight shots on exact timings (silent, 2:30, 1920×1080). Differences from the table: shot 5 pastes a short synthetic two-job log (labelled in the script) rather than a saved sample; shot 7 shows the page's How it works section, which states the measurement and its limits, instead of the README and terminal output. Record or splice terminal `npm test` output yourself if you want it in frame. Narrate over `draft-demo.mp4` using `draft-demo.srt` as the prompt; replace the draft with your own recording before uploading.
 
 If there is no completed user study, do not narrate a user result. Keep optional GitHub authentication details on the project page. Use the live approved revision only after parity checks. Refresh screenshots showing the brief and synthetic masking preview; keep synthetic labels in frame.
 
