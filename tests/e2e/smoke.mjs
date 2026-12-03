@@ -30,6 +30,9 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'narrow
   p.on('console', (m) => m.type() === 'error' && !m.location().url.startsWith('https://api.github.com/') && errs.push(m.text())); // mocked API 404s are expected
 
   await p.goto(BASE);
+  // Keyboard users can reach the Upload control (the file input is visually hidden, not removed from the tab order).
+  await p.focus('#try'); await p.keyboard.press('Tab');
+  ok((await p.evaluate(() => document.activeElement?.id)) === 'file', `${vp.name}: Upload is reachable by keyboard`);
   // one-click demo button
   await p.click('#try');
   await p.waitForSelector('.verdict');

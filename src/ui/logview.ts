@@ -1,4 +1,5 @@
 import type { Analysis, Finding, LogLine } from '../core/types';
+import { scrollBehavior } from './motion';
 import { ansiSegments } from './ansi';
 import { clear, fmt, h } from './dom';
 
@@ -84,7 +85,7 @@ export function mountLogView(host: HTMLElement, a: Analysis, initial: Finding | 
       let v = visible.indexOf(lineIdx);
       if (v < 0) { onlyBox.checked = false; onlyErr = false; search.value = ''; query = ''; recompute(); v = visible.indexOf(lineIdx); }
       flashed.idx = lineIdx;
-      host.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      host.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
       scroller.scrollTop = Math.max(0, v * ROW - scroller.clientHeight / 2);
       paint();
       setTimeout(() => { flashed.idx = -1; }, 1800);

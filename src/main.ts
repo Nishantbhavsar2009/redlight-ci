@@ -8,6 +8,7 @@ import { createInputState } from './inputState';
 import { SHARING_EXAMPLE } from './sharingExample';
 import { renderResult } from './ui/result';
 import { mountLogView, type LogView } from './ui/logview';
+import { scrollBehavior } from './ui/motion';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const input = $<HTMLTextAreaElement>('input');
@@ -45,11 +46,11 @@ function show(a: Analysis, source?: string, note?: Node, pick?: Finding) {
   // Navigating findings in an old analysis must not make it look current after an edit.
   if (!pick) { resultEl.classList.remove('stale'); delete resultEl.dataset.stale; }
   const f = pick ?? a.primary;
-  const hooks = { jump: (i: number) => view?.jumpTo(i), select: (x: Finding) => { show(a, source, note, x); resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
+  const hooks = { jump: (i: number) => view?.jumpTo(i), select: (x: Finding) => { show(a, source, note, x); resultEl.scrollIntoView({ behavior: scrollBehavior(), block: 'start' }); } };
   renderResult(resultEl, a, f, hooks, source, note);
   view = mountLogView(logEl, a, f);
   setStatus('off');
-  if (!pick) resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (!pick) resultEl.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
 }
 
 function analyzeText(text: string, source?: string, note?: Node) {
