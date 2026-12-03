@@ -101,6 +101,8 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'narrow
   const second = await p.textContent('.stats');
   ok(/1,913/.test(first) && /1,913/.test(second), `${vp.name}: re-analysing a sample keeps all 1,913 lines`);
   ok(/strPtr is unused/.test(await p.textContent('.msg')), `${vp.name}: root cause message is shown`);
+  const copyH = await p.locator('.loc .btn').first().evaluate((el) => el.getBoundingClientRect().height);
+  ok(copyH < 30, `${vp.name}: location Copy button stays on one line (${Math.round(copyH)}px)`);
 
   // jump + search
   await p.click('text=/Jump to line/');

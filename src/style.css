@@ -39,6 +39,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 8px 20px 60px; }
 .btn.primary:hover { filter: brightness(1.08); } .btn.primary[disabled] { opacity: .6; cursor: progress; }
 .btn.ghost { background: transparent; } .btn.link { border: 0; background: transparent; color: var(--muted); padding: 9px 6px; }
 .btn.tiny { padding: 3px 9px; font-size: 12px; border-radius: 7px; }
+.loc .btn, .cmd .btn { flex: none; white-space: nowrap; }
 .samples { margin-top: 16px; border-top: 1px dashed var(--line); padding-top: 14px; }
 .samples-title { font-size: 13px; font-weight: 600; margin-bottom: 8px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
