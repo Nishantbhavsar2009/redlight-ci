@@ -1,4 +1,4 @@
-import { normalize, findRegions } from './normalize';
+import { normalize, findRegions, detectCi } from './normalize';
 import type { Analysis, Ctx, Finding, LogLine, Parser } from './types';
 import { nodeParsers } from './parsers/node';
 import { jsTestParsers } from './parsers/jstest';
@@ -159,5 +159,5 @@ export function analyzeNormalized(lines: LogLine[], t0 = performance.now()): Ana
   const others = grouped.slice(1).filter((x) => x.tier >= 2 || !primary || primary.tier < 2).slice(0, 12);
   const ranked = grouped.filter((x) => x.tier >= 2 || !primary || primary.tier < 2).slice(0, 13);
   const ms = (typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0;
-  return { lines, findings: pool, primary, others, ranked, regions, exitCode, ms, lineCount: lines.length };
+  return { lines, findings: pool, primary, others, ranked, regions, exitCode, ms, lineCount: lines.length, ci: detectCi(lines) };
 }

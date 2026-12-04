@@ -17,7 +17,12 @@ export interface LogLine {
   job?: string;
   /** index of the step region this line belongs to (see Region) */
   step?: number;
+  /** set on a recognised non-GitHub step header (GitLab `$ cmd`, Jenkins `+ cmd`, CircleCI shebang, Azure `##[section]Starting:`) */
+  stepTitle?: string;
 }
+
+/** CI system whose console format was recognised; undefined for plain tool output. */
+export type CiSystem = 'github' | 'gitlab' | 'jenkins' | 'circleci' | 'azure';
 
 export type Category =
   | 'dependency'
@@ -84,6 +89,7 @@ export interface Analysis {
   exitCode?: number;
   ms: number;
   lineCount: number;
+  ci?: CiSystem;
 }
 
 export interface Ctx {

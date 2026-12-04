@@ -3,6 +3,7 @@ import { toMarkdown } from '../report';
 import { toAgentBrief } from '../core/aibrief';
 import { clipEvidence, findingContext, isLocationEvidence, selectEvidence } from '../core/evidence';
 import { clear, copy, fmt, h } from './dom';
+import { CI_NAMES } from '../core/normalize';
 
 export interface ResultHooks { jump(lineIdx: number): void; select(f: Finding): void }
 
@@ -74,6 +75,7 @@ export function renderResult(host: HTMLElement, a: Analysis, f: Finding | undefi
     h('div', { class: 'stat' }, h('b', {}, a.ms < 1 ? '<1' : String(Math.round(a.ms))), h('span', {}, 'ms, in your browser')),
   );
   host.append(stats);
+  if (a.ci && a.ci !== 'github') host.append(h('p', { class: 'small muted ci-note' }, `${CI_NAMES[a.ci]} log recognised: its step headers and exit markers were used to find the failing step.`));
 
   // minimap
   const map = h('div', { class: 'map', role: 'group', 'aria-label': 'Where findings sit in the log' });

@@ -1,7 +1,14 @@
-import type { LogLine, Level, Region } from './types';
+import type { CiSystem, LogLine, Level, Region } from './types';
 
 const ANSI = /(?:\x1b|\^\[)\[[0-9;?]*[ -/]*[@-~]/g;
-const TS = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z ?/;
+// ISO timestamps: GitHub/Azure `2026-…Z `, Jenkins timestamper `[2026-…Z] `, GitLab FF_TIMESTAMPS `2026-…Z 00O `
+const TS = /^\[?\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z\]?(?: [0-9a-f]{2}[OE]\+?(?= |$))? ?/;
+/** GitLab collapsible-section markers that survive when a trace is copied without its carriage returns. */
+const GL_SECTION = /^section_(?:start|end):\d+:[\w.-]+(?:\[[^\]]*\])?/;
+/** Final exit markers printed by other CI systems (GitLab runner, Jenkins Pipeline, CircleCI). */
+const FOREIGN_EXIT = /^(?:ERROR: Job failed: (?:command terminated with )?exit code \d+|ERROR: script returned exit code \d+|Exited with code (?:exit status )?\d+)$/;
+
+export const CI_NAMES: Record<CiSystem, string> = { github: 'GitHub Actions', gitlab: 'GitLab CI', jenkins: 'Jenkins', circleci: 'CircleCI', azure: 'Azure Pipelines' };
 const GH_PREFIX = /^([^\t\n]{1,200})\t([^\t\n]{0,200})\t(.*)$/;
 const CMD = /^##\[(error|warning|notice|debug)\]/;
 /** GitHub's web log viewer renders `##[error]Process completed…` as `Error: Process completed…` when copied. */
@@ -44,8 +51,8 @@ export function normalize(input: string): LogLine[] {
     // carriage-return progress bars: keep the last segment
     const cr = raw.lastIndexOf('\r');
     const visible = cr >= 0 ? raw.slice(cr + 1) || raw.slice(0, cr) : raw;
-    const disp = visible.replace(TS, '');
-    let text = stripAnsi(visible).replace(TS, '');
+    const disp = visible.replace(TS, '').replace(GL_SECTION, '');
+    let text = stripAnsi(visible).replace(TS, '').replace(GL_SECTION, '');
     let level: Level | undefined;
     const c = CMD.exec(text);
     if (c) {
@@ -54,6 +61,7 @@ export function normalize(input: string): LogLine[] {
     } else {
       const u = UI_EXIT.exec(text);
       if (u) { level = 'error'; text = u[1]; }
+      else if (FOREIGN_EXIT.test(text)) level = 'error';
     }
     const line: LogLine = { n: i + 1, raw: rawLines[i], disp, text, level, job };
     if (text.startsWith('##[group]')) {
@@ -75,13 +83,45 @@ export function normalize(input: string): LogLine[] {
   unEcho();
   // trailing empty line from final newline
   while (out.length && out[out.length - 1].raw === '') out.pop();
+  markStepHeaders(out, detectCi(out));
   return out;
 }
 
-const EXIT_MARK = /^(?:Process completed with exit code \d+|The process '.+' failed with exit code \d+)\.?$/;
+/** Which CI system printed this log, from markers only that system prints. Plain tool output: undefined. */
+export function detectCi(lines: LogLine[]): CiSystem | undefined {
+  let ci: CiSystem | undefined;
+  for (const l of lines) {
+    const t = l.text;
+    if (/^##\[section\](?:Starting|Finishing): /.test(t)) return 'azure';
+    if (/^Running with gitlab-runner |^ERROR: Job failed: |^Executing "step_script" stage/.test(t) || /^section_start:\d+:/.test(stripAnsi(l.raw).replace(TS, ''))) ci ??= 'gitlab';
+    else if (/^\[Pipeline\] |^Finished: (?:FAILURE|SUCCESS|UNSTABLE|ABORTED|NOT_BUILT)$|^ERROR: script returned exit code \d+$/.test(t)) ci ??= 'jenkins';
+    else if (/^#!\/bin\/(?:ba)?sh -eo pipefail$|^Exited with code (?:exit status )?\d+$/.test(t)) ci ??= 'circleci';
+    else if (l.job !== undefined || t.startsWith('##[group]') || (l.level === 'error' && /^(?:Process completed|The process '.+' failed) with exit code \d+/.test(t))) ci ??= 'github';
+  }
+  return ci;
+}
+
+/** Non-GitHub step headers. Only applied once that system is detected, so `$ ` / `+ ` program output elsewhere is untouched. */
+function markStepHeaders(lines: LogLine[], ci: CiSystem | undefined) {
+  const header = ci === 'gitlab' ? /^\$ (\S.*)$/ : ci === 'jenkins' ? /^\+ (\S.*)$/ : ci === 'azure' ? /^##\[section\]Starting: (.+)$/ : undefined;
+  for (let i = 0; i < lines.length; i++) {
+    const l = lines[i];
+    if (header) {
+      const m = header.exec(l.text);
+      if (m) l.stepTitle = m[1].trim();
+    } else if (ci === 'circleci' && /^#!\/bin\/(?:ba)?sh -eo pipefail$/.test(l.text)) {
+      // CircleCI prints the step's shell shebang, then the command itself
+      const next = lines.slice(i + 1).find((x) => x.text.trim());
+      l.stepTitle = next ? next.text.trim() : 'unknown command';
+    }
+  }
+}
+
+/** A final "the step failed" line from any supported CI system (only meaningful on error-level lines). */
+export const EXIT_MARK = /^(?:Process completed with exit code \d+|The process '.+' failed with exit code \d+|ERROR: Job failed: (?:command terminated with )?exit code \d+|ERROR: script returned exit code \d+|Exited with code (?:exit status )?\d+|[\w.-]+ exited with code '\d+')\.?$/;
 
 export function exitCodeOf(text: string): number | undefined {
-  const m = /exit code (\d+)/.exec(text);
+  const m = /(?:exit code|exit status|exited with code) '?(\d+)/i.exec(text);
   return m ? Number(m[1]) : undefined;
 }
 
@@ -95,7 +135,7 @@ export function findRegions(lines: LogLine[]): { regions: Region[]; exitCode?: n
   let exitCode: number | undefined;
   // logs copied from GitHub's web viewer have no ##[group] markers; their step headers read "Run <command>"
   const uiCopy = !lines.some((l) => l.text.startsWith('##[group]'));
-  const isStart = (l: LogLine) => l.text.startsWith('##[group]Run ') || l.text.startsWith('##[group]Post ') || l.text === 'Post job cleanup.' || (uiCopy && /^Run \S/.test(l.text));
+  const isStart = (l: LogLine) => l.stepTitle !== undefined || l.text.startsWith('##[group]Run ') || l.text.startsWith('##[group]Post ') || l.text === 'Post job cleanup.' || (uiCopy && /^Run \S/.test(l.text));
   const seenStart = new Set<number>();
   for (let i = 0; i < lines.length; i++) {
     const l = lines[i];
@@ -113,7 +153,7 @@ export function findRegions(lines: LogLine[]): { regions: Region[]; exitCode?: n
     let e = i;
     while (e + 1 < lines.length && !isStart(lines[e + 1]) && lines[e + 1].job === l.job) e++;
     // no header: leave the step unknown rather than presenting the first log line as a step name
-    const title = headed ? lines[start].text.replace(/^##\[group\]/, '').replace(/^Run /, '') : 'unknown (no step header in the pasted log)';
+    const title = headed ? lines[start].stepTitle ?? lines[start].text.replace(/^##\[group\]/, '').replace(/^Run /, '') : 'unknown (no step header in the pasted log)';
     regions.push({ start, end: e, title: title.slice(0, 160), job: l.job });
   }
   regions.forEach((r, idx) => {

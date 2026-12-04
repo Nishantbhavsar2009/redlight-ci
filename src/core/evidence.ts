@@ -1,5 +1,5 @@
 import { analyzeNormalized } from './analyze';
-import { exitCodeOf } from './normalize';
+import { EXIT_MARK, exitCodeOf } from './normalize';
 import { redactSecrets } from './secrets';
 import { shortPath } from './util';
 import type { Analysis, Finding, Region } from './types';
@@ -9,11 +9,12 @@ export function findingContext(a: Analysis, f: Finding): { region?: Region; job?
   const job = a.lines[f.root].job;
   const region = a.regions.find((r) => r.job === job && r.start <= f.root && r.end >= f.root);
   let start = f.root, end = f.root;
-  while (start > 0 && a.lines[start - 1].job === job && !/^##\[group\]|^Run \S/.test(a.lines[start].text)) start--;
-  while (end + 1 < a.lines.length && a.lines[end + 1].job === job && !/^##\[group\]|^Run \S/.test(a.lines[end + 1].text)) end++;
+  const boundary = (i: number) => a.lines[i].stepTitle !== undefined || /^##\[group\]|^Run \S/.test(a.lines[i].text);
+  while (start > 0 && a.lines[start - 1].job === job && !boundary(start)) start--;
+  while (end + 1 < a.lines.length && a.lines[end + 1].job === job && !boundary(end + 1)) end++;
   start = Math.max(start, region?.start ?? start);
   end = Math.min(end, region?.end ?? end);
-  const exit = a.lines.slice(start, end + 1).find((l) => l.level === 'error' && /^(?:Process completed|The process '.+' failed) with exit code \d+/.test(l.text));
+  const exit = a.lines.slice(start, end + 1).find((l) => l.level === 'error' && EXIT_MARK.test(l.text));
   return { region, job, start, end, exitCode: exit ? exitCodeOf(exit.text) : undefined };
 }
 

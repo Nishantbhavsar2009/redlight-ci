@@ -65,6 +65,14 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'narrow
   ok(/Job: second/.test(selected) && /Exit code: 2/.test(selected) && /second.*pytest/.test(await p.textContent('.map-legend')), `${vp.name}: alternate finding carries its own job, step and exit`);
   ok(/expected 42/.test(selectedEvidence) && !/typecheck|first job/.test(selectedEvidence), `${vp.name}: alternate evidence stays inside its job`);
 
+  // Logs from other CI systems: a synthetic GitLab trace (documented runner format) scopes to the failing `$ command`.
+  const gitlab = ['Running with gitlab-runner 17.2.0', '$ npm ci', 'added 312 packages in 9s', '$ npx tsc --noEmit',
+    "src/app.ts(3,7): error TS2322: Type 'string' is not assignable to type 'number'.", 'ERROR: Job failed: exit code 2'].join('\n');
+  await p.fill('#input', gitlab); await p.click('#analyze');
+  await p.waitForFunction(() => document.querySelector('.msg')?.textContent.includes('TS2322') || document.querySelector('.msg')?.textContent.includes("not assignable"));
+  const glBrief = await p.textContent('.ai .brief');
+  ok(/GitLab CI log recognised/.test(await p.textContent('#result')) && /Failing step: npx tsc --noEmit/.test(glBrief) && /Exit code: 2/.test(glBrief), `${vp.name}: GitLab CI trace is recognised with its failing command and exit code`);
+
   await p.click('#try-masking');
   await p.waitForFunction(() => document.querySelector('#result')?.textContent.includes('Synthetic example'));
   const masked = await p.textContent('.ai .brief');

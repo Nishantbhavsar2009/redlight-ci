@@ -1,7 +1,8 @@
 import type { Finding, Parser } from '../types';
 import { blank, clip, extend, f, ph, scan, sh, shortPath, textOf } from '../util';
+import { EXIT_MARK, exitCodeOf } from '../normalize';
 
-const EXIT_ONLY = /^(?:Process completed with exit code \d+|The process '.+' failed with exit code \d+)\.?$/;
+const EXIT_ONLY = EXIT_MARK;
 const POLICY = /\b(PR|pull request|label|milestone|changelog|release[- ]notes?|assigned|banned|size limit|title|semantic|CLA|signed[- ]off|DCO|trailer|run-ci)\b/i;
 
 /* ------------------------------------------------------------------ shell */
@@ -94,9 +95,9 @@ const generic: Parser = (ctx) => {
     if (l.echo || l.level !== 'error') continue;
     const t = l.text.trim();
     if (!t) continue;
-    const exit = /(?:exit code|Error 1|Error 2)/.test(t) && EXIT_ONLY.test(t);
+    const exit = EXIT_ONLY.test(t);
     if (exit) {
-      const code = Number(/exit code (\d+)/.exec(t)?.[1] ?? 1);
+      const code = exitCodeOf(t) ?? 1;
       out.push(f({ parser: 'exit-code', tier: 1, category: 'unknown', title: `The step exited with code ${code}`, code: String(code), root: i, message: t, explain: (EXIT_HINT[code] ?? 'The command ended with a non-zero exit code.') + ' This line only says that something failed; it is not the cause.', fix: ['Scroll up from this line to the first error message printed by the command.'] }));
       continue;
     }
@@ -136,7 +137,7 @@ const lead: Parser = (ctx) => {
   for (let i = from; i <= to; i++) {
     const l = lines[i];
     const t = l.text.trim();
-    if (l.echo || l.level || !t || t.length < 8 || t.startsWith('##[') || /^Run \S/.test(t)) continue;
+    if (l.echo || l.level || l.stepTitle !== undefined || !t || t.length < 8 || t.startsWith('##[') || /^Run \S/.test(t)) continue;
     if (!LEAD.test(t) || NOT_LEAD.test(t)) continue;
     return [f({ parser: 'lead', tier: 1, category: 'unknown', title: 'Possible error line (no parser recognised this tool)', root: i, message: clip(t, 300), explain: 'RedLight has no rule for this tool, so this is simply the first line in the failing step that looks like an error. It is a lead to check, not a diagnosis.', fix: ['Read this line and the few lines around it in the full log below.', 'Run the same command locally to see the full error.', 'If this is the wrong line, look for the last output before the step stopped.'] })];
   }

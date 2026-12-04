@@ -1,6 +1,7 @@
 import type { Analysis, Finding } from './types';
 import { exportedEvidence } from './evidence';
 import { redactSecrets } from './secrets';
+import { CI_NAMES } from './normalize';
 export { redactSecrets } from './secrets';
 
 export interface Brief {
@@ -28,6 +29,7 @@ export function toAgentBrief(a: Analysis, selected: Finding, source?: string): B
     '', `## Finding: ${f.title}`, `- Confidence: ${label}`,
     `- Tool / parser: ${f.parser}${f.code ? ` (${f.code})` : ''}`,
     loc ? `- Location reported by the tool: ${loc}` : '',
+    a.ci && a.ci !== 'github' ? `- CI system: ${CI_NAMES[a.ci]}` : '',
     ctx.job ? `- Job: ${ctx.job}` : '',
     ctx.region ? `- Failing step: ${ctx.region.title.split('\n')[0]}` : '',
     ctx.exitCode !== undefined ? `- Exit code: ${ctx.exitCode}` : '',
