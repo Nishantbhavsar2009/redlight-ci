@@ -2,7 +2,7 @@
 
 A student's first pull request is red. The log has 1,913 lines; its error footer only says exit code 2. RedLight highlights a matching diagnostic, explains the next step, and jumps to its file and log line. An optional assistant brief carries selected evidence into the developer's own coding assistant. Parsing stays in the browser.
 
-**Demo URL:** https://genhacks-open.vercel.app · **Track:** AI, Agentic Systems, Cybersecurity & Dev Tools (GenHacks 2026). The current revision is deployed there; the browser suite passed 74/74 checks against it on 3 Dec 2026, re-run after the round-5 parser fixes (see NOTES.md).
+**Demo URL:** https://genhacks-open.vercel.app · **Track:** AI, Agentic Systems, Cybersecurity & Dev Tools (GenHacks 2026). `main` is deployed there; the browser suite passed 74/74 checks against it on 3 Dec 2026, re-run after the round-5 parser fixes (see NOTES.md). Branch `ecc-pass-4dec` (GitLab CI, Jenkins, CircleCI and Azure Pipelines logs) passes 76/76 locally and is not yet deployed.
 
 ![RedLight: one click on a saved 1,913-line Terraform failure shows the staticcheck diagnostic, its file and line, and the fix](media/hero.gif)
 
@@ -25,6 +25,8 @@ The manual assistant handoff includes normalized evidence with original line num
 
 npm, pnpm, Yarn, pip/uv/Poetry, Python tracebacks and SyntaxError/IndentationError output, pytest, Jest, Vitest, Playwright, TypeScript, ESLint, Prettier, ruff/flake8/isort/black/pre-commit, mypy/pyright, Docker/BuildKit, Go, Rust/Cargo, Maven/Gradle/Kotlin, Bazel, Terraform, shell and GitHub Actions/runner problems. Unknown formats can produce only a wrapper lead or no match.
 
+**CI systems:** GitHub Actions (raw logs, web-viewer copies and `gh run view --log-failed`), plus GitLab CI job traces, Jenkins Pipeline console output, CircleCI step output and Azure Pipelines task logs. For these, RedLight strips the system's timestamps and section markers, uses its step headers (`$ cmd`, `+ cmd`, the CircleCI shell shebang, `##[section]Starting:`) to find the failing command, and reads its exit line (`ERROR: Job failed: exit code 2`, `ERROR: script returned exit code 1`, `Exited with code exit status 1`, `Bash exited with code '2'.`). The non-GitHub formats are tested on synthetic logs built from each system's documented format (`tests/cross-ci.test.ts`), not yet on saved real runs.
+
 ## Honest limits
 
 - **Pattern masking is a review aid.** Both exports mask full normalized source before clipping, re-derive notes from masked source when needed, and check final text. Formats can be missed or harmless strings masked. The unmasked card and full log remain in your local tab. Check exports before sharing.
@@ -43,7 +45,7 @@ npm run dev                    # local development server
 npm run build && npm run e2e    # desktop + 375px on local preview port 4179
 ```
 
-The browser suite needs Chromium (`npx playwright install chromium`). `BASE_URL=<url> npm run e2e` targets an existing deployment. GitHub cases use mocked responses; copy tests inspect a stubbed browser clipboard payload, not the system clipboard. Without `BASE_URL` the suite starts `vite preview` on port 4179; any static server over `dist/` also works (`BASE_URL=http://127.0.0.1:<port>`). On 3 Dec 2026 it passed 74/74 locally and against the live URL. Real-device clipboard and authenticated GitHub log download remain **unverified**.
+The browser suite needs Chromium (`npx playwright install chromium`). `BASE_URL=<url> npm run e2e` targets an existing deployment. GitHub cases use mocked responses; copy tests inspect a stubbed browser clipboard payload, not the system clipboard. Without `BASE_URL` the suite starts `vite preview` on port 4179; any static server over `dist/` also works (`BASE_URL=http://127.0.0.1:<port>`). On 3 Dec 2026 it passed 74/74 locally and against the live URL; on 4 Dec 2026 branch `ecc-pass-4dec` passed 76/76 locally (not yet run against a deployment). Real-device clipboard and authenticated GitHub log download remain **unverified**.
 
 ## Architecture
 

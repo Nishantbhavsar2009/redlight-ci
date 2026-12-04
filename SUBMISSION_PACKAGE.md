@@ -1,11 +1,11 @@
 # SUBMISSION PACKAGE: RedLight (GenHacks)
 
-Draft only. The current revision was deployed on 3 Dec 2026 (see NOTES.md). No registration, terms acceptance, Devpost draft or submission has been performed.
+Draft only. `main` (d6325cb) was deployed on 3 Dec 2026. Local branch `ecc-pass-4dec` (4 Dec) adds GitLab CI / Jenkins / CircleCI / Azure Pipelines log support and is **not deployed**: the fields below mention it, so deploy that branch before pasting them, or delete the cross-CI sentences. No registration, terms acceptance, Devpost draft or submission has been performed.
 
 - **Event:** https://genhacks-open.devpost.com/
 - **Deadline:** 26 Dec 2026 5:00 PM EST = **Sun 27 Dec 2026, 03:30 IST** ([official requirements](https://genhacks-open.devpost.com/)).
 - **Code:** https://github.com/Nishantbhavsar2009/redlight-ci
-- **Demo URL:** https://genhacks-open.vercel.app (current revision deployed 3 Dec 2026; browser suite 74/74 against it)
+- **Demo URL:** https://genhacks-open.vercel.app (`main` deployed 3 Dec 2026, browser suite 74/74 against it; `ecc-pass-4dec` passes 76/76 locally, not yet deployed)
 - **Gallery:** upload `media/gallery/` in the order listed in [CAPTIONS.md](media/gallery/CAPTIONS.md); thumbnail is `media/gallery/thumbnail.png` (1:1). Captions are in that file.
 - **Draft video:** `media/video/draft-demo.mp4` (silent, 2:30), `draft-demo.srt` (the lines below, timed), `draft-demo-captioned.mp4`. Local only, git-ignored, never uploaded. Regenerate with `node scripts/media/demo-video.mjs`.
 - **Test login:** none needed
@@ -32,13 +32,13 @@ The evidence stays attached to the selected finding. Deep tracebacks retain the 
 
 **Optional manual assistant handoff:** Preview or copy an AI-ready brief containing selected normalized log evidence, original line numbers and rule-based notes. No model runs in RedLight. Both the brief and Markdown export mask supported credential patterns before clipping; the original stays local. A labelled synthetic example lets judges inspect a fictional password being masked beside a retained TypeScript diagnostic. Masking can miss secrets; review before sharing.
 
-Supported formats include npm/pnpm/Yarn, pip/pytest/Python tracebacks, TypeScript, Jest/Vitest/Playwright, lint/format tools, Docker, Go, Rust, Maven/Gradle and GitHub Actions. Unknown tools can yield only a wrapper lead or no match.
+Supported formats include npm/pnpm/Yarn, pip/pytest/Python tracebacks, TypeScript, Jest/Vitest/Playwright, lint/format tools, Docker, Go, Rust, Maven/Gradle and GitHub Actions. Logs pasted from GitLab CI, Jenkins, CircleCI and Azure Pipelines are recognised too: RedLight reads each system's step headers, timestamps and exit lines, so it can name the failing command and exit code (tested on synthetic logs in each documented format, not yet on saved real runs). Unknown tools can yield only a wrapper lead or no match.
 
 ## How we built it
 
 A static Vite + TypeScript app with no backend or runtime model. Normalization handles CI prefixes, timestamps and ANSI; parsers return structured findings; failing-step scoping precedes ranking. A shared evidence selector serves the card, brief and Markdown. Full-source pattern masking preserves line citations; export notes are derived from masked source when patterns match, avoiding token fragments from parser shortening. Text-node rendering and a strict CSP constrain HTML injection.
 
-GitHub URLs optionally use the REST API for metadata/annotations, or a user-provided read-only token held in memory for logs. Public metadata does not substitute for the full log. Regression tests cover command-output safety, input retention, async ownership, diagnostic selection and the evidence/export repairs. The browser suite covers desktop and 375px with mocked API responses. During the 2 Dec repair session it could not start a local preview (a sandbox permission limit, recorded in [CODEX_CHANGES.md](CODEX_CHANGES.md)); on 3 Dec 2026 it passed 74/74 locally and against the live URL after the round-5 parser fixes ([dated record](NOTES.md)). Limits: API cases are mocked, clipboard tests inspect a stubbed payload, and the owner-token GitHub path and real-device clipboard are unverified.
+GitHub URLs optionally use the REST API for metadata/annotations, or a user-provided read-only token held in memory for logs. Public metadata does not substitute for the full log. Regression tests cover command-output safety, input retention, async ownership, diagnostic selection and the evidence/export repairs. A browser suite drives the real build at desktop and 375px widths, locally and against the live URL, with mocked GitHub API responses. Limits: API cases are mocked, clipboard tests inspect a stubbed payload, and the owner-token GitHub path and real-device clipboard are unverified.
 
 ## Challenges we ran into
 
@@ -52,15 +52,14 @@ The 14 saved public development fixtures resolve to their expected diagnostics i
 
 All 14 generated briefs report **zero** masking matches in their selected evidence/derived text. Separately scanning the complete saved Docker log gives **35 supported-pattern matches in public test values** with the current masker. The earlier masker gave 17 whole-log matches. Neither count represents verified live credentials, distinct secrets, or redactions demonstrated in the shipped briefs.
 
-No user study or assistant-quality comparison has been run. [Historical exploratory checks](docs/HELDOUT.md) informed repairs and must not be presented as an untouched held-out accuracy result. Frozen benchmark sets and saved sample logs were not edited in this pass.
-
+No user study or assistant-quality comparison has been run. [Historical exploratory checks](docs/HELDOUT.md) informed repairs and must not be presented as an untouched held-out accuracy result. 
 ## What we learned
 
 The evidence contract matters as much as recognizing an error pattern: the right diagnostic needs its right job, location and context. A compact assistant handoff is a design hypothesis for a better debugging workflow; assistant-answer quality remains unmeasured. Being explicit about limits helps users decide what to verify.
 
 ## What's next
 
-First, run a small counterbalanced beginner-triage trial on authorized unfamiliar logs with expected diagnoses labelled beforehand, reporting correctness, wrong confident answers, abstentions and time. Then verify the approved deployment and optional authenticated path. Broader parser coverage comes after evidence of user benefit.
+First, run a small counterbalanced beginner-triage trial on authorized unfamiliar logs with expected diagnoses labelled beforehand, reporting correctness, wrong confident answers, abstentions and time. Then check the GitLab, Jenkins, CircleCI and Azure support against saved real failures, and verify the optional token path end to end. Broader parser coverage comes after evidence of user benefit.
 
 ## Built with
 
@@ -68,17 +67,17 @@ Tags: typescript, vite, vitest, playwright, vercel, github-api, github-actions, 
 
 Tools/libraries: TypeScript, Vite, Vitest, Playwright, Vercel, GitHub CLI and REST API. No runtime libraries or model. **Built with Claude Code and Codex; the team reviewed, directed and tested all code.** Sample logs belong to their attributed projects; CLI prefixes were removed and throwaway TLS fixtures were redacted in `berry-jest.log`. Other synthetic fixtures and the sharing example are labelled.
 
-## Testing instructions for judges (after release parity verification)
+## Testing instructions for judges
 
 1. Open the demo. Click **No log handy? Try a real 1,913-line failure**. Inspect the Terraform diagnostic and **Jump to line**.
 2. Open **Preview the brief**. It includes selected evidence with line numbers and rule-based notes. You choose whether to paste it into an assistant.
 3. Click **Try a synthetic sharing example**. Compare the fictional password in the local log with the masked preview. Both copy formats use pattern masking; review before sharing.
-4. Try vuejs/core for TypeScript and paste an unfamiliar log to see a lead or no match. Paste a multi-job log and select another finding to inspect attribution.
+4. Try vuejs/core for TypeScript and paste an unfamiliar log to see a lead or no match. Paste a multi-job log and select another finding to inspect attribution. Paste a GitLab CI or Jenkins console log: the card names the CI system, and the brief gives the failing command and exit code.
 5. Run `npm install`, `npm test`, `npm run build`. Browser checks: install Chromium, then `npm run e2e`; `BASE_URL=<approved-demo-url> npm run e2e` targets a release. API cases are mocked and clipboard tests inspect handler payloads, not a real device clipboard.
 
 ## Honesty / readiness notes
 
-[CODEX_CHANGES.md](CODEX_CHANGES.md) records the 2 Dec repair session; [NOTES.md](NOTES.md) holds the dated 3 Dec verification record; [release walkthrough](docs/RELEASE_CHECKLIST.md) lists remaining gates. On 3 Dec 2026 the current revision was deployed; `npm test` (193, after the round-5 parser fixes), `npm run build` and the browser suite (74/74, local and live) passed, and gallery screenshots were captured from the live site. Owner-token integration, real-device clipboard and the final narrated video remain unverified. No user time savings, users, testimonials, general accuracy or improved assistant quality are claimed.
+[CODEX_CHANGES.md](CODEX_CHANGES.md) records the 2 Dec repair session; [NOTES.md](NOTES.md) holds the dated 3 Dec verification record; [release walkthrough](docs/RELEASE_CHECKLIST.md) lists remaining gates. On 3 Dec 2026 `main` was deployed; `npm test` (193, after the round-5 parser fixes), `npm run build` and the browser suite (74/74, local and live) passed, and gallery screenshots were captured from the live site. On 4 Dec 2026 branch `ecc-pass-4dec` passed `npm test` (208), `npm run build` and the browser suite 76/76 locally; it is not deployed, and live checks of it have not been run ([IMPROVEMENTS_4DEC.md](IMPROVEMENTS_4DEC.md)). Owner-token integration, real-device clipboard and the final narrated video remain unverified. No user time savings, users, testimonials, general accuracy or improved assistant quality are claimed.
 
 ---
 
@@ -104,7 +103,7 @@ If there is no completed user study, do not narrate a user result. Keep optional
 # Owner checklist
 
 - [ ] Verify eligibility, team and registration/terms (owner only).
-- [ ] Approve any release separately; deploy and verify current revision using docs/RELEASE_CHECKLIST.md.
+- [ ] Approve any release separately; merge/deploy `ecc-pass-4dec` (or drop its cross-CI sentences from the fields) and verify with docs/RELEASE_CHECKLIST.md and `BASE_URL=https://genhacks-open.vercel.app npm run e2e`.
 - [ ] Check desktop/narrow walkthrough and real-device clipboard; validate optional authentication with an owner-controlled token.
 - [ ] Record an actual ≤3-minute video; upload to YouTube/Vimeo with embedding enabled and verify playback.
 - [ ] Create the Devpost project and paste approved fields, tools/AI disclosure, chosen track, code/demo links and refreshed screenshots (owner only).

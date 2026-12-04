@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>RedLight: why did my CI fail?</title>
-  <meta name="description" content="Paste a failing GitHub Actions log. RedLight skips the noise, finds the first actionable error, explains it in plain English and suggests the fix. Deterministic parsers, no API keys, runs in your browser." />
+  <meta name="description" content="Paste a failing CI log from GitHub Actions, GitLab CI, Jenkins, CircleCI or Azure Pipelines. RedLight skips the noise, finds the first actionable error, explains it in plain English and suggests the fix. Deterministic parsers, no API keys, runs in your browser." />
   <meta property="og:title" content="RedLight: why did my CI fail?" />
   <meta property="og:description" content="Thousands of CI log lines in, the first actionable error out. Runs entirely in your browser." />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -51,7 +51,7 @@
       <ul>
         <li><strong>Everything runs in your browser.</strong> Pasted logs are never uploaded. There is no backend and no AI API: the analysis is plain, tested parsers.</li>
         <li><strong>Optional assistant handoff.</strong> &ldquo;Copy AI-ready brief&rdquo; prepares selected evidence with cited log lines, job/step context and rule-based notes for your own assistant. Both exports mask supported credential patterns before clipping and mark transformations; review before sharing. No model runs here. Size reduction is measured on 14 development logs; assistant-answer quality and user time savings have not been measured.</li>
-        <li><strong>Rules, not guesses.</strong> RedLight understands npm, pnpm, Yarn, pip/uv/Poetry, pytest, Jest, Vitest, Playwright, TypeScript, ESLint, Prettier, ruff/flake8/mypy, Docker/BuildKit, Go, Rust/Cargo, Maven/Gradle and GitHub Actions itself. It finds the failing step first, then the first actionable error inside it. Matches are labelled Specific diagnostic, Tool-level error or Best lead by how specific the rule is; a match is not proof of causation.</li>
+        <li><strong>Rules, not guesses.</strong> RedLight understands npm, pnpm, Yarn, pip/uv/Poetry, pytest, Jest, Vitest, Playwright, TypeScript, ESLint, Prettier, ruff/flake8/mypy, Docker/BuildKit, Go, Rust/Cargo, Maven/Gradle and GitHub Actions itself, and reads the step headers and exit lines of GitLab CI, Jenkins, CircleCI and Azure Pipelines logs. It finds the failing step first, then the first actionable error inside it. Matches are labelled Specific diagnostic, Tool-level error or Best lead by how specific the rule is; a match is not proof of causation.</li>
         <li><strong>GitHub URLs:</strong> run and job metadata and annotations come from the public GitHub API without a token. GitHub does <em>not</em> serve job logs to anonymous callers, even for public repos, so to fetch a log from a URL you must paste your own read-only token (kept in memory only), or paste the log text instead.</li>
         <li><strong>Honest limits:</strong> unknown tools fall back to the GitHub error annotation or the exit code, and RedLight says so. Explanations are written per rule, not generated per log.</li>
       </ul>
