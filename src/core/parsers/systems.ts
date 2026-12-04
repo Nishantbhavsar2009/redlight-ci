@@ -37,7 +37,8 @@ const docker: Parser = (ctx) => {
 };
 
 /* ------------------------------------------------------------------ Go */
-const GODIAG = /^(?:\S*\/)?([^\s:]+\.go):(\d+):(\d+): (.+)$/;
+// path segments are matched one '/'-terminated piece at a time: `\S*\/` backtracked quadratically on long `a/a/a…` lines
+const GODIAG = /^(?:[^\s/]*\/)*([^\s:/]+\.go):(\d+):(\d+): (.+)$/;
 const go: Parser = (ctx) => {
   const out: Finding[] = [];
   const { lines } = ctx;
@@ -46,16 +47,14 @@ const go: Parser = (ctx) => {
     if (l.echo) continue;
     const m = GODIAG.exec(l.text);
     if (!m) continue;
-    const full = /^(?:\S*?)([^\s:]+\.go):/.exec(l.text);
-    void full;
     const pathMatch = /^(\S+\.go):/.exec(l.text)![1];
     const msg = m[4];
-    const linter = /\((\w+)\)\s*$/.exec(msg);
+    const linter = /\((\w+)\)\s*$/.exec(msg.trimEnd());
     const isLint = !!linter || /could be replaced by|should (?:be|have)|unused|ineffassign/i.test(msg);
     if (/^\s*#|^FAIL/.test(l.text)) continue;
     if (isLint) {
       const rule = linter?.[1];
-      out.push(f({ parser: 'go-lint', tier: 2, category: 'lint', title: `Go lint${rule ? ' ' + rule : ''}: ${clip(msg.replace(/\s*\(\w+\)\s*$/, ''), 90)}`, code: rule, file: shortPath(pathMatch), line: Number(m[2]), col: Number(m[3]), root: i, message: clip(msg, 300), explain: rule === 'U1000' ? 'staticcheck found a function/variable/type that is never used (dead code). It is a code-quality check, not a crash.' : 'A Go linter (golangci-lint / staticcheck / go vet) flagged this line. Lint findings fail CI but the program may still compile.', fix: rule === 'U1000' ? ['Delete the unused declaration, or use it.', 'If it is intentionally unused, add a `//lint:ignore U1000 reason` comment.'] : ['Apply the suggested change on the line shown.', 'Run `golangci-lint run ./...` locally to reproduce.'], commands: ['golangci-lint run ./...'] }));
+      out.push(f({ parser: 'go-lint', tier: 2, category: 'lint', title: `Go lint${rule ? ' ' + rule : ''}: ${clip(linter ? msg.trimEnd().slice(0, -linter[0].length).trimEnd() : msg, 90)}`, code: rule, file: shortPath(pathMatch), line: Number(m[2]), col: Number(m[3]), root: i, message: clip(msg, 300), explain: rule === 'U1000' ? 'staticcheck found a function/variable/type that is never used (dead code). It is a code-quality check, not a crash.' : 'A Go linter (golangci-lint / staticcheck / go vet) flagged this line. Lint findings fail CI but the program may still compile.', fix: rule === 'U1000' ? ['Delete the unused declaration, or use it.', 'If it is intentionally unused, add a `//lint:ignore U1000 reason` comment.'] : ['Apply the suggested change on the line shown.', 'Run `golangci-lint run ./...` locally to reproduce.'], commands: ['golangci-lint run ./...'] }));
     } else if (!/\.go:\d+:\d+: .*(?:FAIL|PASS)/.test(l.text)) {
       // compile error
       out.push(f({ parser: 'go-build', tier: 3, category: 'compile', title: `Go compile error: ${clip(msg, 90)}`, code: 'GO_BUILD', file: shortPath(pathMatch), line: Number(m[2]), col: Number(m[3]), root: i, start: Math.max(0, i - 1), end: i, message: clip(msg, 300), explain: 'The Go compiler could not build the package. The first error is the one to fix; later errors are often just consequences.', fix: ['Open the file and line shown and fix the first error.', 'Run `go build ./...` and `go vet ./...` locally.'], commands: ['go build ./...', 'go vet ./...'] }));

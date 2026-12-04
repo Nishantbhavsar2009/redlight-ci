@@ -1,4 +1,5 @@
 import type { CiSystem, LogLine, Level, Region } from './types';
+import { redactSecrets } from './secrets';
 
 const ANSI = /(?:\x1b|\^\[)\[[0-9;?]*[ -/]*[@-~]/g;
 // ISO timestamps: GitHub/Azure `2026-…Z `, Jenkins timestamper `[2026-…Z] `, GitLab FF_TIMESTAMPS `2026-…Z 00O `
@@ -14,6 +15,22 @@ const CMD = /^##\[(error|warning|notice|debug)\]/;
 /** GitHub's web log viewer renders `##[error]Process completed…` as `Error: Process completed…` when copied. */
 const UI_EXIT = /^Error: ((?:Process completed with exit code \d+|The process '.+' failed with exit code \d+)\.?)$/;
 const BUILDKIT = /^#\d+ (?:\d+\.\d+ )?/;
+
+/** Parsers see at most this many characters of one line: head and tail, with an explicit omission marker. */
+export const MAX_LINE = 4000;
+const HALF = MAX_LINE / 2;
+
+/**
+ * Defensive cap so no parser regex can stall the tab on a huge single line. Supported secrets are masked first,
+ * so a cut can never leave a fragment of one that the masker would no longer recognise. `raw`/`disp` keep the
+ * original for the local log viewer.
+ */
+export function capLine(text: string): string {
+  if (text.length <= MAX_LINE) return text;
+  const t = redactSecrets(text).text;
+  if (t.length <= MAX_LINE) return t;
+  return `${t.slice(0, HALF)} … [${t.length - 2 * HALF} characters not analysed] … ${t.slice(-HALF)}`;
+}
 
 export function stripAnsi(s: string): string {
   return s.replace(ANSI, '');
@@ -63,6 +80,7 @@ export function normalize(input: string): LogLine[] {
       if (u) { level = 'error'; text = u[1]; }
       else if (FOREIGN_EXIT.test(text)) level = 'error';
     }
+    text = capLine(text);
     const line: LogLine = { n: i + 1, raw: rawLines[i], disp, text, level, job };
     if (text.startsWith('##[group]')) {
       unEcho();
@@ -87,18 +105,31 @@ export function normalize(input: string): LogLine[] {
   return out;
 }
 
-/** Which CI system printed this log, from markers only that system prints. Plain tool output: undefined. */
+/**
+ * Which CI system printed this log. Markers are scored rather than first-match-wins: one echoed line from another
+ * system must not relabel a log. Strong GitHub signals (job prefixes from `gh run view`, `##[group]Run`, the
+ * "Process completed with exit code" footer) always win; otherwise the system with the most marker points wins
+ * (exit lines and section headers 3, other markers 1). Plain tool output: undefined.
+ */
 export function detectCi(lines: LogLine[]): CiSystem | undefined {
-  let ci: CiSystem | undefined;
+  const score: Record<Exclude<CiSystem, 'github'>, number> = { gitlab: 0, jenkins: 0, circleci: 0, azure: 0 };
+  let githubWeak = 0;
   for (const l of lines) {
     const t = l.text;
-    if (/^##\[section\](?:Starting|Finishing): /.test(t)) return 'azure';
-    if (/^Running with gitlab-runner |^ERROR: Job failed: |^Executing "step_script" stage/.test(t) || /^section_start:\d+:/.test(stripAnsi(l.raw).replace(TS, ''))) ci ??= 'gitlab';
-    else if (/^\[Pipeline\] |^Finished: (?:FAILURE|SUCCESS|UNSTABLE|ABORTED|NOT_BUILT)$|^ERROR: script returned exit code \d+$/.test(t)) ci ??= 'jenkins';
-    else if (/^#!\/bin\/(?:ba)?sh -eo pipefail$|^Exited with code (?:exit status )?\d+$/.test(t)) ci ??= 'circleci';
-    else if (l.job !== undefined || t.startsWith('##[group]') || (l.level === 'error' && /^(?:Process completed|The process '.+' failed) with exit code \d+/.test(t))) ci ??= 'github';
+    if (l.job !== undefined || t.startsWith('##[group]Run ') || (l.level === 'error' && /^(?:Process completed|The process '.+' failed) with exit code \d+/.test(t))) return 'github';
+    if (/^##\[section\](?:Starting|Finishing): /.test(t)) score.azure += 3;
+    else if (/^ERROR: Job failed: /.test(t) || /^section_start:\d+:/.test(stripAnsi(l.raw).replace(TS, ''))) score.gitlab += 3;
+    else if (/^Running with gitlab-runner |^Executing "step_script" stage/.test(t)) score.gitlab += 1;
+    else if (/^ERROR: script returned exit code \d+$|^Finished: (?:FAILURE|SUCCESS|UNSTABLE|ABORTED|NOT_BUILT)$/.test(t)) score.jenkins += 3;
+    else if (/^\[Pipeline\] /.test(t)) score.jenkins += 1;
+    else if (/^Exited with code (?:exit status )?\d+$/.test(t)) score.circleci += 3;
+    else if (/^#!\/bin\/(?:ba)?sh -eo pipefail$/.test(t)) score.circleci += 1;
+    else if (t.startsWith('##[group]')) githubWeak++;
   }
-  return ci;
+  let best: CiSystem | undefined;
+  let top = 0;
+  for (const [k, v] of Object.entries(score) as [CiSystem, number][]) if (v > top) { best = k; top = v; }
+  return best ?? (githubWeak ? 'github' : undefined);
 }
 
 /** Non-GitHub step headers. Only applied once that system is detected, so `$ ` / `+ ` program output elsewhere is untouched. */

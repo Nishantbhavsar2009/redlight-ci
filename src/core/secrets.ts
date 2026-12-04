@@ -2,8 +2,10 @@
 interface SecretRule { kind: string; re: RegExp }
 const SECRET_RULES: SecretRule[] = [
   { kind: 'private key', re: /-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----[\s\S]*?(?:-----END [A-Z0-9 ]*PRIVATE KEY-----|$)/g },
-  { kind: 'URL credentials', re: /\b([a-z][a-z0-9+.-]*:\/\/)([^\s:/@]+):([^\s@/]{3,})@/gi },
-  { kind: 'secret assignment', re: /(["']?)\b([A-Z0-9_]*(?:SECRET|PASSWORD|PASSWD|TOKEN|API_KEY|APIKEY|PRIVATE_KEY)[A-Z0-9_]*)\1[ \t]*([=:])[ \t]*("(?:\\[^\r\n]|[^"\\\r\n])*"|'(?:\\[^\r\n]|[^'\\\r\n])*'|[^\s"',;\]}]+)/gi },
+  { kind: 'URL credentials', re: /\b([a-z][a-z0-9+.-]{0,31}:\/\/)([^\s:/@]+):([^\s@/]{3,})@/gi },
+  { kind: 'secret assignment', re: /(["']?)\b([A-Z0-9_]{0,64}(?:SECRET|PASSWORD|PASSWD|TOKEN|API_KEY|APIKEY|PRIVATE_KEY)[A-Z0-9_]{0,64})\1[ \t]*([=:])[ \t]*("(?:\\[^\r\n]|[^"\\\r\n])*"|'(?:\\[^\r\n]|[^'\\\r\n])*'|[^\s"',;\]}]+)/gi },
+  // curl/wget style basic auth; numeric uid:gid (docker run -u 1000:1000) is left alone
+  { kind: 'basic auth', re: /(^|\s)(-u|--user)(=|[ \t]+)(["']?)(?!\d+:\d+(?:[\s"']|$))([^\s:"'@]+):([^\s"']+)\4/g },
   { kind: 'bearer token', re: /\b(Bearer|token)[ \t]+([A-Za-z0-9._~+/=-]{20,})/gi },
   { kind: 'GitHub token', re: /\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,})\b/g },
   { kind: 'AWS access key id', re: /\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/g },
@@ -38,6 +40,7 @@ export function redactSecrets(input: string): Redaction {
       matches.push({ start, end: start + newlines, kind });
       if (kind === 'bearer token') return `${groups[0]} [REDACTED]`;
       if (kind === 'URL credentials') return `${groups[0]}[REDACTED]@`;
+      if (kind === 'basic auth') return `${groups[0]}${groups[1]}${groups[2]}${groups[3]}${groups[4]}:[REDACTED]${groups[3]}`;
       if (kind === 'secret assignment') return `${groups[0]}${groups[1]}${groups[0]}${groups[2]}[REDACTED]`;
       return Array(newlines + 1).fill(`[REDACTED ${kind}]`).join('\n');
     });
