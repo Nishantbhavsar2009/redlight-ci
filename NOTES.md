@@ -5,7 +5,7 @@
 - **Cross-CI logs:** GitLab CI traces, Jenkins Pipeline console, CircleCI step output and Azure Pipelines task logs. `detectCi()` in src/core/normalize.ts names the system from markers only it prints; step headers are applied only after detection (GitHub logs unchanged). Shared `EXIT_MARK`/`exitCodeOf`. Brief adds `- CI system:` for non-GitHub logs only (brief-eval stays 97.0%). Tests: tests/cross-ci.test.ts (15, synthetic fixtures from documented formats; 12 failed before the change), e2e GitLab check.
 - **Copy-paste fields:** SUBMISSION_PACKAGE Devpost fields no longer carry dated session notes or repo-relative links; dated status is kept in the header and readiness notes.
 - **Verification:** see IMPROVEMENTS_4DEC.md. **Owner:** deploy the branch before pasting fields that mention cross-CI support.
-- **Pre-existing, not fixed:** analysis time grows quadratically with a single very long whitespace-only run (10k spaces ≈ 60 ms, same before and after this branch).
+- **Hardening (code review):** quadratic regexes fixed (OOM rule, Go path, masker scheme/name affixes); lines >4,000 chars are masked, then analysed as head+tail with a marker; detectCi scores markers (strong GitHub signals win); `-u/--user user:pass` masking (Docker whole-log scan 35 -> 37). Tests: tests/hardening.test.ts (21, incl. 2 MB < 1 s cases).
 
 ## Checkpoint — REVIEW5 fixes (3 Dec 2026)
 

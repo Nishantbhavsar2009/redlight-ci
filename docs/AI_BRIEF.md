@@ -41,13 +41,13 @@ Run `npx vite-node scripts/brief-eval.ts`. Inputs are the existing 14 attributed
 | gin-golangci | 394 | 32710 | 43 | 3438 | 89.5% | 0 | 0 |
 | terraform-staticcheck | 1913 | 206861 | 31 | 1922 | 99.1% | 0 | 0 |
 | rust-analyzer | 2638 | 202321 | 48 | 3083 | 98.5% | 0 | 0 |
-| docker-registry | 2015 | 163207 | 26 | 1774 | 98.9% | 0 | 35 |
+| docker-registry | 2015 | 163207 | 26 | 1774 | 98.9% | 0 | 37 |
 | django-docs | 484 | 44062 | 35 | 2184 | 95.0% | 0 | 0 |
 | moby-policy | 112 | 5057 | 26 | 1791 | 64.6% | 0 | 0 |
 
 Total: 1190670 log chars -> 35882 brief chars (97.0% fewer).
 
-All 14 current briefs have **zero** masking matches in their selected evidence/derived text. The separate whole-Docker-log scan has **35 pattern matches in public test values**, not 35 verified live or distinct credentials. The earlier masker reported 17 whole-log matches; that was also a separate scan, never 17 redactions in a shipped brief. The expanded assignment syntax changes that scan count. Neither number establishes safe sharing.
+All 14 current briefs have **zero** masking matches in their selected evidence/derived text. The separate whole-Docker-log scan has **37 pattern matches in public test values**, not 37 verified live or distinct credentials (35 before the 4 Dec `curl -u user:pass` rule, which adds two `-u admin:…` test-registry logins). The earlier masker reported 17 whole-log matches; that was also a separate scan, never 17 redactions in a shipped brief. The expanded assignment syntax changes that scan count. Neither number establishes safe sharing.
 
 The seed tests now assert the actual normalized/masked key diagnostic text and its `>` marker, not just the finding title. Additional regressions cover deep tracebacks, distant/exact file frames, alternate jobs with different exits, engine citations, multiline secrets, quoted/JSON/case variants and token fragments from clipping. All remain bounded to tested cases.
 

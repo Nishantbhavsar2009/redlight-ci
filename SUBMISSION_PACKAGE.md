@@ -50,7 +50,7 @@ GitHub logs require authentication even for public repositories. Without a token
 
 The 14 saved public development fixtures resolve to their expected diagnostics in tests. Current briefs total **35,882 characters versus 1,190,670 log characters (97.0% fewer)**. This is a size measurement, not a general accuracy result, token count or proof of improved assistant answers. [Per-case method/results](docs/AI_BRIEF.md).
 
-All 14 generated briefs report **zero** masking matches in their selected evidence/derived text. Separately scanning the complete saved Docker log gives **35 supported-pattern matches in public test values** with the current masker. The earlier masker gave 17 whole-log matches. Neither count represents verified live credentials, distinct secrets, or redactions demonstrated in the shipped briefs.
+All 14 generated briefs report **zero** masking matches in their selected evidence/derived text. Separately scanning the complete saved Docker log gives **37 supported-pattern matches in public test values** with the current masker; two are `curl -u admin:…` basic-auth test values that the 4 Dec `-u`/`--user` rule catches. Earlier maskers gave 17, then 35, whole-log matches. Neither count represents verified live credentials, distinct secrets, or redactions demonstrated in the shipped briefs.
 
 No user study or assistant-quality comparison has been run. [Historical exploratory checks](docs/HELDOUT.md) informed repairs and must not be presented as an untouched held-out accuracy result. 
 ## What we learned
@@ -77,7 +77,7 @@ Tools/libraries: TypeScript, Vite, Vitest, Playwright, Vercel, GitHub CLI and RE
 
 ## Honesty / readiness notes
 
-[CODEX_CHANGES.md](CODEX_CHANGES.md) records the 2 Dec repair session; [NOTES.md](NOTES.md) holds the dated 3 Dec verification record; [release walkthrough](docs/RELEASE_CHECKLIST.md) lists remaining gates. On 3 Dec 2026 `main` was deployed; `npm test` (193, after the round-5 parser fixes), `npm run build` and the browser suite (74/74, local and live) passed, and gallery screenshots were captured from the live site. On 4 Dec 2026 branch `ecc-pass-4dec` passed `npm test` (208), `npm run build` and the browser suite 76/76 locally; it is not deployed, and live checks of it have not been run ([IMPROVEMENTS_4DEC.md](IMPROVEMENTS_4DEC.md)). Owner-token integration, real-device clipboard and the final narrated video remain unverified. No user time savings, users, testimonials, general accuracy or improved assistant quality are claimed.
+[CODEX_CHANGES.md](CODEX_CHANGES.md) records the 2 Dec repair session; [NOTES.md](NOTES.md) holds the dated 3 Dec verification record; [release walkthrough](docs/RELEASE_CHECKLIST.md) lists remaining gates. On 3 Dec 2026 `main` was deployed; `npm test` (193, after the round-5 parser fixes), `npm run build` and the browser suite (74/74, local and live) passed, and gallery screenshots were captured from the live site. On 4 Dec 2026 branch `ecc-pass-4dec` passed `npm test` (229), `npm run build` and the browser suite 76/76 locally; it is not deployed, and live checks of it have not been run ([IMPROVEMENTS_4DEC.md](IMPROVEMENTS_4DEC.md)). Owner-token integration, real-device clipboard and the final narrated video remain unverified. No user time savings, users, testimonials, general accuracy or improved assistant quality are claimed.
 
 ---
 
